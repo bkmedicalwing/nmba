@@ -2460,7 +2460,7 @@ window.v19Toast = function (msg) {
 
   function openAdminUsersModal() {
     var b = modal('Super Admin — Scoped Admin Users');
-    var ALL_ADM_PERMS = ['fleet', 'gps', 'drivers', 'docs', 'licences', 'status', 'maintenance', 'photos', 'resources', 'emergency', 'bookings', 'reports', 'export'];
+    var ALL_ADM_PERMS = (window.V21_CANONICAL_PERMS || ['fleet', 'gps', 'drivers', 'docs', 'licences', 'status', 'maintenance', 'photos', 'resources', 'emergency', 'bookings', 'reports', 'export', 'centres', 'settings', 'Programme_Type_Master', 'Vehicle_QR_Master']);
     function openAdminEditForm(existing) {
       var u = existing || {};
       var m = modal(u.adminId ? ('Edit Admin — ' + u.username) : 'Create Scoped Admin');
@@ -2470,7 +2470,9 @@ window.v19Toast = function (msg) {
       }).join('');
       m.innerHTML = '<label>Username *</label><input id="caUser" placeholder="e.g. westzonal" value="' + esc(u.username || '') + '" ' + (u.adminId ? 'readonly' : '') + ' />' +
         '<label>' + (u.adminId ? 'New Password (leave blank to keep current)' : 'Password (min 8 chars) *') + '</label><div class="pw-wrap"><input id="caPass" type="password" /><button type="button" class="pw-eye" onclick="togglePwVis(\'caPass\',this)">👁️</button></div>' +
-        '<label>Role *</label><select id="caRole"><option value="FLEET_ADMIN">FLEET_ADMIN</option><option value="ZONAL_HEAD">ZONAL_HEAD</option><option value="VIEWER">VIEWER</option></select>' +
+        '<label>Display Name (optional)</label><input id="caDisplayName" placeholder="e.g. West Zone Coordinator" value="' + esc(u.displayName || '') + '" />' +
+        '<label>Role *</label><select id="caRole">' + ((typeof hqSession !== 'undefined' && hqSession && hqSession.role === 'SUPER_ADMIN') ? '<option value="SUPER_ADMIN">SUPER_ADMIN</option>' : '') + '<option value="FLEET_ADMIN">FLEET_ADMIN</option><option value="ZONAL_HEAD">ZONAL_HEAD</option><option value="VIEWER">VIEWER</option></select>' +
+        '<label>Access Expiry Date (optional, blank = no expiry)</label><input id="caExpiresAt" type="date" value="' + esc((u.expiresAt || '').slice(0, 10)) + '" />' +
         '<label>Scope Type *</label><select id="caScopeType"><option value="ALL">ALL</option><option value="ZONE">ZONE</option><option value="STATE">STATE</option><option value="DISTRICT">DISTRICT</option><option value="VEHICLE">VEHICLE</option></select>' +
         '<label>Scope Values (comma-separated, if not ALL)</label><input id="caScopeVal" placeholder="e.g. Rajasthan,Gujarat" value="' + esc((u.scopeValues || []).join(', ')) + '" />' +
         '<label>Permissions</label><div class="card" style="padding:8px;">' + permBoxes + '</div>';
@@ -2482,6 +2484,8 @@ window.v19Toast = function (msg) {
         gasCall('adminSaveUser', [hqSession.token, {
           adminId: u.adminId || '',
           username: document.getElementById('caUser').value.trim(),
+          displayName: (document.getElementById('caDisplayName') ? document.getElementById('caDisplayName').value.trim() : ''),
+          expiresAt: (document.getElementById('caExpiresAt') ? document.getElementById('caExpiresAt').value.trim() : ''),
           password: document.getElementById('caPass').value,
           role: document.getElementById('caRole').value,
           scopeType: document.getElementById('caScopeType').value,
@@ -11375,7 +11379,7 @@ window.s360RenderOfficialMagazineTemplateV17 = function (data) {
       '<div class="v18-card">' +
         '<span class="v18-badge">Workflow 1/3 • Pre-Event School / Authority Permission • dd.mm.yyyy</span>' +
         '<div class="v18-grid-2">' +
-          (_csPe.centreName ? ('<div style="padding:8px 10px;border-radius:8px;background:#ecfdf5;border:1px solid #6ee7b7;font-size:12px;color:#065f46;font-weight:700;">✅ लॉग-इन सेंटर लोड है: ' + v18Esc(_csPe.centreName) + ' (PAD: ' + v18Esc(_csPe.padNo || '') + ')<input id="v18PadQ" type="hidden" value="' + v18Esc(_csPe.padNo || '') + '" /></div>') : '<div><label class="v18-lbl">Search Centre (PAD / Name — min 2 chars)</label><input id="v18PadQ" class="v18-inp" placeholder="e.g. 12 or Abu Road" oninput="v18SearchPad(\'v18PadQ\',\'v18PadRes\',\'v18PickCentre\')" /><div id="v18PadRes" class="v18-pad-results"></div></div>') +
+          (_csPe.centreName ? ('<div style="padding:8px 10px;border-radius:8px;background:#ecfdf5;border:1px solid #6ee7b7;font-size:12px;color:#065f46;font-weight:700;">✅ लॉग-इन सेंटर लोड है: ' + v18Esc(_csPe.centreName) + ' (PAD: ' + v18Esc(_csPe.padNo || '') + ')<input id="v18PadQ_legacyV20" type="hidden" value="' + v18Esc(_csPe.padNo || '') + '" /></div>') : '<div><label class="v18-lbl">Search Centre (PAD / Name — min 2 chars)</label><input id="v18PadQ" class="v18-inp" placeholder="e.g. 12 or Abu Road" oninput="v18SearchPad(\'v18PadQ\',\'v18PadRes\',\'v18PickCentre\')" /><div id="v18PadRes" class="v18-pad-results"></div></div>') +
           '<div><label class="v18-lbl">BK Centre Name</label><input id="v18PCentre" class="v18-inp" value="' + v18Esc(p.centreName || '') + '" placeholder="Auto-filled or enter manually" /></div>' +
           '<div><label class="v18-lbl">Institution / School / Venue Name *</label><input id="v18PInst" class="v18-inp" value="' + v18Esc(p.institutionName || '') + '" placeholder="Enter exact institution name" /></div>' +
           '<div><label class="v18-lbl">Principal / Authority Name</label><input id="v18PPrin" class="v18-inp" value="' + v18Esc(p.principalName || '') + '" placeholder="Enter name" /></div>' +
@@ -14909,8 +14913,8 @@ document.addEventListener('change', function (e) {
     }
   }, true);
 
-  // V20.9.0: Single-Instance Step-by-Step Conversational Voice Interviewer (No Duplicate Overlay, No Double Mic Error)
-  // V20.9.0: Auto-Focus, Auto-Scroll, Highlight Ring + ALL Fields (PAD, Place, Title, Total, Youth, Children, Male, Female, Seniors, Speaker, Activities, Photo, Video)
+    // V20.9.0: Single Photo Upload (no duplicate), English dictation (en-IN) with Hindi TTS (hi-IN),
+  // Category-first participant sequence (auto Total), auto-advance + Full Final Review before Submit
     // V20.9.0: Single Photo Upload (no duplicate), English dictation (en-IN) with Hindi TTS (hi-IN),
   // Category-first participant sequence (auto Total), auto-advance + Full Final Review before Submit
   window.v204VoiceInterview = function () {
@@ -15300,11 +15304,11 @@ document.addEventListener('change', function (e) {
           '<button type="button" onclick="document.getElementById(\'v204PressModal\').remove()" style="border:0;background:#e2e8f0;padding:6px 10px;border-radius:8px;font-weight:800;cursor:pointer;">← वापस</button>' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
-          '<button type="button" id="v204TabPre" style="padding:8px 12px;border-radius:8px;border:0;background:#0b4f56;color:#fff;font-weight:800;cursor:pointer;">1. Pre-Event Arrival</button>' +
-          '<button type="button" id="v204TabDaily" style="padding:8px 12px;border-radius:8px;border:1px solid #0b4f56;background:#fff;color:#0b4f56;font-weight:800;cursor:pointer;">2. Daily Summary (Auto-Date)</button>' +
-          '<input type="date" id="v204PressDate" value="' + todayIso + '" style="padding:6px 8px;border-radius:8px;border:1px solid #cbd5e1;" />' +
+          '<button type="button" id="v204TabPre_legacyV20" style="padding:8px 12px;border-radius:8px;border:0;background:#0b4f56;color:#fff;font-weight:800;cursor:pointer;">1. Pre-Event Arrival</button>' +
+          '<button type="button" id="v204TabDaily_legacyV20" style="padding:8px 12px;border-radius:8px;border:1px solid #0b4f56;background:#fff;color:#0b4f56;font-weight:800;cursor:pointer;">2. Daily Summary (Auto-Date)</button>' +
+          '<input type="date" id="v204PressDate_legacyV20" value="' + todayIso + '" style="padding:6px 8px;border-radius:8px;border:1px solid #cbd5e1;" />' +
         '</div>' +
-        '<textarea id="v204PressOut" style="width:100%;height:260px;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;font-size:13px;line-height:1.5;"></textarea>' +
+        '<textarea id="v204PressOut_legacyV20" style="width:100%;height:260px;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;font-size:13px;line-height:1.5;"></textarea>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
           '<button type="button" onclick="navigator.clipboard.writeText(document.getElementById(\'v204PressOut\').value);alert(\'Press Release copied!\');" style="padding:8px 14px;border-radius:8px;border:0;background:#0d9488;color:#fff;font-weight:800;cursor:pointer;">📋 Copy Release</button>' +
           '<button type="button" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(document.getElementById(\'v204PressOut\').value),\'_blank\');" style="padding:8px 14px;border-radius:8px;border:0;background:#16a34a;color:#fff;font-weight:800;cursor:pointer;">📲 Share WhatsApp</button>' +
@@ -16421,11 +16425,11 @@ html, body {
       '<div style="background:#fff;width:100%;max-width:660px;max-height:92vh;overflow:auto;border-radius:14px;padding:16px;font-family:system-ui,sans-serif;">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0b4f56;padding-bottom:8px;margin-bottom:10px;">' +
           '<h3 style="margin:0;color:#0b4f56;">👥 BK Seva Team Builder (Speakers • Sevadharis • Coordinators)</h3>' +
-          '<button type="button" id="v2066TmClose" style="border:1px solid #cbd5e1;background:#f8fafc;padding:6px 10px;border-radius:8px;cursor:pointer;">✕</button>' +
+          '<button type="button" id="v2066TmClose_legacyV20" style="border:1px solid #cbd5e1;background:#f8fafc;padding:6px 10px;border-radius:8px;cursor:pointer;">✕</button>' +
         '</div>' +
-        '<div id="v2066TmBody"></div>' +
+        '<div id="v2066TmBody_legacyV20"></div>' +
         '<div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;">' +
-          '<button type="button" id="v2066TmSave" style="padding:9px 18px;background:#0b4f56;color:#fff;border:0;border-radius:8px;font-weight:800;cursor:pointer;">✅ Save Team to Report</button>' +
+          '<button type="button" id="v2066TmSave_legacyV20" style="padding:9px 18px;background:#0b4f56;color:#fff;border:0;border-radius:8px;font-weight:800;cursor:pointer;">✅ Save Team to Report</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(m);
@@ -18973,6 +18977,93 @@ html, body {
       window.v2090RenderTeamRoster();
     }
   }, 1200);
+})();
+</script>
+
+
+<!-- V21.0 Phase 1 — Foundation & Security (Text-Only Branding, QR Flag OFF, escV21, Toast, Redacted Logger) -->
+<script id="v21Phase1Foundation">
+(function() {
+  window.V21_PHASE1_VERSION = '21.0.0-p1';
+  window.ENABLE_PROD_QR_VERIFY_V21 = false;
+  window.PERMANENT_QR_VERIFY_BASE_URL_V21 = 'https://services.bkmedicalwing.org/sevasetu/verify/';
+  window.BRANDING_CONFIG_V21 = {
+    version: '21.0.0-p1',
+    logoMode: 'TEXT_ONLY_NO_UNVERIFIED_GOVT_LOGOS',
+    campaignHindi: 'नशा मुक्त युवा — विकसित भारत के लिए | 100 सप्ताह का स्वस्थ जीवनशैली कार्यक्रम: सुखम 100 (SUKHAM100)',
+    campaignEnglish: 'Drug-Free Youth — For a Viksit Bharat | 100-Week Healthy Lifestyle Programme: SUKHAM100',
+    fiveSteps: ['सीखें', 'अनुभव करें', 'सामुदायिक क्रिया', 'मनाएँ', 'प्रतिज्ञा करें'],
+    fourPillars: ['स्वस्थ युवा', 'नशा मुक्त भारत', 'सकारात्मक मूल्य', 'विकसित भारत'],
+    partners: [
+      'Ministry of Youth Affairs & Sports, Government of India — MY Bharat',
+      'Ministry of Social Justice & Empowerment, Government of India — Nasha Mukt Bharat Abhiyan (NMBA)',
+      'Ministry of Home Affairs, Government of India — Narcotics Control Bureau (NCB), Mission SPANDAN',
+      'Central Bureau of Narcotics (CBN) — Department of Revenue, Ministry of Finance, Government of India',
+      'Medical Wing — Rajyoga Education & Research Foundation (RERF), Prajapita Brahma Kumaris Ishwariya Vishwavidyalaya, Mount Abu'
+    ],
+    hashtags: ['#NashaMuktYuva', '#ViksitBharat', '#SUKHAM100', '#NMBA', '#MYBharat', '#MissionSPANDAN', '#NCB', '#CBN', '#BKMedicalWing', '#BrahmaKumaris']
+  };
+  window.V21_CANONICAL_PERMS = [
+    'fleet', 'gps', 'drivers', 'docs', 'licences', 'status',
+    'maintenance', 'photos', 'resources', 'emergency', 'bookings',
+    'reports', 'export', 'centres', 'settings',
+    'Programme_Type_Master', 'Vehicle_QR_Master'
+  ];
+
+  // Canonical XSS-safe HTML escaper
+  window.escV21 = function(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  };
+
+  window.redactSecretsV21 = function(val) {
+    return String(val == null ? '' : val)
+      .replace(/(password|passwd|pin|token|secret|authorization|apikey|api_key)\s*[:=]\s*[^\s,;}"']+/gi, '$1=[REDACTED]')
+      .replace(/\b(ADM|DRV|CTR)-[A-Za-z0-9-]{8,}\b/g, '$1-[REDACTED]')
+      .replace(/\b[6-9]\d{9}\b/g, '[PHONE_REDACTED]');
+  };
+
+  window.showToastV21 = function(msg, type) {
+    try {
+      var id = 'v21ToastHost';
+      var host = document.getElementById(id);
+      if (!host) {
+        host = document.createElement('div');
+        host.id = id;
+        host.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:6px;max-width:92vw;pointer-events:none;';
+        if (document.body) document.body.appendChild(host);
+      }
+      var el = document.createElement('div');
+      var bg = type === 'error' ? '#991b1b' : (type === 'warn' ? '#92400e' : '#0b4f56');
+      el.textContent = String(msg || '');
+      el.style.cssText = 'background:' + bg + ';color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.22);pointer-events:auto;';
+      host.appendChild(el);
+      setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 4200);
+    } catch (_e) { /* safe UI fallback */ }
+  };
+
+  window.reportClientErrorV21 = function(mod, fnName, err, userNotify) {
+    try {
+      var msg = window.redactSecretsV21(err && err.message ? err.message : err);
+      var stk = window.redactSecretsV21(err && err.stack ? String(err.stack).slice(0, 600) : '');
+      if (userNotify) window.showToastV21('Error: ' + msg, 'error');
+      if (typeof window.gasCall === 'function') {
+        window.gasCall('logClientErrorV17', [{
+          app: window.location ? window.location.pathname : 'portal',
+          version: window.V21_PHASE1_VERSION,
+          module: String(mod || 'unknown'),
+          fnName: String(fnName || 'unknown'),
+          message: msg,
+          stack: stk,
+          severity: userNotify ? 'HIGH' : 'MEDIUM'
+        }], function() {}, function() {});
+      }
+    } catch (_e) { /* logger must never crash host app */ }
+  };
 })();
 </script>
 
