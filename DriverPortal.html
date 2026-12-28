@@ -236,7 +236,7 @@ window.v19Toast = function (msg) {
 </style>
 </head>
 <body>
-  <div id="versionBar" class="version-bar">NMBA &amp; RERF — V20.9.0 • Driver &amp; HQ Integrated Portal</div>
+  <div id="versionBar" class="version-bar">NMBA &amp; RERF — V21.0 • Driver &amp; HQ Integrated Portal</div>
   <div id="toastBox" class="toast hidden" role="status" aria-live="polite"></div>
 
 
@@ -582,7 +582,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V20.9.0';
+  var BUILD_ID = 'V21.0.0-p2';
   var FLEET = [];
   var PUBLIC_CONFIG = {};
   var driverSession = { token: '', regNo: '', vehicle: null, isDemo: false };
@@ -19064,6 +19064,146 @@ html, body {
       }
     } catch (_e) { /* logger must never crash host app */ }
   };
+})();
+</script>
+
+
+<!-- V21.0 Phase 2 — Core Workflow Fixes (Live Total Auto-Calc, Text-Only 5-Partner Strip, Booking Helpers) -->
+<script id="v21Phase2Workflows">
+(function() {
+  window.V21_VERSION = '21.0.0-p2';
+  window.V21_PHASE1_VERSION = '21.0.0-p2';
+
+  // 1. Live Beneficiary Total Auto-Calc (fixes Screenshot 182557: 500+20+20 showing Total 0)
+  window.v21SyncBeneficiaryTotal = function() {
+    try {
+      var ids = ['s360YouthInp', 's360ChildInp', 's360MaleInp', 's360FemaleInp', 's360SeniorInp'];
+      var altIds = ['s360Youth', 's360Children', 's360Male', 's360Female', 's360Seniors'];
+      var total = 0, foundAny = false;
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]) || document.getElementById(altIds[i]);
+        if (el) {
+          foundAny = true;
+          var v = parseInt(String(el.value || '0').replace(/[^0-9]/g, ''), 10);
+          if (!isNaN(v) && v > 0) total += v;
+        }
+      }
+      var totEl = document.getElementById('s360BenTotal');
+      if (totEl && foundAny) {
+        totEl.value = String(total);
+        totEl.setAttribute('data-v21-computed', String(total));
+      }
+      return total;
+    } catch (_e) { return 0; }
+  };
+
+  document.addEventListener('input', function(ev) {
+    var t = ev && ev.target;
+    if (t && t.id && /^s360(Youth|Child|Male|Female|Senior)/i.test(t.id)) {
+      window.v21SyncBeneficiaryTotal();
+    }
+  }, true);
+  document.addEventListener('change', function(ev) {
+    var t = ev && ev.target;
+    if (t && t.id && /^s360(Youth|Child|Male|Female|Senior)/i.test(t.id)) {
+      window.v21SyncBeneficiaryTotal();
+    }
+  }, true);
+
+  // 2. Guaranteed Alternate WhatsApp Toggle (fixes Booking Same unchecked hidden bug)
+  var _origToggleWa = window.toggleWaInput;
+  window.toggleWaInput = function() {
+    try {
+      var cb = document.getElementById('bkSameWa');
+      var inp = document.getElementById('bkWaMobile');
+      if (cb && inp) {
+        if (cb.checked) {
+          inp.classList.add('hidden');
+          inp.style.display = 'none';
+          inp.value = '';
+        } else {
+          inp.classList.remove('hidden');
+          inp.style.display = 'block';
+          inp.placeholder = 'Alternate WhatsApp (10 digits)';
+          try { inp.focus(); } catch (_f) {}
+        }
+        return;
+      }
+    } catch (_e) {}
+    if (typeof _origToggleWa === 'function') return _origToggleWa.apply(this, arguments);
+  };
+
+  // 3. Booking Form Auto-Fill from Logged-In BK Centre Session
+  window.v21AutoFillBookingFromSession = function() {
+    try {
+      var cs = window.bkCentreSession || window.currentCentreSession || window._v182CentreSession || null;
+      if (!cs) {
+        try {
+          var raw = localStorage.getItem('bk_centre_session_v1') || localStorage.getItem('s360_centre_session');
+          if (raw) cs = JSON.parse(raw);
+        } catch (_j) {}
+      }
+      if (!cs) return;
+      var map = {
+        bkPadNo10: cs.padNo || cs.pad || '',
+        mapBkCentreName: cs.centreName || cs.name || '',
+        bkCity10: cs.city || '',
+        bkDistrict10: cs.district || '',
+        bkState10: cs.state || '',
+        mapBkTeacherMobile: cs.mobile || cs.phone || ''
+      };
+      Object.keys(map).forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el && !el.value && map[id]) el.value = String(map[id]);
+      });
+    } catch (_e) {}
+  };
+
+  // 4. Visible Official 5-Partner Text-Only Footer Strip (NO unverified govt logos!)
+  function renderV21BrandingStrip() {
+    try {
+      if (document.getElementById('v21BrandingFooterStrip')) return;
+      var cfg = window.BRANDING_CONFIG_V21;
+      if (!cfg) return;
+      var bar = document.createElement('footer');
+      bar.id = 'v21BrandingFooterStrip';
+      bar.style.cssText = 'margin:18px auto 12px;max-width:1220px;padding:12px 16px;border-radius:12px;background:#f0fdfa;border:1.5px solid #99f6e4;color:#0f172a;font-size:11.5px;line-height:1.55;text-align:center;';
+      var escFn = window.escV21 || function(x) { return String(x == null ? '' : x); };
+      var tagsStr = cfg.hashtags.join(' ');
+      bar.innerHTML =
+        '<div style="font-weight:800;color:#0b4f56;font-size:12.5px;margin-bottom:4px;">' + escFn(cfg.campaignHindi) + '</div>' +
+        '<div style="color:#334155;margin-bottom:4px;"><b>Official Partners (Verified Text Attribution):</b> ' + cfg.partners.map(escFn).join(' • ') + '</div>' +
+        '<div style="color:#0d9488;font-weight:700;margin-bottom:4px;">' + cfg.fiveSteps.map(escFn).join(' • ') + ' &nbsp;|&nbsp; ' + cfg.fourPillars.map(escFn).join(' • ') + '</div>' +
+        '<div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;">' +
+          '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
+          '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
+        '</div>' +
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.0 • QR Verification Contract: Proposed (Production Flag: OFF until live WP verification)</div>';
+      if (document.body) document.body.appendChild(bar);
+      var btn = document.getElementById('v21CopyTagsBtn');
+      if (btn) {
+        btn.addEventListener('click', function() {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(tagsStr).then(function() {
+                if (window.showToastV21) window.showToastV21('✅ 10 Official Hashtags copied!');
+              });
+            }
+          } catch (_c) {}
+        });
+      }
+    } catch (_e) {}
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      renderV21BrandingStrip();
+      window.v21SyncBeneficiaryTotal();
+    });
+  } else {
+    renderV21BrandingStrip();
+    window.v21SyncBeneficiaryTotal();
+  }
 })();
 </script>
 
