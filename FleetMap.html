@@ -417,7 +417,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.0.0-p2';
+  var BUILD_ID = 'V21.0.0-p3';
   var vehicles = [];
   var impactSummary = null;
   var PUBLIC_CONFIG = {};
@@ -2258,7 +2258,7 @@ html, body {
 <script>
 (function(){
   'use strict';
-  window.APP_VERSION_V18 = 'V21.0.0-p2';
+  window.APP_VERSION_V18 = 'V21.0.0-p3';
   window.S360_V18_DATE_FORMAT = 'dd.mm.yyyy';
   window.KUMBHKARAN_PROD_EXEC_URL_V18 = 'https://script.google.com/macros/s/AKfycbzkgtTdkDlskqUQGESAGW9TlTTj9ZJjRR8NAE0KdM7w2YaN80xDpiXHBr7QzxJL9chwTQ/exec';
 
@@ -3139,7 +3139,7 @@ html, body {
         '</div>' +
         '<div class="v182-tabs">' +
           '<button type="button" class="v182-btn" onclick="nmbaOpenMapBookingModal()">सेवा वाहन बुकिंग</button>' +
-          '<button type="button" class="v182-btn" style="background:linear-gradient(135deg,#0d9488,#0b4f56)!important;" onclick="window.v182SwitchTab(\'forms\',null)">✨ 1-Step Seva Report</button>' +
+          '<button type="button" class="v182-btn" style="background:linear-gradient(135deg,#0d9488,#0b4f56)!important;" onclick="if(typeof window.openSevaSetuWizardV15===\'function\'){window.openSevaSetuWizardV15();}else{window.v182SwitchTab(\'forms\',null);}">✨ 1-Step Seva Report</button>' +
           '<button type="button" class="v182-btn" style="background:linear-gradient(135deg,#881337,#b45309)!important;" onclick="window.v2090OpenMagazineReport()">📘 Magazine Report</button>' +
           '<button type="button" class="v182-tab active" onclick="window.v182SwitchTab(\'reports\', this)">📊 Reports (D/W/M/Q)</button>' +
           '<button type="button" class="v182-tab" onclick="window.v182SwitchTab(\'campaign\', this)">📅 Campaign &amp; Readiness</button>' +
@@ -8745,6 +8745,380 @@ html, body {
   } else {
     renderV21BrandingStrip();
     window.v21SyncBeneficiaryTotal();
+  }
+})();
+</script>
+
+
+<!-- V21.0 Phase 3 — Dynamic Smart Seva Voice Assistant + Unified D/W/M/Q & Multi-Page Magazine Center -->
+<script id="v21Phase3Unified">
+(function() {
+  window.V21_VERSION = '21.0.0-p3';
+  window.V21_PHASE1_VERSION = '21.0.0-p3';
+
+  function fmtDDMMYYYY_(iso) {
+    if (!iso) return '';
+    var p = String(iso).slice(0, 10).split('-');
+    return p.length === 3 ? (p[2] + '.' + p[1] + '.' + p[0]) : String(iso);
+  }
+  function todayIso_() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function getActiveRole_() {
+    if (window.hqSession && window.hqSession.role) return String(window.hqSession.role);
+    if (window.bkCentreSession || window._v182CentreSession) return 'BK_CENTRE';
+    if (window.driverSession || window.currentDriver) return 'DRIVER';
+    return 'PUBLIC';
+  }
+  function getRealCentreName_(fallbackPad) {
+    var cs = window.bkCentreSession || window._v182CentreSession || window.currentCentreSession || null;
+    if (cs && (cs.centreName || cs.name)) return String(cs.centreName || cs.name);
+    var el = document.getElementById('s360CentreName') || document.getElementById('mapBkCentreName');
+    if (el && el.value && el.value.trim()) return el.value.trim();
+    return fallbackPad ? ('Centre PAD ' + fallbackPad) : 'All Active Centres (Synced Data)';
+  }
+  function gatherLiveSnapshot_() {
+    var vehs = window.allVehicles || window.fleetData || window.vehicles || window._mapVehicles || [];
+    if (!Array.isArray(vehs)) vehs = [];
+    var avail = vehs.filter(function(v) { return /avail|free|ready|active|running/i.test(String(v.status || v.state || '')); });
+    var byState = {};
+    vehs.forEach(function(v) {
+      var st = String(v.state || v.currentState || '').trim();
+      if (st) byState[st] = (byState[st] || 0) + 1;
+    });
+    var reps = [];
+    try {
+      var raw = localStorage.getItem('s360_v203_reports_log');
+      if (raw) reps = JSON.parse(raw) || [];
+    } catch (_e) {}
+    var totalBen = reps.reduce(function(acc, r) {
+      var n = parseInt(r.total || r.beneficiaries || 0, 10);
+      return acc + (isNaN(n) ? 0 : n);
+    }, 0);
+    return {
+      vehiclesCount: vehs.length,
+      availableCount: avail.length,
+      byState: byState,
+      vehicles: vehs,
+      reports: Array.isArray(reps) ? reps : [],
+      totalBeneficiaries: totalBen,
+      role: getActiveRole_(),
+      centreName: getRealCentreName_('')
+    };
+  }
+
+  // -------------------------------------------------------
+  // 1. DYNAMIC CROSS-PORTAL SMART SEVA VOICE ASSISTANT
+  // -------------------------------------------------------
+  var _lastTopicV21 = '';
+  var _replyCounterV21 = 0;
+
+  window.v21DynamicVoiceAsk = function(queryText) {
+    var q = String(queryText || '').trim();
+    var ql = q.toLowerCase();
+    var snap = gatherLiveSnapshot_();
+    var cfg = window.BRANDING_CONFIG_V21 || { partners: [], hashtags: [], fiveSteps: [], fourPillars: [] };
+    _replyCounterV21++;
+
+    if (!q) {
+      return 'Om Shanti! Aap fleet count, state vans, available vehicles, SUKHAM100/NMBA reports, ya Magazine Report ke baare me kuch bhi pooch sakte hain.';
+    }
+
+    // Security guard: never expose admin error logs or tokens via voice
+    if (/error\s*log|system\s*error|password|token|secret|pin\b/i.test(ql)) {
+      if (snap.role !== 'SUPER_ADMIN') {
+        return 'Suraksha ke karan error logs, passwords ya session tokens sirf authorized SUPER_ADMIN ke liye hi available hain.';
+      }
+      return 'SUPER_ADMIN mode active hai. Aap System_Error_Log ko Admin panel se secure audit ke saath dekh sakte hain.';
+    }
+
+    // Direct actions
+    if (/magazine|patrika|report\s*center|monthly\s*report|weekly\s*report|quarterly\s*report/i.test(ql)) {
+      _lastTopicV21 = 'magazine';
+      if (typeof window.v21OpenReportsAndMagazine === 'function') window.v21OpenReportsAndMagazine();
+      return 'Unified Reports & Magazine Center khol diya hai — aap Daily, Weekly, Monthly, Quarterly ya Custom Start/End Date select karke A4 Magazine bana sakte hain.';
+    }
+    if (/1[- ]?step|seva\s*report\s*open|nayi\s*report|submit\s*report/i.test(ql) && typeof window.openSevaSetuWizardV15 === 'function') {
+      _lastTopicV21 = 'report';
+      window.openSevaSetuWizardV15();
+      return '1-Step Seva Report form khol diya hai. Sabhi demographic counts dalne par Total apne aap update hoga.';
+    }
+    if (/book\s*van|booking|gadi\s*book|van\s*chahiye/i.test(ql)) {
+      _lastTopicV21 = 'booking';
+      if (typeof window.openBookingModal === 'function') window.openBookingModal();
+      return 'Seva Van Booking form khol diya hai. Agar WhatsApp number alag hai to Same uncheck karke Alternate number daal sakte hain.';
+    }
+    if (/gallery|photo|video/i.test(ql)) {
+      var gal = document.getElementById('gallerySection') || document.getElementById('publicGallery');
+      if (gal && gal.scrollIntoView) gal.scrollIntoView({ behavior: 'smooth' });
+      return 'Approved Campaign Photo & Video Gallery par le ja raha hoon.';
+    }
+
+    // Specific vehicle lookup (e.g. RJ38GA3463)
+    var vehMatch = q.match(/\b([A-Z]{2}\d{2}[A-Z]{1,2}\d{4})\b/i);
+    if (vehMatch) {
+      var reg = vehMatch[1].toUpperCase();
+      var found = snap.vehicles.find(function(v) { return String(v.regNo || v.vehicleNo || '').toUpperCase() === reg; });
+      if (found) {
+        return reg + ' ka current status "' + (found.status || 'Synced') + '" hai' +
+          (found.city || found.state ? (' — location: ' + [found.city, found.state].filter(Boolean).join(', ') + '.') : '.');
+      }
+      return reg + ' abhi current synced fleet list me nahi mila (' + snap.vehiclesCount + ' vehicles loaded). Sync button dabakar dobara pooch sakte hain.';
+    }
+
+    // State-wise live count check
+    var states = Object.keys(snap.byState);
+    for (var i = 0; i < states.length; i++) {
+      var stName = states[i];
+      if (stName.length >= 3 && ql.indexOf(stName.toLowerCase()) !== -1) {
+        return stName + ' me abhi ' + snap.byState[stName] + ' synced Seva vehicle' + (snap.byState[stName] > 1 ? 's' : '') + ' dikh rahe hain.';
+      }
+    }
+
+    // General fleet & availability Q&A (varied phrasing, no repetition loop)
+    if (/kitn[ie]|how many|total.*van|fleet|vehicle|gadi|available/i.test(ql)) {
+      _lastTopicV21 = 'fleet';
+      if (snap.vehiclesCount === 0) {
+        return 'Abhi fleet list live sync nahi hui hai (0 loaded). Kripya Sync button dabayein, main Fake number nahi batata.';
+      }
+      var topStates = Object.keys(snap.byState).sort(function(a, b) { return snap.byState[b] - snap.byState[a]; }).slice(0, 4)
+        .map(function(s) { return s + ' (' + snap.byState[s] + ')'; }).join(', ');
+      return (_replyCounterV21 % 2 === 0
+        ? 'Current synced data ke hisaab se kul ' + snap.vehiclesCount + ' Seva vehicles hain, jinme ' + snap.availableCount + ' available/active dikh rahe hain.'
+        : 'Live fleet snapshot: total ' + snap.vehiclesCount + ' vans load hain (' + snap.availableCount + ' active/available).')
+        + (topStates ? (' Pramukh states: ' + topStates + '.') : '');
+    }
+
+    // Programmes & beneficiaries Q&A
+    if (/programme|beneficiar|labharthi|sukham|nmba|report/i.test(ql)) {
+      _lastTopicV21 = 'impact';
+      if (!snap.reports.length) {
+        return 'Is browser session me abhi koi saved programme report record sync nahi hua hai. Aap 1-Step Seva Report se naya record jod sakte hain ya Sync karein.';
+      }
+      return 'Abhi ' + snap.reports.length + ' saved programme reports synced hain' +
+        (snap.totalBeneficiaries > 0 ? (' aur entered beneficiary total ' + snap.totalBeneficiaries + ' hai.') : ' (beneficiary totals sync pending).');
+    }
+
+    // Official branding / partners / hashtags Q&A
+    if (/partner|hashtag|tag|brand|step|pillar|kadam/i.test(ql)) {
+      if (/hashtag|tag/i.test(ql)) return 'Official 10 hashtags: ' + (cfg.hashtags || []).join(' ');
+      if (/step|kadam/i.test(ql)) return '5 Steps: ' + (cfg.fiveSteps || []).join(' • ');
+      if (/pillar/i.test(ql)) return '4 Pillars: ' + (cfg.fourPillars || []).join(' • ');
+      return '5 Official Partners: ' + (cfg.partners || []).length + ' ministries/institutions — MY Bharat (MoYAS), NMBA (MoSJE), NCB Mission SPANDAN (MHA), CBN (MoF), aur Medical Wing RERF.';
+    }
+
+    // Role & centre status
+    if (/role|login|centre|center|who am i|meri/i.test(ql)) {
+      return 'Aapka current role "' + snap.role + '" hai' + (snap.centreName ? (' — ' + snap.centreName) : '') + '.';
+    }
+
+    // Contextual fallback (never repeats a dead canned line)
+    return 'Maine aapka sawaal "' + q + '" samjha, lekin abhi iske liye synced live data available nahi hai (Role: ' + snap.role + ', Fleet: ' + snap.vehiclesCount + ' vans, Reports: ' + snap.reports.length + '). Aap vehicle number (e.g. RJ38GA3463), state name, available vans, reports, ya Magazine Report pooch sakte hain.';
+  };
+
+  // Wrap handleVoiceCommand to route Q&A dynamically while preserving legacy command handlers
+  var _prevVoiceHandler = window.handleVoiceCommand;
+  window.handleVoiceCommand = function(txt) {
+    var t = String(txt || '').trim();
+    if (/\?|kitn|how many|status|kahan|where|partner|hashtag|role|centre|summary|report|magazine|book|available/i.test(t)) {
+      var ans = window.v21DynamicVoiceAsk(t);
+      if (window.showToastV21) window.showToastV21('🤖 ' + ans);
+      var outEl = document.getElementById('voiceTranscript') || document.getElementById('v21VoiceAnswerBox');
+      if (outEl) outEl.textContent = ans;
+      try {
+        if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(ans);
+          u.lang = 'hi-IN';
+          window.speechSynthesis.speak(u);
+        }
+      } catch (_s) {}
+      return ans;
+    }
+    if (typeof _prevVoiceHandler === 'function') return _prevVoiceHandler.apply(this, arguments);
+    var fallbackAns = window.v21DynamicVoiceAsk(t);
+    if (window.showToastV21) window.showToastV21('🤖 ' + fallbackAns);
+    return fallbackAns;
+  };
+
+  // -------------------------------------------------------
+  // 2. UNIFIED REPORTS (D/W/M/Q/CUSTOM) + MULTI-PAGE MAGAZINE CENTER
+  // -------------------------------------------------------
+  window.v21OpenReportsAndMagazine = function() {
+    var existing = document.getElementById('v21UnifiedReportModal');
+    if (existing) existing.remove();
+    var escFn = window.escV21 || function(x) { return String(x == null ? '' : x); };
+    var cfg = window.BRANDING_CONFIG_V21 || { partners: [], hashtags: [], fiveSteps: [], fourPillars: [], campaignHindi: '' };
+    var snap = gatherLiveSnapshot_();
+    var today = todayIso_();
+    var monthStart = today.slice(0, 8) + '01';
+
+    var wrap = document.createElement('div');
+    wrap.id = 'v21UnifiedReportModal';
+    wrap.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.62);z-index:99990;display:flex;align-items:center;justify-content:center;padding:14px;';
+    wrap.innerHTML =
+      '<div style="background:#fff;border-radius:16px;max-width:960px;width:100%;max-height:92vh;overflow:auto;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);font-family:inherit;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid #0d9488;padding-bottom:10px;margin-bottom:12px;">' +
+          '<div>' +
+            '<div style="font-size:17px;font-weight:800;color:#0b4f56;">📘 Unified Reports &amp; Multi-Page Magazine Center (V21.0)</div>' +
+            '<div style="font-size:11.5px;color:#475569;">Scope: <b>' + escFn(snap.role) + '</b> • Centre: <b>' + escFn(snap.centreName) + '</b> • Real Synced Data Only</div>' +
+          '</div>' +
+          '<button type="button" id="v21UrClose" style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer;">✕ Close</button>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:12px;background:#f0fdfa;padding:10px;border-radius:10px;border:1px solid #99f6e4;">' +
+          '<div><label style="font-size:11px;font-weight:700;display:block;">Report Period</label>' +
+            '<select id="v21UrPeriod" style="width:100%;padding:7px;border-radius:8px;border:1px solid #cbd5e1;">' +
+              '<option value="DAILY">DAILY Report</option>' +
+              '<option value="WEEKLY">WEEKLY Report</option>' +
+              '<option value="MONTHLY" selected>MONTHLY Report</option>' +
+              '<option value="QUARTERLY">QUARTERLY Report</option>' +
+              '<option value="CUSTOM">CUSTOM Date Range</option>' +
+            '</select></div>' +
+          '<div><label style="font-size:11px;font-weight:700;display:block;">Start Date</label><input id="v21UrStart" type="date" value="' + monthStart + '" style="width:100%;padding:6px;border-radius:8px;border:1px solid #cbd5e1;" /></div>' +
+          '<div><label style="font-size:11px;font-weight:700;display:block;">End Date</label><input id="v21UrEnd" type="date" value="' + today + '" style="width:100%;padding:6px;border-radius:8px;border:1px solid #cbd5e1;" /></div>' +
+          '<div><label style="font-size:11px;font-weight:700;display:block;">Magazine Theme</label>' +
+            '<select id="v21UrTheme" style="width:100%;padding:7px;border-radius:8px;border:1px solid #cbd5e1;">' +
+              '<option value="teal">Teal &amp; Gold (Official)</option>' +
+              '<option value="crimson">Crimson Editorial</option>' +
+              '<option value="saffron">Saffron Youth</option>' +
+            '</select></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">' +
+          '<button type="button" id="v21UrGen" style="padding:8px 14px;border-radius:8px;border:0;background:#0b4f56;color:#fff;font-weight:800;cursor:pointer;">✨ Generate Multi-Page Magazine</button>' +
+          '<button type="button" id="v21UrPrint" style="padding:8px 14px;border-radius:8px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-weight:800;cursor:pointer;">🖨️ Print / Save PDF</button>' +
+          '<button type="button" id="v21UrCopyWa" style="padding:8px 14px;border-radius:8px;border:1px solid #15803d;background:#f0fdf4;color:#166534;font-weight:800;cursor:pointer;">📲 Copy WhatsApp Summary</button>' +
+        '</div>' +
+        '<div id="v21UrPreview" style="border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc;"></div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+
+    function setPeriodDates_(period) {
+      var sEl = document.getElementById('v21UrStart');
+      var eEl = document.getElementById('v21UrEnd');
+      if (!sEl || !eEl) return;
+      var now = new Date();
+      var start = new Date(now);
+      if (period === 'DAILY') start = new Date(now);
+      else if (period === 'WEEKLY') start.setDate(now.getDate() - 6);
+      else if (period === 'MONTHLY') start = new Date(now.getFullYear(), now.getMonth(), 1);
+      else if (period === 'QUARTERLY') {
+        var qm = Math.floor(now.getMonth() / 3) * 3;
+        start = new Date(now.getFullYear(), qm, 1);
+      } else return;
+      sEl.value = start.getFullYear() + '-' + String(start.getMonth() + 1).padStart(2, '0') + '-' + String(start.getDate()).padStart(2, '0');
+      eEl.value = todayIso_();
+    }
+
+    function buildPreview_() {
+      var period = document.getElementById('v21UrPeriod').value;
+      var sIso = document.getElementById('v21UrStart').value;
+      var eIso = document.getElementById('v21UrEnd').value;
+      var theme = document.getElementById('v21UrTheme').value;
+      var accent = theme === 'crimson' ? '#9f1239' : (theme === 'saffron' ? '#c2410c' : '#0b4f56');
+      var filtered = snap.reports.filter(function(r) {
+        var d = String(r.date || r.isoDate || '').slice(0, 10);
+        if (!d) return true;
+        return (!sIso || d >= sIso) && (!eIso || d <= eIso);
+      });
+      var sumBen = filtered.reduce(function(a, r) {
+        var n = parseInt(r.total || r.beneficiaries || 0, 10);
+        return a + (isNaN(n) ? 0 : n);
+      }, 0);
+      var rangeTxt = fmtDDMMYYYY_(sIso) + ' to ' + fmtDDMMYYYY_(eIso);
+      var box = document.getElementById('v21UrPreview');
+      box.innerHTML =
+        '<div style="background:' + accent + ';color:#fff;padding:18px;border-radius:10px;margin-bottom:10px;">' +
+          '<div style="font-size:11px;letter-spacing:1px;opacity:.9;">PAGE 1 — COVER • ' + escFn(period) + ' REPORT</div>' +
+          '<div style="font-size:20px;font-weight:900;margin:4px 0;">' + escFn(cfg.campaignHindi || 'नशा मुक्त युवा — विकसित भारत के लिए') + '</div>' +
+          '<div style="font-size:12.5px;"><b>Centre:</b> ' + escFn(snap.centreName) + ' &nbsp;|&nbsp; <b>Date Range:</b> ' + escFn(rangeTxt) + '</div>' +
+        '</div>' +
+        '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:10px;">' +
+          '<div style="font-size:11px;font-weight:800;color:' + accent + ';margin-bottom:6px;">PAGE 2 — IMPACT SUMMARY (ACTUAL ENTERED DATA)</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;text-align:center;">' +
+            '<div style="padding:10px;background:#f8fafc;border-radius:8px;border:1px solid #cbd5e1;"><div style="font-size:20px;font-weight:900;color:' + accent + ';">' + filtered.length + '</div><div style="font-size:11px;">Programmes</div></div>' +
+            '<div style="padding:10px;background:#f8fafc;border-radius:8px;border:1px solid #cbd5e1;"><div style="font-size:20px;font-weight:900;color:' + accent + ';">' + sumBen + '</div><div style="font-size:11px;">Beneficiaries</div></div>' +
+            '<div style="padding:10px;background:#f8fafc;border-radius:8px;border:1px solid #cbd5e1;"><div style="font-size:20px;font-weight:900;color:' + accent + ';">' + snap.vehiclesCount + '</div><div style="font-size:11px;">Synced Vehicles</div></div>' +
+          '</div>' +
+          (filtered.length === 0 ? '<p style="font-size:12px;color:#64748b;margin-top:8px;">Is date range me abhi koi saved programme record nahi mila (Zero Fake Numbers).</p>' : '') +
+        '</div>' +
+        '<div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:12px;">' +
+          '<div style="font-size:11px;font-weight:800;color:#0b4f56;margin-bottom:4px;">BACK PAGE — OFFICIAL PARTNERS &amp; PERMANENT QR CONTRACT</div>' +
+          '<div style="font-size:11px;color:#334155;margin-bottom:4px;">' + (cfg.partners || []).map(escFn).join(' • ') + '</div>' +
+          '<div style="font-size:11px;color:#0d9488;font-weight:700;">' + (cfg.fiveSteps || []).map(escFn).join(' • ') + ' | ' + (cfg.fourPillars || []).map(escFn).join(' • ') + '</div>' +
+          '<div style="font-size:10.5px;color:#475569;margin-top:4px;">' + escFn((cfg.hashtags || []).join(' ')) + '</div>' +
+          '<div style="font-size:10px;color:#92400e;margin-top:4px;"><b>QR Verification Status:</b> Proposed permanent route (<code>' + escFn(window.PERMANENT_QR_VERIFY_BASE_URL_V21 || '') + '</code>) — production QR generation OFF until live WP verification.</div>' +
+        '</div>';
+    }
+
+    document.getElementById('v21UrClose').onclick = function() { wrap.remove(); };
+    document.getElementById('v21UrPeriod').onchange = function() { setPeriodDates_(this.value); buildPreview_(); };
+    document.getElementById('v21UrGen').onclick = buildPreview_;
+    document.getElementById('v21UrTheme').onchange = buildPreview_;
+    document.getElementById('v21UrPrint').onclick = function() { window.print(); };
+    document.getElementById('v21UrCopyWa').onclick = function() {
+      var period = document.getElementById('v21UrPeriod').value;
+      var rangeTxt = fmtDDMMYYYY_(document.getElementById('v21UrStart').value) + ' - ' + fmtDDMMYYYY_(document.getElementById('v21UrEnd').value);
+      var msg = '🙏 ओम शांति!\n' + (cfg.campaignHindi || '') + '\n' + period + ' Report (' + rangeTxt + ')\nCentre: ' + snap.centreName + '\nProgrammes: ' + snap.reports.length + ' | Beneficiaries: ' + snap.totalBeneficiaries + '\n' + (cfg.hashtags || []).join(' ');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(function() { if (window.showToastV21) window.showToastV21('✅ WhatsApp Report Summary copied!'); });
+      }
+    };
+    buildPreview_();
+  };
+
+  // -------------------------------------------------------
+  // 3. FLOATING QUICK LAUNCHERS (Unified Reports/Magazine + Dynamic Voice)
+  // -------------------------------------------------------
+  function mountV21QuickBar_() {
+    try {
+      if (document.getElementById('v21Phase3QuickBar')) return;
+      var bar = document.createElement('div');
+      bar.id = 'v21Phase3QuickBar';
+      bar.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:99980;display:flex;gap:8px;flex-wrap:wrap;';
+      var bMag = document.createElement('button');
+      bMag.type = 'button';
+      bMag.textContent = '📘 Reports & Magazine';
+      bMag.style.cssText = 'padding:9px 13px;border-radius:999px;border:0;background:#0b4f56;color:#fff;font-size:12px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer;';
+      bMag.onclick = window.v21OpenReportsAndMagazine;
+      bar.appendChild(bMag);
+
+      var bV = document.createElement('button');
+      bV.type = 'button';
+      bV.textContent = '🎙️ Ask Seva AI';
+      bV.style.cssText = 'padding:9px 13px;border-radius:999px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:12px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;';
+      bV.onclick = function() {
+        var box = document.getElementById('v21VoiceQuickModal');
+        if (box) { box.remove(); return; }
+        box = document.createElement('div');
+        box.id = 'v21VoiceQuickModal';
+        box.style.cssText = 'position:fixed;left:14px;bottom:62px;z-index:99985;width:min(360px,92vw);background:#fff;border:2px solid #0d9488;border-radius:14px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.28);';
+        box.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong style="color:#0b4f56;font-size:13px;">🤖 Dynamic Seva Voice (V21.0)</strong><button type="button" id="v21VqClose" style="border:0;background:transparent;font-weight:900;cursor:pointer;">✕</button></div>' +
+          '<div id="v21VoiceAnswerBox" style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;padding:8px;font-size:12px;color:#0f172a;min-height:44px;margin-bottom:8px;">Poochhein: "Rajasthan me kitni vans hain?", "Total fleet?", "Official hashtags?", ya "Magazine Report kholo".</div>' +
+          '<div style="display:flex;gap:6px;"><input id="v21VqInp" placeholder="Type or speak question..." style="flex:1;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;" /><button type="button" id="v21VqRun" style="padding:7px 12px;border:0;border-radius:8px;background:#0b4f56;color:#fff;font-weight:800;cursor:pointer;">Ask</button></div>';
+        document.body.appendChild(box);
+        document.getElementById('v21VqClose').onclick = function() { box.remove(); };
+        var runFn = function() {
+          var v = document.getElementById('v21VqInp').value.trim();
+          var ans = window.handleVoiceCommand(v);
+          var out = document.getElementById('v21VoiceAnswerBox');
+          if (out) out.textContent = ans;
+        };
+        document.getElementById('v21VqRun').onclick = runFn;
+        document.getElementById('v21VqInp').onkeydown = function(e) { if (e.key === 'Enter') runFn(); };
+      };
+      bar.appendChild(bV);
+      if (document.body) document.body.appendChild(bar);
+    } catch (_e) {}
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountV21QuickBar_);
+  } else {
+    mountV21QuickBar_();
   }
 })();
 </script>
