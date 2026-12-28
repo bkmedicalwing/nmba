@@ -417,7 +417,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.0.0-p3';
+  var BUILD_ID = 'V21.0.0';
   var vehicles = [];
   var impactSummary = null;
   var PUBLIC_CONFIG = {};
@@ -2258,7 +2258,7 @@ html, body {
 <script>
 (function(){
   'use strict';
-  window.APP_VERSION_V18 = 'V21.0.0-p3';
+  window.APP_VERSION_V18 = 'V21.0.0';
   window.S360_V18_DATE_FORMAT = 'dd.mm.yyyy';
   window.KUMBHKARAN_PROD_EXEC_URL_V18 = 'https://script.google.com/macros/s/AKfycbzkgtTdkDlskqUQGESAGW9TlTTj9ZJjRR8NAE0KdM7w2YaN80xDpiXHBr7QzxJL9chwTQ/exec';
 
@@ -8530,7 +8530,7 @@ html, body {
   window.ENABLE_PROD_QR_VERIFY_V21 = false;
   window.PERMANENT_QR_VERIFY_BASE_URL_V21 = 'https://services.bkmedicalwing.org/sevasetu/verify/';
   window.BRANDING_CONFIG_V21 = {
-    version: '21.0.0-p1',
+    version: '21.0.0',
     logoMode: 'TEXT_ONLY_NO_UNVERIFIED_GOVT_LOGOS',
     campaignHindi: 'नशा मुक्त युवा — विकसित भारत के लिए | 100 सप्ताह का स्वस्थ जीवनशैली कार्यक्रम: सुखम 100 (SUKHAM100)',
     campaignEnglish: 'Drug-Free Youth — For a Viksit Bharat | 100-Week Healthy Lifestyle Programme: SUKHAM100',
@@ -9120,6 +9120,97 @@ html, body {
   } else {
     mountV21QuickBar_();
   }
+})();
+</script>
+
+
+<!-- V21.0 Phase 4 — Final Performance, Storage Hygiene & SUPER_ADMIN Error Dashboard -->
+<script id="v21Phase4Final">
+(function() {
+  window.V21_VERSION = '21.0.0';
+  window.V21_PHASE1_VERSION = '21.0.0';
+
+  // 1. Visibility-aware interval guard (saves battery/CPU on backgrounded mobile tabs without removing timers)
+  if (!window.__v21IntervalPatched && typeof window.setInterval === 'function') {
+    window.__v21IntervalPatched = true;
+    var _origSI = window.setInterval;
+    var _v21ActiveIntervals = 0;
+    window.setInterval = function(fn, ms) {
+      _v21ActiveIntervals++;
+      if (typeof fn === 'function' && Number(ms) >= 1000) {
+        var args = Array.prototype.slice.call(arguments, 2);
+        var wrapped = function() {
+          if (typeof document !== 'undefined' && document.hidden) return;
+          return fn.apply(this, args);
+        };
+        return _origSI.call(window, wrapped, ms);
+      }
+      return _origSI.apply(window, arguments);
+    };
+    window.v21GetIntervalCount = function() { return _v21ActiveIntervals; };
+  }
+
+  // 2. Read-only localStorage diagnostic helper (100% backward-compatible with all existing keys)
+  window.v21StorageSummary = function() {
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+    } catch (_e) {}
+    return { count: keys.length, keys: keys.sort() };
+  };
+
+  // 3. SUPER_ADMIN-only System_Error_Log Dashboard (strict server-side auth enforced by listSystemErrorsV17)
+  window.v21OpenSystemErrorDashboard = function() {
+    var role = (window.hqSession && window.hqSession.role) ? String(window.hqSession.role) : '';
+    var tok = (window.hqSession && window.hqSession.token) ? String(window.hqSession.token) : '';
+    if (role !== 'SUPER_ADMIN' || !tok) {
+      if (window.showToastV21) window.showToastV21('🔒 System Error Log sirf SUPER_ADMIN ke liye hai.', 'warn');
+      return;
+    }
+    var old = document.getElementById('v21ErrDashModal');
+    if (old) old.remove();
+    var escFn = window.escV21 || function(x) { return String(x == null ? '' : x); };
+    var wrap = document.createElement('div');
+    wrap.id = 'v21ErrDashModal';
+    wrap.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.64);z-index:99995;display:flex;align-items:center;justify-content:center;padding:14px;';
+    wrap.innerHTML =
+      '<div style="background:#fff;border-radius:14px;max-width:860px;width:100%;max-height:86vh;overflow:auto;padding:16px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #991b1b;padding-bottom:8px;margin-bottom:10px;">' +
+          '<strong style="color:#991b1b;font-size:15px;">🛡️ System_Error_Log (SUPER_ADMIN Only)</strong>' +
+          '<button type="button" id="v21ErrClose" style="border:1px solid #cbd5e1;background:#f8fafc;padding:5px 10px;border-radius:8px;font-weight:800;cursor:pointer;">✕ Close</button>' +
+        '</div>' +
+        '<div id="v21ErrBody" style="font-size:12px;color:#334155;">Loading redacted error logs...</div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    document.getElementById('v21ErrClose').onclick = function() { wrap.remove(); };
+    if (typeof window.gasCall !== 'function') {
+      document.getElementById('v21ErrBody').textContent = 'Backend GAS bridge unavailable in this preview.';
+      return;
+    }
+    window.gasCall('listSystemErrorsV17', [tok, {}], function(res) {
+      var items = (res && res.items) || [];
+      var body = document.getElementById('v21ErrBody');
+      if (!items.length) { body.textContent = '✅ Koi unresolved system error nahi mila.'; return; }
+      body.innerHTML = items.slice(0, 40).map(function(it) {
+        return '<div style="border:1px solid #e2e8f0;border-radius:8px;padding:8px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;align-items:center;">' +
+          '<div><b>' + escFn(it.module || 'app') + '.' + escFn(it.fnName || '') + '</b> [' + escFn(it.status || 'UNRESOLVED') + ']<div style="color:#64748b;">' + escFn(it.message || '') + '</div></div>' +
+          (it.status !== 'RESOLVED' ? '<button type="button" data-eid="' + escFn(it.errorId) + '" class="v21ResErrBtn" style="padding:4px 9px;border:0;border-radius:6px;background:#0b4f56;color:#fff;font-size:11px;cursor:pointer;">Resolve</button>' : '') +
+        '</div>';
+      }).join('');
+      Array.prototype.forEach.call(body.querySelectorAll('.v21ResErrBtn'), function(b) {
+        b.onclick = function() {
+          var eid = b.getAttribute('data-eid');
+          window.gasCall('resolveSystemErrorV17', [tok, eid], function() {
+            if (window.showToastV21) window.showToastV21('✅ Resolved ' + eid);
+            window.v21OpenSystemErrorDashboard();
+          });
+        };
+      });
+    }, function(err) {
+      var body = document.getElementById('v21ErrBody');
+      if (body) body.textContent = 'Access denied or error: ' + (err && err.message ? err.message : err);
+    });
+  };
 })();
 </script>
 
