@@ -197,9 +197,23 @@ window.v19Toast = function (msg) {
 <style id="v2086DisableAutoDemoTemp">
 #v2081DemoFab, #v2081DemoPanel, #v2081Caption, #v2081Spot, #v2081Cursor { display: none !important; visibility: hidden !important; pointer-events: none !important; }
 </style>
+
+<style id="v211CleanUiFixes">
+  button[onclick*="SmartPhoto"], button[onclick*="smartPhoto"], .v18-smart-photo-btn { display: none !important; }
+  #v211SearchGuardNote { font-size: 11px; color: #0b4f56; font-weight: 600; }
+</style>
+
+<style id="v212LayoutPolish">
+  .gallery-card, #gallerySection, #publicGallery { max-width: 100% !important; box-sizing: border-box; }
+  .v212-kpi-muted { opacity: 0.65; }
+  .v212-chip { display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;border:1px solid #0d9488;background:#f0fdfa;color:#0b4f56;font-size:11px;font-weight:700;cursor:pointer;margin:2px; }
+  .v212-chip:hover { background:#ccfbf1; }
+  .v212-pin-legend { display:flex;gap:8px;flex-wrap:wrap;font-size:10.5px;margin:6px 0;color:#334155; }
+  .v212-dot { display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:middle; }
+</style>
 </head>
 <body>
-  <div class="version-bar">NMBA &amp; RERF — V21.0 • Public Seva Impact &amp; Teacher Booking</div>
+  <div class="version-bar">NMBA &amp; RERF — V21.2 • Public Seva Impact &amp; Teacher Booking</div>
   <div id="nmbaMapToast" class="toast hidden" role="status"></div>
 
 
@@ -417,7 +431,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.0.0';
+  var BUILD_ID = 'V21.2.0';
   var vehicles = [];
   var impactSummary = null;
   var PUBLIC_CONFIG = {};
@@ -876,7 +890,7 @@ window.v19Toast = function (msg) {
   }
 
 
-  function nmbaOpenMapBookingModal() { if(!window._v182CentreSession?.token||window._v182CentreSession.mustChangePassword)return openCentreLoginModalV182();
+  function nmbaOpenMapBookingModal() { if(window._v211VoiceAutoCalling){ if(window.showToastV21) window.showToastV21('Booking ke liye pehle BK Centre Login karein.','warn'); return; } if(!window._v182CentreSession?.token||window._v182CentreSession.mustChangePassword)return openCentreLoginModalV182(); window._v211BookingJustSubmitted = false; window._v211ConfirmAsked = false; setTimeout(function(){ if(typeof window.v21AutoFillBookingFromSession==='function') window.v21AutoFillBookingFromSession(); }, 60);
     var sel = document.getElementById('mapBkVehicleSelect');
     sel.textContent = '';
     sel.add(new Option('HQ Assignment / मुख्यालय आवंटन', ''));
@@ -950,7 +964,7 @@ window.v19Toast = function (msg) {
       flexConsent: document.getElementById('bkFlexConsent').checked,
       remarks: ''
     };
-    payload.centreToken=window._v182CentreSession?.token;gasCall('saveMapBooking', [payload], function(res) {
+    payload.centreToken=window._v182CentreSession?.token;window._mapVoiceAwaitingField='';window._v211ConfirmAsked=false;window._v211BookingJustSubmitted=true;gasCall('saveMapBooking', [payload], function(res) {
       document.getElementById('mapRecentBookingsList').textContent =
         '✅ Request saved! Token: ' + res.token + ' | Private Access Key: ' + res.accessToken + ' (Save this key to track/respond)';
       showToast('Booking request submitted: ' + res.token);
@@ -1537,8 +1551,16 @@ function askNextMissingBookingFieldV15() {
     ctrEl.focus();
     mapSpeakReplyV15('कृपया अपने ब्रह्माकुमारी केंद्र का नाम बताएं।', 'Please tell me your Brahma Kumaris centre name.');
   } else {
+    if (window._v211BookingJustSubmitted) {
+      window._mapVoiceAwaitingField = '';
+      return;
+    }
     var dtVal = (document.getElementById('mapBkDate') && document.getElementById('mapBkDate').value) || 'आज';
+    if (window._mapVoiceAwaitingField === 'confirm_submit' && window._v211ConfirmAsked) {
+      return;
+    }
     window._mapVoiceAwaitingField = 'confirm_submit';
+    window._v211ConfirmAsked = true;
     mapSpeakReplyV15(
       'सभी जानकारी भर गई है — नाम: ' + nameEl.value.trim() + ', केंद्र: ' + ctrEl.value.trim() + ', तारीख: ' + dtVal + '। क्या मैं बुकिंग सबमिट कर दूँ? हाँ या सबमिट बोलें।',
       'All details filled — Name: ' + nameEl.value.trim() + ', Centre: ' + ctrEl.value.trim() + ', Date: ' + dtVal + '. Should I submit the booking? Say Yes or Submit.'
@@ -2258,7 +2280,7 @@ html, body {
 <script>
 (function(){
   'use strict';
-  window.APP_VERSION_V18 = 'V21.0.0';
+  window.APP_VERSION_V18 = 'V21.2.0';
   window.S360_V18_DATE_FORMAT = 'dd.mm.yyyy';
   window.KUMBHKARAN_PROD_EXEC_URL_V18 = 'https://script.google.com/macros/s/AKfycbzkgtTdkDlskqUQGESAGW9TlTTj9ZJjRR8NAE0KdM7w2YaN80xDpiXHBr7QzxJL9chwTQ/exec';
 
@@ -2481,7 +2503,7 @@ html, body {
             '<button type="button" class="v18-btn v18-btn-gold" onclick="v18DownloadPressDoc()">📄 Download DOCX/DOC</button>' +
           '</div>' +
         '</div>';
-      window.v18OpenModal('📰 Press Note Generator (प्रेस विज्ञप्ति — V20.9.0)', html);
+      window.v18OpenModal('📰 Press Note Generator (प्रेस विज्ञप्ति — V21.1)', html);
       window._v18LastPressText = fullTxt;
     }
     window.KumbhkaranAdapterV18.call('generatePressNoteZeroApiV18', s, function(res){
@@ -2582,7 +2604,7 @@ html, body {
           '<button type="button" class="v18-btn v18-btn-soft" onclick="v18ShareText(\'Programme Permission\', document.getElementById(\'v18WaBox\').value)">↗ Share</button>' +
         '</div>' +
       '</div>';
-    window.v18OpenModal('🏫 Pre-Event School / Authority Permission (V20.9.0)', html);
+    window.v18OpenModal('🏫 Pre-Event School / Authority Permission (V21.2)', html);
   };
 
   window.v18PickCentre = function(c) {
@@ -2646,7 +2668,7 @@ html, body {
         '<label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:700;"><input id="v18VConsent" type="checkbox" style="width:auto;" /> Consent granted for using name/photo in public reports &amp; media</label>' +
         '<div class="v18-row"><button type="button" class="v18-btn v18-btn-teal" onclick="v18SaveVip()">💾 Save VIP Proforma</button></div>' +
       '</div>';
-    window.v18OpenModal('🎙️ VIP / Speaker Proforma (V20.9.0)', html, 'Permission');
+    window.v18OpenModal('🎙️ VIP / Speaker Proforma (V21.2)', html, 'Permission');
   };
 
   window.v18SaveVip = function() {
@@ -2667,7 +2689,7 @@ html, body {
   window.openPostEventConfirmModalV18 = function() {
     var html =
       '<div class="v18-card">' +
-        '<span class="v18-badge">Workflow 3/3 • Post-Event Confirmation • No Fabricated Splits</span>' +
+        '<span class="v18-badge">Workflow 3/3 • Post-Event Confirmation • Actual Entered Counts Only</span>' +
         '<div class="v18-grid-2">' +
           '<input id="v18CInst" class="v18-inp" placeholder="Institution / School Name *" />' +
           '<input id="v18CPrin" class="v18-inp" placeholder="Principal / Authority Name" />' +
@@ -2686,7 +2708,7 @@ html, body {
         '<div class="v18-row"><button type="button" class="v18-btn v18-btn-teal" onclick="v18SavePostConfirm()">✅ Save Confirmation &amp; Issue Certificate ID</button></div>' +
         '<div id="v18PostOut"></div>' +
       '</div>';
-    window.v18OpenModal('✅ Post-Event Confirmation & Certificate (V20.9.0)', html, 'Permission');
+    window.v18OpenModal('✅ Post-Event Confirmation & Certificate (V21.2)', html, 'Permission');
   };
 
   window.v18ToggleTotalOnly = function() {
@@ -2819,7 +2841,7 @@ html, body {
         '</div>' +
         '<div id="v181CampOut" style="margin-top:8px;"></div>' +
       '</div>';
-    if (typeof window.v18OpenModal === 'function') window.v18OpenModal('🗓️ Advance Seva Campaign Planner (V20.9.0)', html);
+    if (typeof window.v18OpenModal === 'function') window.v18OpenModal('🗓️ Advance Seva Campaign Planner (V21.2)', html);
   };
 
   window.v181GenerateCampaign = function() {
@@ -3005,7 +3027,7 @@ html, body {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V20.9.0)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
+        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.2)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
         '<p>HQ द्वारा सत्यापित PAD और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
@@ -3194,7 +3216,7 @@ html, body {
         '<div id="v182CmpOut"></div>';
     } else if (tab === 'opps') {
       body.innerHTML =
-        '<p style="font-size:12px;color:#475569;margin-top:0;">स्कूल, कॉलेज, अस्पताल, जेल व सार्वजनिक स्थानों की प्राथमिकता सूची (Zero API — <code>Do Not Contact</code> अपने आप बाहर)।</p>' +
+        '<p style="font-size:12px;color:#475569;margin-top:0;">स्कूल, कॉलेज, अस्पताल, जेल व सार्वजनिक स्थानों की प्राथमिकता सूची (Offline-Ready — <code>Do Not Contact</code> अपने आप बाहर)।</p>' +
         '<button type="button" class="v182-btn" onclick="window.v182RunOpps()">🔍 Load Prioritized Opportunities</button>' +
         '<div id="v182OppOut"></div>';
     } else if (tab === 'team') {
@@ -3594,7 +3616,7 @@ html, body {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:790px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr v1821-no-print"><h3>🏆 Branded Appreciation Certificate (V20.9.0)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v1821CertModal\').remove()">← वापस (Back)</button></div>' +
+        '<div class="v182-hdr v1821-no-print"><h3>🏆 Branded Appreciation Certificate (V21.2)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v1821CertModal\').remove()">← वापस (Back)</button></div>' +
         '<div class="v197-cert-outer" id="v1821CertPrintArea">' +
           '<div class="v197-cert-inner">' +
             '<img src="' + (window.BK_SHIV_BABA_LOGO_URI || '') + '" alt="Brahma Kumaris Shiv Baba" style="height:56px;width:auto;margin:0 auto 6px;display:block;" />' +
@@ -3779,7 +3801,7 @@ html, body {
       r[fnName].apply(r, args || []);
       return;
     }
-    cb && cb({ ok: true, mode: 'ZERO_API', note: 'Offline Zero API preview.' });
+    cb && cb({ ok: true, mode: 'ZERO_API', note: 'Offline Offline-Ready preview.' });
   }
 
   function todayDMY() {
@@ -3804,7 +3826,7 @@ html, body {
     bd.innerHTML =
       '<div class="v182-card" style="max-width:860px;" role="dialog" aria-modal="true">' +
         '<div class="v182-hdr v182p-no-print"><h3>📸 Smart Photo Studio</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182PhotoModal\').remove()">← वापस (Back)</button></div>' +
-        '<div class="v182p-no-print" style="font-size:12px;color:#334155;margin-bottom:8px;"><b>Zero API Mode (Default):</b> फोटो चुनते ही नीचे की जानकारी से हिंदी/इंग्लिश कैप्शन बन जाएगा। यदि HQ API Vault में Gemini Vision Key जोड़ी गई है, तो बैनर टेक्स्ट व <b>अनुमानित भीड़ रेंज (Preview)</b> भी दिखेगी — अंतिम संख्या हमेशा आप कन्फ़र्म करेंगे।</div>' +
+        '<div class="v182p-no-print" style="font-size:12px;color:#334155;margin-bottom:8px;"><b>Offline-Ready Mode (Default):</b> फोटो चुनते ही नीचे की जानकारी से हिंदी/इंग्लिश कैप्शन बन जाएगा। यदि HQ API Vault में Gemini Vision Key जोड़ी गई है, तो बैनर टेक्स्ट व <b>अनुमानित भीड़ रेंज (Preview)</b> भी दिखेगी — अंतिम संख्या हमेशा आप कन्फ़र्म करेंगे।</div>' +
         '<div class="v182-grid v182p-no-print">' +
           '<div><label class="v182-lbl">Programme Name</label><input id="v182pProg" class="v182-inp" value="' + esc(prog) + '" /></div>' +
           '<div><label class="v182-lbl">Venue / School / Place</label><input id="v182pVenue" class="v182-inp" value="' + esc(venue) + '" placeholder="e.g. Govt School, Abu Road" /></div>' +
@@ -3906,7 +3928,7 @@ html, body {
       return '<div class="v182p-card ' + (it.isCircle ? 'is-speaker' : '') + '">' +
         '<div class="v182p-img-wrap ' + (it.isCircle ? 'circle' : '') + '"><img src="' + esc(it.dataUrl) + '" alt="' + esc(it.name) + '" /></div>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">' +
-          '<span class="v182p-pill ' + (it.mode !== 'ZERO_API' ? 'v182p-pill-ai' : '') + '">' + esc(it.mode === 'ZERO_API' ? 'Zero API' : 'AI Preview') + '</span>' +
+          '<span class="v182p-pill ' + (it.mode !== 'ZERO_API' ? 'v182p-pill-ai' : '') + '">' + esc(it.mode === 'ZERO_API' ? 'Offline-Ready' : 'AI Preview') + '</span>' +
           '<span style="font-size:10.5px;color:#92400e;font-weight:700;">Est. Count: ' + esc(it.aiRange) + '</span>' +
         '</div>' +
         '<label class="v182-lbl">Hindi Caption (Editable)</label>' +
@@ -4399,7 +4421,7 @@ html, body {
     var dispName = (state.name || '').trim() || 'आपका नाम';
     var dispCity = (state.city || '').trim() || 'आपका शहर';
     var dispDate = state.date || todayDMY();
-    var vehLabel = (state.vehicleId || '').trim() ? ('कुंभकरण रथ • ' + state.vehicleId) : 'कुंभकरण रथ';
+    var vehLabel = (state.vehicleId || '').trim() ? ('नशा मुक्त युवा सेवा रथ • ' + state.vehicleId) : 'नशा मुक्त युवा सेवा रथ';
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#fde68a'; ctx.font = 'bold 31px "Noto Sans Devanagari", system-ui, sans-serif';
@@ -4412,7 +4434,7 @@ html, body {
     drawRoundedRect(ctx, sX + sW - 268, sY + 18, 244, 68, 34); ctx.fill();
     ctx.fillStyle = '#073940'; ctx.textAlign = 'center';
     ctx.font = '900 22px "Noto Sans Devanagari", system-ui, sans-serif';
-    ctx.fillText(vehLabel.length > 20 ? 'कुंभकरण रथ' : vehLabel, sX + sW - 146, sY + 60);
+    ctx.fillText(vehLabel.length > 20 ? 'नशा मुक्त युवा सेवा रथ' : vehLabel, sX + sW - 146, sY + 60);
 
     // 6. VIRAL FOMO CTA STRIP WITH MINI QR
     var fX = 148, fY = 1726, fW = W - 296, fH = 114;
@@ -4451,7 +4473,7 @@ html, body {
         '<div class="v183-hdr">' +
           '<div>' +
             '<h3>📸 नशा मुक्त वीर — Live Digital Selfie Point</h3>' +
-            '<p>ब्रह्माकुमारीज़ • मेडिकल विंग (RERF) | नशा मुक्त भारत अभियान • 100% Privacy-First (₹0 API)</p>' +
+            '<p>ब्रह्माकुमारीज़ • मेडिकल विंग (RERF) | नशा मुक्त भारत अभियान • 100% Privacy-First</p>' +
           '</div>' +
           '<button type="button" class="v183-close" id="v183SelfieClose">✕ बंद करें</button>' +
         '</div>' +
@@ -5204,8 +5226,8 @@ html, body {
       '<div class="v19-modal">' +
         '<div class="v19-hdr">' +
           '<div>' +
-            '<h3>🤝 Seva Suvidha / Seva Avsar — Nearby Institutions (V20.9.0)</h3>' +
-            '<p>' + (act ? ('Active Scope: ' + esc(act.label)) : 'Login as BK Centre (PAD No) or HQ Admin to save & sync institutions') + ' • Zero API • Manual WhatsApp</p>' +
+            '<h3>🤝 Seva Suvidha / Seva Avsar — Nearby Institutions (V21.2)</h3>' +
+            '<p>' + (act ? ('Active Scope: ' + esc(act.label)) : 'Login as BK Centre (PAD No) or HQ Admin to save & sync institutions') + ' • Offline-Ready • Manual WhatsApp</p>' +
           '</div>' +
           '<button type="button" class="v19-close" id="v19Close">✕ बंद करें</button>' +
         '</div>' +
@@ -5353,7 +5375,7 @@ html, body {
     function renderDiscoverTab() {
       bodyEl.innerHTML =
         '<div class="v19-card">' +
-          '<b style="font-size:13px;color:#0b4f56;">📍 Find Nearby Schools, Colleges, Universities &amp; Hospitals (Zero Paid API)</b>' +
+          '<b style="font-size:13px;color:#0b4f56;">📍 Find Nearby Schools, Colleges, Universities &amp; Hospitals</b>' +
           '<div class="v19-row" style="margin-top:6px;">' +
             '<div><label class="v19-lbl">Latitude</label><input id="v19Lat" class="v19-in" placeholder="e.g. 24.4820" value="' + esc(_v19State.centreLat) + '"></div>' +
             '<div><label class="v19-lbl">Longitude</label><input id="v19Lng" class="v19-in" placeholder="e.g. 72.7830" value="' + esc(_v19State.centreLng) + '"></div>' +
@@ -5441,7 +5463,7 @@ html, body {
     function renderToolsTab() {
       bodyEl.innerHTML =
         '<div class="v19-card">' +
-          '<b style="font-size:14px;color:#0b4f56;">🚀 Integrated Seva Tools &amp; Branding Hub (V20.9.0)</b>' +
+          '<b style="font-size:14px;color:#0b4f56;">🚀 Integrated Seva Tools &amp; Branding Hub (V21.2)</b>' +
           '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px;">' +
             '<button type="button" class="v19-btn v19-gold" onclick="if(window.openNashaMuktVeerSelfieV183)openNashaMuktVeerSelfieV183({});">📸 नशा मुक्त वीर Selfie Point</button>' +
             '<button type="button" class="v19-btn v19-teal" onclick="if(window.openOfficialCertModalV182)openOfficialCertModalV182({});">🏅 Official Certificate (NMBA•MY Bharat•SUKHAM100)</button>' +
@@ -5573,7 +5595,7 @@ window.v201LiveNearbyOsm = function(lat, lng, radVal, catVal, statEl, boxEl, esc
             (it.source ? (' <span style="font-size:10px;background:#fef3c7;color:#92400e;padding:1px 6px;border-radius:99px;font-weight:700;">' + escFn(it.source) + '</span>') : '') +
             '<div style="font-size:11.5px;color:#475569;margin-top:2px;">' + kmTxt + (it.address ? (' • ' + escFn(it.address)) : '') + '</div>' +
             '<div style="font-size:12px;margin-top:4px;">' +
-              (it.mobile ? ('<b>📞 ' + escFn(it.mobile) + '</b>') : '<span style="color:#b45309;font-size:11px;">Phone Maps par check karein (Zero Fake Numbers)</span>') +
+              (it.mobile ? ('<b>📞 ' + escFn(it.mobile) + '</b>') : '<span style="color:#b45309;font-size:11px;">Phone Maps par check karein (Verified Records Only)</span>') +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -8307,7 +8329,7 @@ html, body {
     bd.innerHTML =
       '<div style="background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:16px;padding:0;box-shadow:0 24px 60px rgba(0,0,0,.4);">' +
         '<div style="background:linear-gradient(135deg,#0b4f56,#9f1239);color:#fff;padding:14px 18px;border-radius:16px 16px 0 0;display:flex;justify-content:space-between;align-items:center;">' +
-          '<div><div style="font-size:16px;font-weight:900;">📰 Official Newsroom Press Release (V20.9.0)</div>' +
+          '<div><div style="font-size:16px;font-weight:900;">📰 Official Newsroom Press Release (V21.2)</div>' +
           '<div style="font-size:11px;opacity:.9;">NMBA (MoSJE, Govt. of India) • SUKHAM100 • Brahma Kumaris Medical Wing (RERF)</div></div>' +
           '<button type="button" onclick="document.getElementById(\'v204PressModal\').remove()" style="border:0;background:rgba(255,255,255,.2);color:#fff;padding:6px 12px;border-radius:8px;font-weight:800;cursor:pointer;">← वापस</button>' +
         '</div>' +
@@ -8848,7 +8870,7 @@ html, body {
     }
     if (/book\s*van|booking|gadi\s*book|van\s*chahiye/i.test(ql)) {
       _lastTopicV21 = 'booking';
-      if (typeof window.openBookingModal === 'function') window.openBookingModal();
+      if (typeof window.nmbaOpenMapBookingModal === 'function') { window._v211VoiceAutoCalling = true; try { window.nmbaOpenMapBookingModal(); } finally { window._v211VoiceAutoCalling = false; } }
       return 'Seva Van Booking form khol diya hai. Agar WhatsApp number alag hai to Same uncheck karke Alternate number daal sakte hain.';
     }
     if (/gallery|photo|video/i.test(ql)) {
@@ -9042,7 +9064,7 @@ html, body {
             '<div style="padding:10px;background:#f8fafc;border-radius:8px;border:1px solid #cbd5e1;"><div style="font-size:20px;font-weight:900;color:' + accent + ';">' + sumBen + '</div><div style="font-size:11px;">Beneficiaries</div></div>' +
             '<div style="padding:10px;background:#f8fafc;border-radius:8px;border:1px solid #cbd5e1;"><div style="font-size:20px;font-weight:900;color:' + accent + ';">' + snap.vehiclesCount + '</div><div style="font-size:11px;">Synced Vehicles</div></div>' +
           '</div>' +
-          (filtered.length === 0 ? '<p style="font-size:12px;color:#64748b;margin-top:8px;">Is date range me abhi koi saved programme record nahi mila (Zero Fake Numbers).</p>' : '') +
+          (filtered.length === 0 ? '<p style="font-size:12px;color:#64748b;margin-top:8px;">Is date range me abhi koi saved programme record nahi mila (Verified Records Only).</p>' : '') +
         '</div>' +
         '<div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:12px;">' +
           '<div style="font-size:11px;font-weight:800;color:#0b4f56;margin-bottom:4px;">BACK PAGE — OFFICIAL PARTNERS &amp; PERMANENT QR CONTRACT</div>' +
@@ -9211,6 +9233,147 @@ html, body {
       if (body) body.textContent = 'Access denied or error: ' + (err && err.message ? err.message : err);
     });
   };
+})();
+</script>
+
+
+<script id="v211VoiceEchoAndSearchGuard">
+(function() {
+  window.V21_VERSION = '21.2.0';
+  // Prevent voice dictation from accidentally typing into FleetMap search input while voice panel is active
+  function guardSearch_() {
+    var s = document.getElementById('searchBox') || document.getElementById('mapSearch');
+    var vPanel = document.getElementById('mapVoicePanel') || document.getElementById('v21VoiceQuickModal');
+    if (s && !s.dataset.v211Guarded) {
+      s.dataset.v211Guarded = '1';
+      s.addEventListener('focus', function() {
+        if (window._v211SpeakingNow && window.speechSynthesis) {
+          try { window.speechSynthesis.cancel(); } catch (_e) {}
+        }
+      });
+    }
+    if (window.speechSynthesis && !window.__v211SpeakPatched) {
+      window.__v211SpeakPatched = true;
+      var _origSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+      window.speechSynthesis.speak = function(utt) {
+        try {
+          window._v211SpeakingNow = true;
+          if (utt && typeof utt.onend !== 'function') {
+            utt.onend = function() { window._v211SpeakingNow = false; };
+          } else if (utt) {
+            var prevEnd = utt.onend;
+            utt.onend = function(e) { window._v211SpeakingNow = false; try { prevEnd(e); } catch (_p) {} };
+          }
+          setTimeout(function() { window._v211SpeakingNow = false; }, 9000);
+        } catch (_e) {}
+        return _origSpeak(utt);
+      };
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', guardSearch_);
+  else guardSearch_();
+})();
+</script>
+
+
+<script id="v212AllRemainingFixes">
+(function() {
+  window.V21_VERSION = '21.2.0';
+  window.V21_PHASE1_VERSION = '21.2.0';
+
+  // 1. Unified Consent-Based Team Caption Suggestion Chips (NO silent auto face-recognition!)
+  window.v21SuggestTeamCaptions = function(targetElId) {
+    var roster = [];
+    try {
+      var raw = localStorage.getItem('v2090_team_roster');
+      if (raw) roster = JSON.parse(raw) || [];
+    } catch (_e) {}
+    if (!Array.isArray(roster) || !roster.length) {
+      return [];
+    }
+    var suggestions = roster
+      .filter(function(m) { return m && m.name && m.consentPublish !== false; })
+      .map(function(m) {
+        return {
+          name: String(m.name),
+          role: String(m.role || 'Team Member'),
+          caption: String(m.name) + ' (' + String(m.role || 'Speaker') + ')'
+        };
+      });
+    var host = targetElId ? document.getElementById(targetElId) : null;
+    if (host) {
+      var escFn = window.escV21 || function(x) { return String(x == null ? '' : x); };
+      host.innerHTML = '<div style="font-size:11px;color:#475569;margin-bottom:4px;">Manual Confirm Chips (tap to add to caption — consent verified):</div>' +
+        suggestions.map(function(s) {
+          return '<button type="button" class="v212-chip" data-cap="' + escFn(s.caption) + '">+ ' + escFn(s.caption) + '</button>';
+        }).join('');
+      Array.prototype.forEach.call(host.querySelectorAll('.v212-chip'), function(btn) {
+        btn.onclick = function() {
+          var cap = btn.getAttribute('data-cap') || '';
+          var inp = document.getElementById('s360Highlights') || document.getElementById('s360SpeakersInp');
+          if (inp && cap) {
+            inp.value = inp.value ? (inp.value + ', ' + cap) : cap;
+            if (window.showToastV21) window.showToastV21('✅ Added: ' + cap);
+          }
+        };
+      });
+    }
+    return suggestions;
+  };
+
+  // 2. Colour-Coded Institution Map Pins (Leaflet-safe, synced with Overpass results)
+  window.v21RenderInstitutionPinsOnMap = function(items) {
+    try {
+      var mapObj = window.map || window._leafletMap || window.fleetMap;
+      if (!mapObj || typeof L === 'undefined' || !Array.isArray(items)) return 0;
+      if (window._v212InstLayer) {
+        try { mapObj.removeLayer(window._v212InstLayer); } catch (_r) {}
+      }
+      var layer = L.layerGroup();
+      var colorFor = function(cat) {
+        var c = String(cat || '').toLowerCase();
+        if (c.indexOf('school') !== -1) return '#2563eb';
+        if (c.indexOf('college') !== -1 || c.indexOf('univ') !== -1) return '#7c3aed';
+        if (c.indexOf('hosp') !== -1 || c.indexOf('clinic') !== -1) return '#dc2626';
+        if (c.indexOf('indus') !== -1 || c.indexOf('factor') !== -1) return '#ea580c';
+        return '#0d9488';
+      };
+      var added = 0;
+      var escFn = window.escV21 || function(x) { return String(x == null ? '' : x); };
+      items.forEach(function(it) {
+        var la = parseFloat(it.lat != null ? it.lat : (it.center && it.center.lat));
+        var ln = parseFloat(it.lon != null ? it.lon : (it.lng != null ? it.lng : (it.center && it.center.lon)));
+        if (isNaN(la) || isNaN(ln)) return;
+        var col = colorFor(it.category || it.amenity || (it.tags && it.tags.amenity) || '');
+        var name = it.name || (it.tags && it.tags.name) || 'Institution (OSM)';
+        var cat = it.category || it.amenity || (it.tags && it.tags.amenity) || 'Institution';
+        L.circleMarker([la, ln], {
+          radius: 7, color: '#fff', weight: 1.5, fillColor: col, fillOpacity: 0.9
+        }).bindPopup('<b>' + escFn(name) + '</b><br/>' + escFn(cat) + '<br/><small>Source: OpenStreetMap (verify locally)</small>').addTo(layer);
+        added++;
+      });
+      layer.addTo(mapObj);
+      window._v212InstLayer = layer;
+      return added;
+    } catch (_e) { return 0; }
+  };
+
+  // 3. Mute empty "—" unsynced KPI cards cleanly + clear stale Selfie badge label
+  function polishDomV212_() {
+    try {
+      var cards = document.querySelectorAll('.kpi-val, .kpi-value, .stat-val');
+      Array.prototype.forEach.call(cards, function(el) {
+        var t = String(el.textContent || '').trim();
+        if (t === '—' || t === '-') {
+          var card = el.closest('.kpi-card, .stat-card, .card');
+          if (card) card.classList.add('v212-kpi-muted');
+        }
+      });
+    } catch (_e) {}
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', polishDomV212_);
+  else polishDomV212_();
 })();
 </script>
 
