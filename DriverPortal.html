@@ -461,7 +461,7 @@ window.v19Toast = function (msg) {
         <div style="font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;text-align:center;">अन्य लॉगिन व त्वरित सेवा / Other Access</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
           <button type="button" class="btn btn-dark" style="font-size:12px;padding:10px 8px;min-height:42px;" onclick="if(window.openCentreLoginModalV182)openCentreLoginModalV182();">🏫 BK Centre Login</button>
-          <button type="button" class="btn btn-teal" style="font-size:12px;padding:10px 8px;min-height:42px;" onclick="if(window.openSevaSetuWizardV15)openSevaSetuWizardV15('','');">📝 1-Step Seva Report</button>
+          <button type="button" class="btn btn-teal" style="font-size:12px;padding:10px 8px;min-height:42px;" onclick="if(typeof window.openSevaSetuWizardV15==='function'){window.openSevaSetuWizardV15('','');}else if(window.__v214Alert){window.__v214Alert('1-Step Seva Report loading — please wait 1 sec and tap again.');}">📝 1-Step Seva Report</button>
           <button type="button" class="btn btn-amber" style="font-size:12px;padding:10px 8px;min-height:42px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;" onclick="if(window.openNashaMuktVeerSelfieV183)openNashaMuktVeerSelfieV183({});">📸 नशा मुक्त वीर Selfie</button>
           <button type="button" class="btn btn-white" style="font-size:12px;padding:10px 8px;min-height:42px;border:1.5px solid #0d9488;color:#0b4f56;" onclick="if(window.openPublicQrWellnessModalV182)openPublicQrWellnessModalV182();">🧘 नशा मुक्ति व BK केंद्र</button>
         </div>
@@ -11994,7 +11994,7 @@ window.s360RenderOfficialMagazineTemplateV17 = function (data) {
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
         '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.5)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
-        '<p>HQ द्वारा सत्यापित PAD और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
+        '<p>HQ द्वारा सत्यापित Centre Certificate / PAD No और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre Certificate / PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
         '<label class="v182-lbl" style="margin-top:8px;">Password *</label>' +
@@ -13310,7 +13310,7 @@ window.s360RenderOfficialMagazineTemplateV17 = function (data) {
     } else {
       ctx.fillStyle = '#fef3c7'; ctx.textAlign = 'center';
       ctx.font = 'bold 38px "Noto Sans Devanagari", system-ui, sans-serif';
-      ctx.fillText('आपकी असली फोटो यहाँ आएगी', stageX + stageW * 0.42, stageY + stageH * 0.45);
+      ctx.fillText('आपकी असली फोटो यहाँ आएगी', stageX + stageW * 0.50, stageY + stageH * 0.44);
       ctx.fillStyle = '#99f6e4'; ctx.font = '28px "Noto Sans Devanagari", system-ui, sans-serif';
       ctx.fillText('📷 Start Camera या 🖼 Gallery चुनें', stageX + stageW * 0.42, stageY + stageH * 0.51);
     }
@@ -19344,7 +19344,7 @@ html, body {
           '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
           '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
         '</div>' +
-        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.0 • QR Verification Contract: Proposed (Production Flag: OFF until live WP verification)</div>';
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.5 • Official Seva Platform</div>';
       if (document.body) document.body.appendChild(bar);
       var btn = document.getElementById('v21CopyTagsBtn');
       if (btn) {
@@ -20216,6 +20216,154 @@ html, body {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runDeepLink);
   else runDeepLink();
+})();
+</script>
+
+<style id="v215MobileScreenshotFix">
+  /* 362.jpg: Fix BK Centre Login modal right-edge clipping & password eye icon */
+  .v182-backdrop {
+    padding: 12px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+  .v182-card, .v183-card, [role="dialog"] {
+    width: 100% !important;
+    max-width: min(410px, calc(100vw - 24px)) !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+  .v182-card input, .v182-card select, .v183-card input {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .v182-card input[type="password"], .v182-card input[type="text"] {
+    padding-right: 40px !important;
+  }
+  /* 359/361.jpg: Hide duplicate header HQ Admin & duplicate OTHER ACCESS BK Centre Login */
+  #viewLogin button.v215-hide-dup {
+    display: none !important;
+  }
+  /* 364.jpg: Compact camera box when camera stream isn't running */
+  #v183VideoWrap:not(.cam-live) {
+    min-height: 76px !important;
+    padding: 12px !important;
+  }
+  /* Ensure 1-Step Seva Report wizard always sits on top */
+  #s360WizardModal, #sevaSetuWizardModal, #v202UnifiedReportModal {
+    z-index: 2147483000 !important;
+  }
+</style>
+<script id="v215MobileScreenshotInit">
+(function(){
+  'use strict';
+  function dedupeLoginButtons() {
+    try {
+      // Hide top header "HQ Admin" duplicate (already in 3-tab role switcher)
+      var btns = document.querySelectorAll('header button, .hdr button, #viewLogin button');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var txt = (b.textContent || '').trim();
+        var insideTabs = b.closest && b.closest('#v214RoleLoginTabs');
+        if (insideTabs) continue;
+        if (txt === '🛡 HQ Admin' || txt === '🛡️ HQ Admin' || txt === 'HQ Admin' || txt === '🏫 BK Centre Login' || txt === 'BK Centre Login') {
+          b.style.display = 'none';
+        }
+      }
+    } catch (e) { window.__v214SafeCatch && window.__v214SafeCatch(e, 'dedupe_login'); }
+  }
+
+  // 359/361.jpg: Merge searchInput + vehicleSelect into ONE searchable combo box via <datalist>
+  function unifyVehicleSearchCombo() {
+    try {
+      var inp = document.getElementById('searchInput');
+      var sel = document.getElementById('vehicleSelect');
+      if (!inp || !sel || inp.dataset.v215Combo === '1') return;
+      inp.dataset.v215Combo = '1';
+      var dl = document.getElementById('v215VehicleList');
+      if (!dl) {
+        dl = document.createElement('datalist');
+        dl.id = 'v215VehicleList';
+        document.body.appendChild(dl);
+      }
+      inp.setAttribute('list', 'v215VehicleList');
+      inp.setAttribute('placeholder', 'Search or select Vehicle No. (e.g. RJ38GA3463)...');
+      function syncOptions() {
+        var html = '';
+        for (var i = 0; i < sel.options.length; i++) {
+          var o = sel.options[i];
+          if (o.value) html += '<option value="' + o.value.replace(/"/g, '') + '">' + (o.text || o.value) + '</option>';
+        }
+        if (dl.innerHTML !== html) dl.innerHTML = html;
+      }
+      syncOptions();
+      // Keep select hidden (synced silently) when datalist has options
+      function toggleSel() {
+        if (sel.options.length > 0) sel.style.display = 'none';
+      }
+      toggleSel();
+      var obs = new MutationObserver(function(){ syncOptions(); toggleSel(); });
+      obs.observe(sel, { childList: true, subtree: true });
+      inp.addEventListener('change', function() {
+        var v = String(inp.value || '').trim().toUpperCase();
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value.toUpperCase() === v || (sel.options[i].text || '').toUpperCase().indexOf(v) === 0) {
+            sel.selectedIndex = i;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            break;
+          }
+        }
+      });
+    } catch (e) { window.__v214SafeCatch && window.__v214SafeCatch(e, 'veh_combo'); }
+  }
+
+  // 364.jpg: Preload real scannable QR image for Selfie poster canvas
+  window.__v215SelfieQrImg = null;
+  function preloadSelfieQr() {
+    try {
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function(){ window.__v215SelfieQrImg = img; };
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=' + encodeURIComponent('https://services.bkmedicalwing.org/nmba-vehicles/');
+    } catch (e) { window.__v214SafeCatch && window.__v214SafeCatch(e, 'selfie_qr'); }
+  }
+
+  // Hook Selfie canvas footer QR draw cleanly after render
+  function patchSelfieCanvasQr() {
+    try {
+      var cv = document.getElementById('v183Canvas');
+      if (!cv || !window.__v215SelfieQrImg) return;
+      var ctx = cv.getContext('2d');
+      if (!ctx) return;
+      // Only paint when canvas has rendered poster dimensions
+      if (cv.width >= 900 && cv.height >= 1200) {
+        var qrBoxX = 112, qrBoxY = cv.height - 196, qrSize = 96;
+        ctx.save();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(qrBoxX, qrBoxY, qrSize, qrSize);
+        ctx.drawImage(window.__v215SelfieQrImg, qrBoxX, qrBoxY, qrSize, qrSize);
+        ctx.restore();
+      }
+    } catch (e) { window.__v214SafeCatch && window.__v214SafeCatch(e, 'selfie_qr_draw'); }
+  }
+
+  function runInit() {
+    dedupeLoginButtons();
+    unifyVehicleSearchCombo();
+    preloadSelfieQr();
+    patchSelfieCanvasQr();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runInit);
+  else runInit();
+  if (typeof window.setInterval === 'function') {
+    window.setInterval(function(){ dedupeLoginButtons(); patchSelfieCanvasQr(); }, 1200);
+  }
 })();
 </script>
 </body>
