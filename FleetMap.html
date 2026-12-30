@@ -6,7 +6,7 @@
   'use strict';
   if (window.__V214_CORE_READY__) return;
   window.__V214_CORE_READY__ = true;
-  window.APP_VERSION_V214 = 'V21.7.0';
+  window.APP_VERSION_V214 = 'V21.7.1';
 
   // 1. Safe non-spammy catch ring buffer
   window.__v214CaughtErrors = window.__v214CaughtErrors || [];
@@ -232,7 +232,7 @@
   <meta name="theme-color" content="#0b4f56" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="NMBA Fleet Map" />
-  <title>NMBA &amp; RERF Medical Wing — India Seva Impact &amp; Fleet Map V21.7.0</title>
+  <title>NMBA &amp; RERF Medical Wing — India Seva Impact &amp; Fleet Map V21.7.1</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -583,7 +583,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.7.0';
+  var BUILD_ID = 'V21.7.1';
   var vehicles = [];
   var impactSummary = null;
   var PUBLIC_CONFIG = {};
@@ -1627,7 +1627,7 @@ function extractLocationFilterV15(txt) {
   ];
   var cities = [
     ['Abu Road', /abu road|आबू रोड|आबूरोड|shantivan|शांतिवन/],
-    ['Mount Abu', /mount abu|माउंट आबू|gyan sarovar|ज्ञान सरोवर/],
+    ['Abu Raj', /abu\s*raj|mount\s*abu|आबू\s*राज|माउंट\s*आबू|gyan sarovar|ज्ञान सरोवर/],
     ['Ahmedabad', /ahmedabad|अहमदाबाद|navrangpura|नवरंगपुरा/],
     ['Gurugram', /gurugram|gurgaon|गुरुग्राम|orc/],
     ['Indore', /indore|इंदौर/],
@@ -3217,7 +3217,7 @@ html, body {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.7.0)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
+        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.7.1)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
         '<p>HQ द्वारा सत्यापित Centre Certificate / PAD No और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre Certificate / PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
@@ -3828,7 +3828,7 @@ html, body {
               ', organized in association with <b>' + esc(centre) + (pad ? (' (PAD: ' + esc(pad) + ')') : '') + '</b>, towards building a healthy, peaceful, and addiction-free India.' +
             '</div>' +
             '<div class="v197-cert-foot">' +
-              '<div class="v197-sig"><div style="font-family:Georgia,serif;font-style:italic;font-weight:700;color:#1e3a8a;font-size:15px;margin-bottom:2px;">Dr. Coordinator (Digital Sign)</div><div class="v197-sig-line">Medical Wing Coordinator</div>RERF • Mount Abu HQ</div>' +
+              '<div class="v197-sig"><div style="font-family:Georgia,serif;font-style:italic;font-weight:700;color:#1e3a8a;font-size:15px;margin-bottom:2px;">Dr. Coordinator (Digital Sign)</div><div class="v197-sig-line">Medical Wing Coordinator</div>RERF • Abu Raj HQ</div>' +
               '<div class="v197-seal">★ OFFICIAL ★<br/>MEDICAL<br/>WING<br/>VERIFIED</div>' +
               '<div class="v197-sig"><div style="font-family:Georgia,serif;font-style:italic;font-weight:700;color:#0b4f56;font-size:15px;margin-bottom:2px;">Digital Verified ✓</div><div class="v197-sig-line">Centre In-Charge / Authority</div>' + esc(centre) + '</div>' +
             '</div>' +
@@ -4852,7 +4852,7 @@ html, body {
     ctx.fillStyle = '#0b4f56'; ctx.font = '900 30px Georgia, serif';
     ctx.fillText('BRAHMA KUMARIS • MEDICAL WING (RERF)', 242, 146);
     ctx.fillStyle = '#334155'; ctx.font = 'bold 20px "Noto Sans Devanagari", system-ui, sans-serif';
-    ctx.fillText('राजयोग एजुकेशन एंड रिसर्च फाउंडेशन • माउंट आबू (राजस्थान)', 242, 180);
+    ctx.fillText('राजयोग एजुकेशन एंड रिसर्च फाउंडेशन • आबू राज (राजस्थान)', 242, 180);
 
     // Right-side Campaign Pills (NMBA • MY Bharat • SUKHAM100)
     var pills = [
@@ -8113,12 +8113,12 @@ html, body {
       };
     }
 
-    // V21.7.0 _v2170_fm_hooked: Free-first dynamic + off-topic shield before AI
+    // V21.7.1 _v2170_fm_hooked: Free-first dynamic + off-topic shield before AI
     if (typeof window.askSevaSahayakV2170 === 'function') {
       var _v2170r = window.askSevaSahayakV2170(q);
       if (_v2170r && _v2170r.handled) return { hi: _v2170r.answer, en: _v2170r.answer };
     }
-    // 4. Booking / Seva Tour (V21.7.0: Public visitors redirected to nearest BK Centre)
+    // 4. Booking / Seva Tour (V21.7.1: Public visitors redirected to nearest BK Centre)
     if (/(book|booking|tour|event|बुकिंग|कार्यक्रम\s*बुक|वाहन\s*बुक)/i.test(low)) {
       var _isCtrAuth = !!(window._v182CentreSession && window._v182CentreSession.token && !window._v182CentreSession.mustChangePassword);
       if (!_isCtrAuth) {
@@ -8765,7 +8765,7 @@ html, body {
       'Ministry of Social Justice & Empowerment, Government of India — Nasha Mukt Bharat Abhiyan (NMBA)',
       'Ministry of Home Affairs, Government of India — Narcotics Control Bureau (NCB), Mission SPANDAN',
       'Central Bureau of Narcotics (CBN) — Department of Revenue, Ministry of Finance, Government of India',
-      'Medical Wing — Rajyoga Education & Research Foundation (RERF), Prajapita Brahma Kumaris Ishwariya Vishwavidyalaya, Mount Abu'
+      'Medical Wing — Rajyoga Education & Research Foundation (RERF), Prajapita Brahma Kumaris Ishwariya Vishwavidyalaya, Abu Raj'
     ],
     hashtags: ['#NashaMuktYuva', '#ViksitBharat', '#SUKHAM100', '#NMBA', '#MYBharat', '#MissionSPANDAN', '#NCB', '#CBN', '#BKMedicalWing', '#BrahmaKumaris']
   };
@@ -8945,7 +8945,7 @@ html, body {
           '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
           '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
         '</div>' +
-        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.7.0 • Official Seva Platform</div>';
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.7.1 • Official Seva Platform</div>';
       if (document.body) document.body.appendChild(bar);
       var btn = document.getElementById('v21CopyTagsBtn');
       if (btn) {
@@ -10019,7 +10019,7 @@ html, body {
   }
 
   
-  /* V21.7.0 Mobile BK Centre Login card zero-clip fix */
+  /* V21.7.1 Mobile BK Centre Login card zero-clip fix */
 
   #v182LoginModal .v182-hdr {
     display: flex !important;
@@ -10240,7 +10240,7 @@ html, body {
 </script>
 
 <style id="v2162FleetMapPolish">
-  /* 0. V21.7.0 Public FleetMap: always show Book Seva Van & BK Centre Login */
+  /* 0. V21.7.1 Public FleetMap: always show Book Seva Van & BK Centre Login */
   #nmbaBookVanBtn, #v182CentreLoginBtn { display: inline-flex !important; visibility: visible !important; align-items: center !important; gap: 5px !important; }
   /* 1. Unified 1280px silhouette across Map, Gallery & Footer */
   #campaignGallerySection,
@@ -10480,7 +10480,7 @@ html, body {
   }
 
   var OFF_TOPIC_RE = /\b(cricket|ipl|virat|dhoni|rohit|football|fifa|movie|film|bollywood|hollywood|song|gaana|music|joke|chutkula|shayari|meme|recipe|khana|biryani|pizza|burger|weather|mausam|barish|temperature|stock|share market|bitcoin|crypto|election|bjp|congress|modi|rahul|politics|rajneeti|girlfriend|boyfriend|love story|shaadi|pyar|horoscope|rashi|rashifal|astrology|coding|python|javascript|java|homework|exam paper|pubg|free\s*fire|gta|game)\b/i;
-  var ON_TOPIC_RE = /(seva|sukham|nmba|spandan|ncb|cbn|my\s*bharat|yuva|raksha|brahma|kumaris|\bbk\b|om\s*shanti|nasha|addict|sharab|alcohol|tobacco|tambaku|gutkha|smoking|drug|de-?addict|rajyoga|meditat|mind|stress|health|swasth|van|fleet|vehicle|gaadi|gadi|driver|centre|center|kendra|pad\b|pin\b|login|book|booking|tour|camp|program|event|rally|school|college|youth|report|1-?step|sevasetu|gps|track|map|location|route|km|odometer|fuel|diesel|petrol|expense|safety|sos|accident|breakdown|puncture|doc|document|rc\b|insurance|bima|puc|permit|fitness|service|gallery|photo|video|press|magazine|news\s*note|hashtag|selfie|pledge|pratigya|certificate|qr\b|verify|mount\s*abu|abu\s*road|medical\s*wing|rerf|volunteer|join|whatsapp|contact|helpline|mic|voice|hindi|english|offline|sync|shortcut|app|install|hq\b|admin|coordinator|sevadhari|didi|bhai)/i;
+  var ON_TOPIC_RE = /(seva|sukham|nmba|spandan|ncb|cbn|my\s*bharat|yuva|raksha|brahma|kumaris|\bbk\b|om\s*shanti|nasha|addict|sharab|alcohol|tobacco|tambaku|gutkha|smoking|drug|de-?addict|rajyoga|meditat|mind|stress|health|swasth|van|fleet|vehicle|gaadi|gadi|driver|centre|center|kendra|pad\b|pin\b|login|book|booking|tour|camp|program|event|rally|school|college|youth|report|1-?step|sevasetu|gps|track|map|location|route|km|odometer|fuel|diesel|petrol|expense|safety|sos|accident|breakdown|puncture|doc|document|rc\b|insurance|bima|puc|permit|fitness|service|gallery|photo|video|press|magazine|news\s*note|hashtag|selfie|pledge|pratigya|certificate|qr\b|verify|abu\s*raj|mount\s*abu|abu\s*road|medical\s*wing|rerf|volunteer|join|whatsapp|contact|helpline|mic|voice|hindi|english|offline|sync|shortcut|app|install|hq\b|admin|coordinator|sevadhari|didi|bhai)/i;
 
   var STATES = ['rajasthan','gujarat','maharashtra','delhi','uttar pradesh','uttarakhand','bihar','assam','haryana','punjab','madhya pradesh','karnataka','tamil nadu','kerala','telangana','andhra pradesh','west bengal','odisha','jharkhand','chhattisgarh','himachal pradesh','jammu','kashmir','goa','tripura','manipur','meghalaya','mizoram','nagaland','sikkim','arunachal pradesh','chandigarh'];
 
@@ -10508,8 +10508,8 @@ html, body {
       hi:['SUKHAM100 (100 Saptah ka Swasth Jeevan Shaili Karyakram) yuvaon aur parivaron ko nasha-mukt aur positive lifestyle sikhane ki pahal hai. Theme hai: Seekhein • Anubhav Karein • Samudayik Kriya • Manayein • Pratigya Karein.','SUKHAM100 ke antargat 100 saptah tak desh bhar ke schools, colleges aur centres mein swasth jeevan shaili aur nasha-mukti workshops chalayi jaati hain.'],
       en:['SUKHAM100 is a 100-week healthy lifestyle programme for youth and families — focused on learning, experience, community action, celebration, and pledge for a drug-free India.','SUKHAM100 runs weekly awareness themes across schools, colleges, and Brahma Kumaris Centres nationwide to build positive, addiction-free habits.'] },
     { id:'nmba', re:/(nmba|nasha\s*mukt\s*bharat|mission\s*spandan|spandan|\bncb\b|\bcbn\b|my\s*bharat|partners|sahyogi)/i,
-      hi:['Yeh abhiyan 5 pramukh sansthaon ke sahyog se chal raha hai: MY Bharat (MoYAS), NMBA (MoSJE), NCB — Mission SPANDAN (MHA), CBN (MoF), aur Brahma Kumaris Medical Wing (RERF), Mount Abu.','Nasha Mukt Bharat Abhiyan (NMBA) aur RERF Medical Wing milkar poore Bharat mein seva vans ke zariye yuvaon aur samaj ko jagruk kar rahe hain.'],
-      en:['This initiative brings together 5 official partners: MY Bharat (MoYAS), NMBA (MoSJE), NCB — Mission SPANDAN (MHA), CBN (Dept. of Revenue, MoF), and Brahma Kumaris Medical Wing (RERF), Mount Abu.','Together under NMBA & RERF Medical Wing, mobile awareness vans travel across India conducting youth and community de-addiction programmes.'] },
+      hi:['Yeh abhiyan 5 pramukh sansthaon ke sahyog se chal raha hai: MY Bharat (MoYAS), NMBA (MoSJE), NCB — Mission SPANDAN (MHA), CBN (MoF), aur Brahma Kumaris Medical Wing (RERF), Abu Raj.','Nasha Mukt Bharat Abhiyan (NMBA) aur RERF Medical Wing milkar poore Bharat mein seva vans ke zariye yuvaon aur samaj ko jagruk kar rahe hain.'],
+      en:['This initiative brings together 5 official partners: MY Bharat (MoYAS), NMBA (MoSJE), NCB — Mission SPANDAN (MHA), CBN (Dept. of Revenue, MoF), and Brahma Kumaris Medical Wing (RERF), Abu Raj.','Together under NMBA & RERF Medical Wing, mobile awareness vans travel across India conducting youth and community de-addiction programmes.'] },
     { id:'school', re:/(school|college|university|student|youth|yuva|workshop|seminar|campus|विद्यालय|स्कूल|कॉलेज|युवा)/i,
       hi:['Apne school, college ya sanstha mein nasha-mukti karyakram karwane ke liye kripya apne nazdeeki Brahma Kumaris Centre se sampark karein — woh aapke liye Seva Van ya speaker session coordinate kar denge.','Yuvaon aur students ke liye awareness workshop arrange karne hetu "BK Centres" button se apne shehar ka kendra dhundh kar baat karein.'],
       en:['To host an awareness workshop at your school, college, or youth campus, please reach out to your nearest Brahma Kumaris Centre — they will coordinate a Seva Van or speaker session for you.','Use the "BK Centres" locator to connect with your local centre for school and college Nasha Mukt Yuva programmes.'] },
@@ -10523,8 +10523,8 @@ html, body {
       hi:['Authorized Brahma Kumaris Centres apne PAD / Certificate Number aur password se "BK Centre Login" button ke zariye login karke Seva Van booking request bhej sakte hain aur apna status dekh sakte hain.','Agar aapko apna BK Centre password yaad nahi hai to login card mein "Forgot Password?" ya HQ Admin se sampark karein.'],
       en:['Authorized Brahma Kumaris Centres can sign in via "BK Centre Login" using their PAD / Certificate Number and password to submit Seva Van booking requests and track approvals.','If you forgot your Centre password, use the reset option or contact HQ Admin for assistance.'] },
     { id:'hq_login', re:/(hq\s*admin|hq\s*login|admin\s*login|super\s*admin|एडमिन\s*लॉगिन)/i,
-      hi:['HQ Admin login sirf authorized Mount Abu Medical Wing coordinators ke liye hai. Driver Portal par "HQ Admin" tab chunein aur apna HQ username व password dalein.','HQ Admin se bookings approve, vehicles manage, aur system logs dekhe ja sakte hain.'],
-      en:['HQ Admin access is restricted to authorized Mount Abu Medical Wing coordinators via the "HQ Admin" tab on the Driver Portal.','Inside HQ Admin, coordinators can review bookings, manage fleet vehicles, and monitor reports.'] },
+      hi:['HQ Admin login sirf authorized Abu Raj Medical Wing coordinators ke liye hai. Driver Portal par "HQ Admin" tab chunein aur apna HQ username व password dalein.','HQ Admin se bookings approve, vehicles manage, aur system logs dekhe ja sakte hain.'],
+      en:['HQ Admin access is restricted to authorized Abu Raj Medical Wing coordinators via the "HQ Admin" tab on the Driver Portal.','Inside HQ Admin, coordinators can review bookings, manage fleet vehicles, and monitor reports.'] },
     { id:'privacy', re:/(driver\s*number|mobile\s*number|phone\s*number|contact\s*driver|ड्राइवर\s*का\s*नंबर|मोबाइल\s*नंबर)/i,
       hi:['Suraksha aur privacy ke kaaran driver ka personal mobile number public map par nahi dikhaya jaata. Karyakram ya gaadi se judi kisi bhi baat ke liye kripya apne nazdeeki BK Centre ya HQ Admin se sampark karein.','Privacy policy ke tahat driver contact details surakshit rakhi jaati hain — aam public ko seedha HQ ya local BK Centre se connect karne ki salah di jaati hai.'],
       en:['For driver safety and privacy, personal phone numbers are never displayed on the public Fleet Map. Please reach out through your nearest BK Centre or HQ Admin.','Driver contact details stay private; official coordination happens through authorized BK Centres and HQ.'] },
@@ -10552,9 +10552,9 @@ html, body {
     { id:'offline', re:/(offline|internet|network|sync\s*fail|load\s*nahi|net\s*band|इंटरनेट|ऑफलाइन)/i,
       hi:['Agar internet band ho ya slow ho to chinta na karein — aapka saved data surakshit rehta hai. Signal aane par upar "Sync" button dabayein to live data turant update ho jayega.','Offline sthiti mein bhi directory/forms ka basic use jaari rakha ja sakta hai; online hote hi Sync zaroor karein.'],
       en:['If your internet drops temporarily, your entered data stays safe. Once signal returns, tap the "Sync" button in the top header to refresh live fleet data.','You can keep viewing basic details offline and hit Sync when back online.'] },
-    { id:'about', re:/(mount\s*abu|abu\s*road|medical\s*wing|rerf|about\s*portal|kisne\s*banaya|माउंट\s*आबू|मेडिकल\s*विंग)/i,
-      hi:['Yeh platform Medical Wing — Rajyoga Education & Research Foundation (RERF), Prajapita Brahma Kumaris Ishwariya Vishwavidyalaya, Mount Abu (Rajasthan) dwara desh bhar ke nasha-mukti abhiyan ke liye sanchalit hai.','Medical Wing (RERF) poore Bharat mein swasthya, tanav-mukti aur nasha-mukt jeevan shaili ke liye karyakram chalata hai.'],
-      en:['This platform is operated by the Medical Wing — Rajyoga Education & Research Foundation (RERF), Prajapita Brahma Kumaris Ishwariya Vishwavidyalaya, Mount Abu, Rajasthan.','Through nationwide awareness vans and centres, the Medical Wing promotes healthy, stress-free, addiction-free living.'] },
+    { id:'about', re:/(abu\s*raj|mount\s*abu|abu\s*road|medical\s*wing|rerf|about\s*portal|kisne\s*banaya|माउंट\s*आबू|मेडिकल\s*विंग)/i,
+      hi:['Yeh platform Medical Wing — Rajyoga Education & Research Foundation (RERF), Prajapita Brahma Kumaris Ishwariya Vishwavidyalaya, Abu Raj (Rajasthan) dwara desh bhar ke nasha-mukti abhiyan ke liye sanchalit hai.','Medical Wing (RERF) poore Bharat mein swasthya, tanav-mukti aur nasha-mukt jeevan shaili ke liye karyakram chalata hai.'],
+      en:['This platform is operated by the Medical Wing — Rajyoga Education & Research Foundation (RERF), Prajapita Brahma Kumaris Ishwariya Vishwavidyalaya, Abu Raj, Rajasthan.','Through nationwide awareness vans and centres, the Medical Wing promotes healthy, stress-free, addiction-free living.'] },
     { id:'contact', re:/(contact|helpline|whatsapp|sampark|phone|email|संपर्क|हेल्पलाइन|व्हाट्सएप)/i,
       hi:['Official sampark aur updates ke liye Driver Portal ke neeche "Join WhatsApp Group" button dekhein, ya aam public sampark ke liye apne nazdeeki Brahma Kumaris Centre ("BK Centres") se baat karein.','Apne kshetra mein program ya seva se judne ke liye local Brahma Kumaris Centre sabse tez aur sahi madhyam hai.'],
       en:['For general inquiries or local programmes, please contact your nearest Brahma Kumaris Centre via the "BK Centres" button. Coordinators can also join the official WhatsApp group from the Driver Portal footer.','Local BK Centres are the fastest point of contact for community programme requests.'] },
