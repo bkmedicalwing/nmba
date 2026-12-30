@@ -6,7 +6,7 @@
   'use strict';
   if (window.__V214_CORE_READY__) return;
   window.__V214_CORE_READY__ = true;
-  window.APP_VERSION_V214 = 'V21.5.4';
+  window.APP_VERSION_V214 = 'V21.6.1';
 
   // 1. Safe non-spammy catch ring buffer
   window.__v214CaughtErrors = window.__v214CaughtErrors || [];
@@ -233,7 +233,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="NMBA Fleet" />
   <link id="appManifestLink" rel="manifest" href="" />
-  <title>NMBA &amp; RERF Medical Wing — Fleet Seva Portal V21.5.4</title>
+  <title>NMBA &amp; RERF Medical Wing — Fleet Seva Portal V21.6.1</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; }
     body { margin: 0; padding: 8px; background: #eef6f7; color: #0f292e; line-height: 1.45; }
@@ -401,7 +401,7 @@ window.v19Toast = function (msg) {
 </style>
 </head>
 <body>
-  <div id="versionBar" class="version-bar">NMBA &amp; RERF — V21.5.4 • Driver &amp; HQ Integrated Portal</div>
+  <div id="versionBar" class="version-bar">SevaSetu 360 • Vehicle &amp; Seva Portal</div>
   <div id="toastBox" class="toast hidden" role="status" aria-live="polite"></div>
 
 
@@ -747,7 +747,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.5.4';
+  var BUILD_ID = 'V21.6.1';
   var FLEET = [];
   var PUBLIC_CONFIG = {};
   var driverSession = { token: '', regNo: '', vehicle: null, isDemo: false };
@@ -11993,7 +11993,7 @@ window.s360RenderOfficialMagazineTemplateV17 = function (data) {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.5.4)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
+        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.6.1)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
         '<p>HQ द्वारा सत्यापित Centre Certificate / PAD No और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre Certificate / PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
@@ -19344,7 +19344,7 @@ html, body {
           '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
           '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
         '</div>' +
-        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.5.4 • Official Seva Platform</div>';
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.6.1 • Official Seva Platform</div>';
       if (document.body) document.body.appendChild(bar);
       var btn = document.getElementById('v21CopyTagsBtn');
       if (btn) {
@@ -20408,7 +20408,7 @@ html, body {
   }
 
   
-  /* V21.5.4 Mobile BK Centre Login card zero-clip fix */
+  /* V21.6.1 Mobile BK Centre Login card zero-clip fix */
 
   #v182LoginModal .v182-hdr {
     display: flex !important;
@@ -20612,7 +20612,7 @@ html, body {
         var b = ev.target && ev.target.closest('button[data-r="hq"]');
         if (!b) return;
         ev.preventDefault();
-        if (typeof window.openHqGate === 'function') { window.openHqGate(); return; }
+        if (typeof window.switchLoginRoleV2160 === 'function') { window.switchLoginRoleV2160('hq'); return; }
         if (typeof window.openHqLogin === 'function') { window.openHqLogin(); return; }
         if (typeof window.showHqLogin === 'function') { window.showHqLogin(); return; }
         var hdrBtn = document.getElementById('btnHqGate');
@@ -20627,5 +20627,547 @@ html, body {
   setTimeout(fixHqTab, 600);
 })();
 </script>
+
+<style id="v2160UnifiedUxStyles">
+  /* V21.6.1: Unified 760px silhouette across header, card, WhatsApp bar, and footer */
+  #v21BrandingFooterStrip {
+    width: calc(100% - 24px) !important;
+    max-width: 760px !important;
+    padding: 10px 14px !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+  /* Friendly WhatsApp green instead of warning red */
+  a.wa-red-strip {
+    background: #16a34a !important;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.24) !important;
+  }
+  a.wa-red-strip:hover {
+    background: #15803d !important;
+  }
+  /* Vehicle search box wrapper with clear × button */
+  .v2160-veh-wrap {
+    position: relative;
+    width: 100%;
+  }
+  .v2160-veh-wrap input {
+    padding-right: 40px !important;
+  }
+  .v2160-veh-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 0;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+  }
+  .v2160-veh-clear:hover { background: #cbd5e1; }
+  
+  /* V21.6.1: Clean Login Screen — show ONLY 1-Step Seva Report under Quick Services */
+  #v184QuickAccessBlock button[onclick*="openNashaMuktVeerSelfieV183"],
+  #v184QuickAccessBlock button[onclick*="openPublicQrWellnessModalV182"],
+  #v184QuickAccessBlock button[onclick*="openCentreLoginModalV182"] {
+    display: none !important;
+  }
+
+  /* Balanced Quick Services 3-column row on desktop, clean stack on mobile */
+  #v184QuickAccessBlock .v2160-qs-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    margin-bottom: 4px !important;
+  }
+  @media (max-width: 560px) {
+    #v184QuickAccessBlock .v2160-qs-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  /* Identical inline role panels for Driver / BK Centre / HQ Admin */
+  .v2160-role-panel {
+    animation: v2160Fade .18s ease-out;
+  }
+  @keyframes v2160Fade {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .v2160-role-panel.hidden {
+    display: none !important;
+  }
+  .v2160-back-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .v2160-btn-back {
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+  .v2160-btn-back:hover { background: #e2e8f0; }
+  .v2160-cta-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: stretch;
+  }
+  .v2160-cta-row .btn-primary {
+    flex: 1 1 auto;
+    margin-top: 0 !important;
+  }
+  .v2160-msg {
+    font-size: 12px;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    display: none;
+  }
+  .v2160-msg.err {
+    display: block;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+  .v2160-msg.info {
+    display: block;
+    background: #f0fdfa;
+    color: #0f766e;
+    border: 1px solid #99f6e4;
+  }
+  /* Unified pill tab look */
+  #v214RoleLoginTabs {
+    max-width: 100% !important;
+    margin: 0 0 14px 0 !important;
+    padding: 5px !important;
+    border-radius: 12px !important;
+    background: #e2e8f0 !important;
+  }
+  #v214RoleLoginTabs button {
+    padding: 9px 10px !important;
+    font-size: 13px !important;
+    border-radius: 9px !important;
+    transition: all .15s ease;
+  }
+</style>
+<script id="v2160UnifiedLoginEnhancer">
+(function(){
+  'use strict';
+
+  var currentRole = 'drv';
+
+  function getLangSafe() {
+    if (typeof window.lang === 'string' && window.lang) return window.lang;
+    return (document.documentElement.getAttribute('lang') === 'hi') ? 'hi' : 'en';
+  }
+
+  function applyQuickServicesLang() {
+    var hi = getLangSafe() === 'hi';
+    var qa = document.getElementById('v184QuickAccessBlock');
+    if (!qa) return;
+    var heading = qa.querySelector('div');
+    if (heading && !heading.classList.contains('v2160-qs-grid')) {
+      heading.textContent = hi ? 'त्वरित सेवाएँ' : 'Quick Services';
+    }
+    var btns = qa.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var oc = btns[i].getAttribute('onclick') || '';
+      if (oc.indexOf('openSevaSetuWizardV15') !== -1) {
+        btns[i].textContent = hi ? '📝 1-स्टेप सेवा रिपोर्ट' : '📝 1-Step Seva Report';
+      } else if (oc.indexOf('openNashaMuktVeerSelfieV183') !== -1) {
+        btns[i].textContent = hi ? '📸 नशा मुक्त वीर सेल्फी' : '📸 Selfie Point';
+      } else if (oc.indexOf('openPublicQrWellnessModalV182') !== -1) {
+        btns[i].textContent = hi ? '🧘 नशा मुक्ति व BK केंद्र' : '🧘 BK Centres';
+      }
+    }
+    // Update inline panel labels softly on language switch
+    var backBtns = document.querySelectorAll('.v2160-btn-back');
+    for (var b = 0; b < backBtns.length; b++) {
+      backBtns[b].textContent = hi ? '← वापस' : '← Back';
+    }
+    var ctrN = document.getElementById('v2160CtrNotice');
+    if (ctrN) ctrN.innerHTML = hi
+      ? '🏫 <b>BK केंद्र प्रवेश:</b> HQ द्वारा सत्यापित PAD नंबर और पासवर्ड दर्ज करें।'
+      : '🏫 <b>BK Centre Access:</b> Enter your HQ-verified Centre Certificate / PAD No and password.';
+    var hqN = document.getElementById('v2160HqNotice');
+    if (hqN) hqN.innerHTML = hi
+      ? '🛡️ <b>HQ एडमिन प्रवेश:</b> अपना एडमिन यूज़रनेम और पासवर्ड दर्ज करें। सभी कार्य ऑडिट होते हैं।'
+      : '🛡️ <b>HQ Admin Access:</b> Enter your assigned Admin Username and Password. All actions are audited.';
+    var tDrv = document.querySelector('#v214RoleLoginTabs button[data-r="drv"]');
+    var tCtr = document.querySelector('#v214RoleLoginTabs button[data-r="ctr"]');
+    var tHq  = document.querySelector('#v214RoleLoginTabs button[data-r="hq"]');
+    if (tDrv) tDrv.textContent = hi ? 'ड्राइवर' : 'Driver';
+    if (tCtr) tCtr.textContent = hi ? 'BK केंद्र' : 'BK Centre';
+    if (tHq)  tHq.textContent  = hi ? 'HQ एडमिन' : 'HQ Admin';
+
+    var lCtrPad = document.querySelector('label[for="v2160CtrPad"]');
+    var lCtrPw  = document.querySelector('label[for="v2160CtrPw"]');
+    var bCtrSub = document.getElementById('v2160CtrSubmit');
+    var bCtrFg  = document.querySelector('#v2160CtrForm button[onclick*="Forgot"]');
+    if (lCtrPad) lCtrPad.textContent = hi ? '1. केंद्र सर्टिफिकेट / PAD नंबर *' : '1. Centre Certificate / PAD No *';
+    if (lCtrPw)  lCtrPw.textContent  = hi ? '2. पासवर्ड *' : '2. Password *';
+    if (bCtrSub) bCtrSub.textContent = hi ? 'BK केंद्र खोलें →' : 'Open BK Centre →';
+    if (bCtrFg)  bCtrFg.textContent  = hi ? 'पासवर्ड भूल गए?' : 'Forgot Password?';
+
+    var lHqU   = document.querySelector('label[for="v2160HqUser"]');
+    var lHqPw  = document.querySelector('label[for="v2160HqPw"]');
+    var bHqSub = document.getElementById('v2160HqSubmit');
+    var bHqFg  = document.querySelector('#v2160HqForm button[onclick*="v14AdminForgotBtn"]');
+    var sHqRem = document.querySelector('#v2160HqForm .check-row span');
+    if (lHqU)   lHqU.textContent   = hi ? '1. एडमिन यूज़रनेम *' : '1. Admin Username *';
+    if (lHqPw)  lHqPw.textContent  = hi ? '2. पासवर्ड *' : '2. Password *';
+    if (bHqSub) bHqSub.textContent = hi ? 'HQ पोर्टल खोलें →' : 'Unlock HQ Portal →';
+    if (bHqFg)  bHqFg.textContent  = hi ? 'पासवर्ड भूल गए / रीसेट?' : 'Forgot / Reset Password?';
+    if (sHqRem) sHqRem.textContent = hi ? 'लॉगिन याद रखें' : 'Remember Me';
+  }
+
+  function enhanceVehicleSearchClear() {
+    var inp = document.getElementById('searchInput');
+    if (!inp || inp.dataset.v2160Clear === '1') return;
+    inp.dataset.v2160Clear = '1';
+    var wrap = document.createElement('div');
+    wrap.className = 'v2160-veh-wrap';
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
+
+    var clr = document.createElement('button');
+    clr.type = 'button';
+    clr.className = 'v2160-veh-clear';
+    clr.setAttribute('aria-label', 'Clear vehicle search');
+    clr.title = 'Clear / Reset';
+    clr.textContent = '×';
+    function toggleClr() {
+      clr.style.display = (inp.value && inp.value.trim()) ? 'flex' : 'none';
+    }
+    clr.addEventListener('click', function() {
+      inp.value = '';
+      var sel = document.getElementById('vehicleSelect');
+      if (sel) sel.value = '';
+      if (typeof window.filterVehicles === 'function') window.filterVehicles();
+      toggleClr();
+      inp.focus();
+    });
+    inp.addEventListener('input', toggleClr);
+    inp.addEventListener('change', toggleClr);
+    wrap.appendChild(clr);
+    toggleClr();
+    setTimeout(toggleClr, 900);
+  }
+
+  function balanceQuickServicesGrid() {
+    var qa = document.getElementById('v184QuickAccessBlock');
+    if (!qa) return;
+    var grids = qa.querySelectorAll('div');
+    for (var i = 0; i < grids.length; i++) {
+      var st = grids[i].getAttribute('style') || '';
+      if (st.indexOf('grid-template-columns') !== -1) {
+        grids[i].classList.add('v2160-qs-grid');
+        // Ensure duplicate BK Centre button inside Quick Services stays hidden
+        var bs = grids[i].querySelectorAll('button');
+        for (var j = 0; j < bs.length; j++) {
+          if ((bs[j].getAttribute('onclick') || '').indexOf('openCentreLoginModalV182') !== -1) {
+            bs[j].style.display = 'none';
+          }
+        }
+      }
+    }
+  }
+
+  function mountUnifiedInlinePanels() {
+    var loginView = document.getElementById('viewLogin');
+    var drvForm = document.getElementById('drvLoginForm');
+    if (!loginView || !drvForm || document.getElementById('v2160DriverPanel')) return;
+
+    // Group existing Driver elements into #v2160DriverPanel
+    var drvPanel = document.createElement('div');
+    drvPanel.id = 'v2160DriverPanel';
+    drvPanel.className = 'v2160-role-panel';
+
+    var notice = document.getElementById('txtPrivacy');
+    var lblVeh = loginView.querySelector('label[for="searchInput"]');
+    var vehWrap = document.getElementById('searchInput') ? document.getElementById('searchInput').closest('.v2160-veh-wrap') || document.getElementById('searchInput') : null;
+    var vehSel = document.getElementById('vehicleSelect');
+
+    var anchor = document.getElementById('v184QuickAccessBlock') || drvForm.nextSibling;
+    loginView.insertBefore(drvPanel, anchor);
+    if (notice) drvPanel.appendChild(notice);
+    if (lblVeh) drvPanel.appendChild(lblVeh);
+    if (vehWrap) drvPanel.appendChild(vehWrap);
+    if (vehSel) drvPanel.appendChild(vehSel);
+    drvPanel.appendChild(drvForm);
+
+    // 2. Identical inline BK Centre Panel
+    var ctrPanel = document.createElement('div');
+    ctrPanel.id = 'v2160CentrePanel';
+    ctrPanel.className = 'v2160-role-panel hidden';
+    ctrPanel.innerHTML =
+      '<div class="notice" id="v2160CtrNotice">🏫 <b>BK Centre Access:</b> Enter your HQ-verified Centre Certificate / PAD No and password.</div>' +
+      '<form id="v2160CtrForm" autocomplete="on">' +
+        '<label for="v2160CtrPad">1. Centre Certificate / PAD No *</label>' +
+        '<input type="text" id="v2160CtrPad" placeholder="e.g. RJ001 or 944" autocomplete="username" required />' +
+        '<label for="v2160CtrPw">2. Password *</label>' +
+        '<div class="pw-wrap">' +
+          '<input type="password" id="v2160CtrPw" placeholder="••••••" autocomplete="current-password" required />' +
+          '<button type="button" class="pw-eye" aria-label="Show or hide password" onclick="togglePwVis(\'v2160CtrPw\', this)">👁️</button>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:flex-end;align-items:center;margin-top:2px;">' +
+          '<button type="button" style="background:none;border:0;color:#0b4f56;font-size:12px;font-weight:800;cursor:pointer;text-decoration:underline;padding:0;" onclick="if(window.openCentreForgotModalV182)window.openCentreForgotModalV182();">Forgot Password?</button>' +
+        '</div>' +
+        '<div id="v2160CtrMsg" class="v2160-msg"></div>' +
+        '<div class="v2160-cta-row">' +
+          '<button type="button" class="v2160-btn-back" data-v2160-back="drv">← Back</button>' +
+          '<button type="submit" class="btn btn-primary" id="v2160CtrSubmit">Open BK Centre →</button>' +
+        '</div>' +
+      '</form>';
+    loginView.insertBefore(ctrPanel, anchor);
+
+    // 3. Identical inline HQ Admin Panel
+    var hqPanel = document.createElement('div');
+    hqPanel.id = 'v2160HqPanel';
+    hqPanel.className = 'v2160-role-panel hidden';
+    hqPanel.innerHTML =
+      '<div class="notice" id="v2160HqNotice">🛡️ <b>HQ Admin Access:</b> Enter your assigned Admin Username and Password. All actions are audited.</div>' +
+      '<form id="v2160HqForm" autocomplete="on">' +
+        '<label for="v2160HqUser">1. Admin Username *</label>' +
+        '<input type="text" id="v2160HqUser" placeholder="e.g. superadmin" autocomplete="username" required />' +
+        '<label for="v2160HqPw">2. Password *</label>' +
+        '<div class="pw-wrap">' +
+          '<input type="password" id="v2160HqPw" placeholder="••••••••" autocomplete="current-password" required />' +
+          '<button type="button" class="pw-eye" aria-label="Show or hide password" onclick="togglePwVis(\'v2160HqPw\', this)">👁️</button>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:2px;">' +
+          '<label class="check-row"><input type="checkbox" id="v2160HqRemember" /> <span>Remember Me</span></label>' +
+          '<button type="button" style="background:none;border:0;color:#0b4f56;font-size:12px;font-weight:800;cursor:pointer;text-decoration:underline;padding:0;" onclick="var fb=document.getElementById(\'v14AdminForgotBtn\'); if(fb){fb.click();}else if(typeof window.openHqGate===\'function\'){window.openHqGate();}">Forgot / Reset Password?</button>' +
+        '</div>' +
+        '<div id="v2160HqMsg" class="v2160-msg"></div>' +
+        '<div class="v2160-cta-row">' +
+          '<button type="button" class="v2160-btn-back" data-v2160-back="drv">← Back</button>' +
+          '<button type="submit" class="btn btn-primary" id="v2160HqSubmit">Unlock HQ Portal →</button>' +
+        '</div>' +
+      '</form>';
+    loginView.insertBefore(hqPanel, anchor);
+
+    // Wire BK Centre inline form directly to real backend centreLoginV182
+    document.getElementById('v2160CtrForm').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      var pad = (document.getElementById('v2160CtrPad').value || '').trim();
+      var pw = document.getElementById('v2160CtrPw').value || '';
+      var msg = document.getElementById('v2160CtrMsg');
+      if (!pad || !pw) {
+        msg.className = 'v2160-msg err';
+        msg.textContent = 'PAD No और पासवर्ड दर्ज करें।';
+        return;
+      }
+      msg.className = 'v2160-msg info';
+      msg.textContent = 'Verifying...';
+      if (typeof window.v182Call === 'function') {
+        window.v182Call('centreLoginV182', [pad, pw], function(res) {
+          if (!res || !res.ok || !res.token || !res.padNo) {
+            msg.className = 'v2160-msg err';
+            msg.textContent = (res && res.error) || 'Centre login unavailable. Check deployment.';
+            return;
+          }
+          msg.className = 'v2160-msg info';
+          msg.textContent = 'Login successful — opening dashboard...';
+          window._v182CentreSession = { token: res.token, padNo: res.padNo, centreName: res.centreName || '', zone: res.zone || '' };
+          try { sessionStorage.setItem('v182_centre_session', JSON.stringify(window._v182CentreSession)); } catch(_s){}
+          if (typeof window.openCentreDashboardV182 === 'function') window.openCentreDashboardV182();
+        });
+      } else if (typeof window.gasCall === 'function') {
+        window.gasCall('centreLoginV182', [pad, pw], function(res) {
+          if (!res || !res.ok) {
+            msg.className = 'v2160-msg err';
+            msg.textContent = (res && res.error) || 'Centre login failed.';
+            return;
+          }
+          window._v182CentreSession = { token: res.token, padNo: res.padNo, centreName: res.centreName || '' };
+          if (typeof window.openCentreDashboardV182 === 'function') window.openCentreDashboardV182();
+        }, function(err) {
+          msg.className = 'v2160-msg err';
+          msg.textContent = String(err || 'Connection error.');
+        });
+      } else {
+        msg.className = 'v2160-msg err';
+        msg.textContent = 'Backend API not ready. Please wait 1 second and try again.';
+      }
+    });
+
+    // Wire HQ Admin inline form directly to real #hqUserInput / #hqPassInput / #btnHqLogin
+    document.getElementById('v2160HqForm').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      var u = (document.getElementById('v2160HqUser').value || '').trim();
+      var p = document.getElementById('v2160HqPw').value || '';
+      var rem = !!document.getElementById('v2160HqRemember').checked;
+      var msg = document.getElementById('v2160HqMsg');
+      if (!u || !p) {
+        msg.className = 'v2160-msg err';
+        msg.textContent = 'Enter Admin Username and Password.';
+        return;
+      }
+      var btn = document.getElementById('v2160HqSubmit');
+      if (btn) btn.disabled = true;
+      msg.className = 'v2160-msg info';
+      msg.textContent = getLangSafe() === 'hi' ? 'सत्यापित हो रहा है...' : 'Verifying HQ credentials...';
+      if (typeof window.gasCall === 'function') {
+        window.gasCall('adminLogin', [u, p], function(res) {
+          if (btn) btn.disabled = false;
+          if (!res || !res.token) {
+            msg.className = 'v2160-msg err';
+            msg.textContent = (res && res.error) || (getLangSafe() === 'hi' ? 'गलत यूज़रनेम या पासवर्ड।' : 'Invalid admin username or password.');
+            return;
+          }
+          msg.className = 'v2160-msg info';
+          msg.textContent = getLangSafe() === 'hi' ? 'सफल! डैशबोर्ड खुल रहा है...' : 'Login successful — opening HQ dashboard...';
+          var realU = document.getElementById('hqUserInput');
+          var realP = document.getElementById('hqPassInput');
+          var realRem = document.getElementById('hqRememberMe');
+          if (realU) realU.value = u;
+          if (realP) realP.value = '';
+          if (realRem) realRem.checked = rem;
+          try { if (typeof hqSession !== 'undefined') hqSession = res; } catch(_hs){}
+          window.hqSession = res;
+          if (rem) { try { localStorage.setItem('kumbh_hq_sess_v14', JSON.stringify(res)); } catch(_ls){} }
+          var vl = document.getElementById('viewLogin');
+          var vg = document.getElementById('viewHqGate');
+          var vd = document.getElementById('viewHqDash');
+          var ms = document.getElementById('mainShell');
+          if (vl) vl.classList.add('hidden');
+          if (vg) vg.classList.add('hidden');
+          if (vd) vd.classList.remove('hidden');
+          if (ms) ms.className = 'shell shell-wide';
+          if (typeof window.renderHqDash === 'function') window.renderHqDash();
+          if (typeof window.syncHqData === 'function') window.syncHqData();
+        }, function(err) {
+          if (btn) btn.disabled = false;
+          msg.className = 'v2160-msg err';
+          msg.textContent = String((err && err.message) ? err.message : (err || (getLangSafe() === 'hi' ? 'कनेक्शन त्रुटि। कृपया दोबारा प्रयास करें।' : 'Connection error. Please try again.')));
+        });
+      } else {
+        if (btn) btn.disabled = false;
+        msg.className = 'v2160-msg err';
+        msg.textContent = getLangSafe() === 'hi' ? 'API तैयार नहीं है, 1 सेकंड रुककर दोबारा दबाएं।' : 'Backend API not ready. Please wait 1 second and try again.';
+      }
+    });
+
+    // Wire Back buttons inside both panels
+    loginView.addEventListener('click', function(ev) {
+      var back = ev.target && ev.target.closest('[data-v2160-back]');
+      if (back) {
+        ev.preventDefault();
+        switchRole(back.getAttribute('data-v2160-back') || 'drv');
+      }
+    });
+  }
+
+  function switchRole(role) {
+    currentRole = role || 'drv';
+    var dp = document.getElementById('v2160DriverPanel');
+    var cp = document.getElementById('v2160CentrePanel');
+    var hp = document.getElementById('v2160HqPanel');
+    if (dp) dp.classList.toggle('hidden', currentRole !== 'drv');
+    if (cp) cp.classList.toggle('hidden', currentRole !== 'ctr');
+    if (hp) hp.classList.toggle('hidden', currentRole !== 'hq');
+
+    var tabs = document.getElementById('v214RoleLoginTabs');
+    if (tabs) {
+      var bs = tabs.querySelectorAll('button[data-r]');
+      for (var i = 0; i < bs.length; i++) {
+        bs[i].classList.toggle('active', bs[i].getAttribute('data-r') === currentRole);
+      }
+    }
+    // Close any stray legacy login modal if open
+    var legacyCtr = document.getElementById('v182LoginModal');
+    if (legacyCtr && currentRole === 'drv') legacyCtr.remove();
+  }
+  window.switchLoginRoleV2160 = switchRole;
+
+  function interceptRoleTabs() {
+    var tabs = document.getElementById('v214RoleLoginTabs');
+    if (!tabs || tabs.dataset.v2160Bound === '1') return;
+    tabs.dataset.v2160Bound = '1';
+    tabs.addEventListener('click', function(ev) {
+      var b = ev.target && ev.target.closest('button[data-r]');
+      if (!b) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      switchRole(b.getAttribute('data-r'));
+    }, true);
+  }
+
+  
+  function ensurePasswordEyes() {
+    ['pinInput', 'v2160CtrPw', 'v2160HqPw'].forEach(function(id) {
+      var inp = document.getElementById(id);
+      if (!inp || !inp.parentNode) return;
+      var wrap = inp.parentNode;
+      if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative';
+      var eye = wrap.querySelector('.pw-eye');
+      if (!eye) {
+        eye = document.createElement('button');
+        eye.type = 'button';
+        eye.className = 'pw-eye';
+        eye.setAttribute('aria-label', 'Show or hide password');
+        eye.textContent = '👁️';
+        wrap.appendChild(eye);
+      }
+      if (eye.dataset.v2161Bound !== '1') {
+        eye.dataset.v2161Bound = '1';
+        eye.onclick = function(ev) {
+          ev.preventDefault();
+          var show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          eye.textContent = show ? '🙈' : '👁️';
+        };
+      }
+    });
+  }
+
+  function boot() {
+    ensurePasswordEyes();
+    enhanceVehicleSearchClear();
+    balanceQuickServicesGrid();
+    mountUnifiedInlinePanels();
+    interceptRoleTabs();
+    applyQuickServicesLang();
+    // Wrap setLang to keep Quick Services & Back button synced
+    if (typeof window.setLang === 'function' && !window.setLang._v2160Wrapped) {
+      var origLang = window.setLang;
+      var wrapped = function(l) {
+        var r = origLang.apply(this, arguments);
+        setTimeout(applyQuickServicesLang, 30);
+        return r;
+      };
+      wrapped._v2160Wrapped = true;
+      window.setLang = wrapped;
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  setTimeout(boot, 700);
+  setTimeout(ensurePasswordEyes, 1200);
+})();
+</script>
+
 </body>
 </html>
