@@ -6,7 +6,7 @@
   'use strict';
   if (window.__V214_CORE_READY__) return;
   window.__V214_CORE_READY__ = true;
-  window.APP_VERSION_V214 = 'V21.6.2';
+  window.APP_VERSION_V214 = 'V21.6.4';
 
   // 1. Safe non-spammy catch ring buffer
   window.__v214CaughtErrors = window.__v214CaughtErrors || [];
@@ -232,7 +232,7 @@
   <meta name="theme-color" content="#0b4f56" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="NMBA Fleet Map" />
-  <title>NMBA &amp; RERF Medical Wing — India Seva Impact &amp; Fleet Map V21.6.2</title>
+  <title>NMBA &amp; RERF Medical Wing — India Seva Impact &amp; Fleet Map V21.6.4</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -388,7 +388,8 @@ window.v19Toast = function (msg) {
           <button type="button" class="btn btn-teal" id="nmbaLiveSyncBtn" onclick="nmbaMapSyncSheet(false)">🔄 <span data-i18n="btnSync">Sync</span></button>
           <button type="button" class="btn btn-glass" id="nmbaResetIndiaBtn" onclick="nmbaMapResetIndia()">📍 <span data-i18n="btnReset">India View</span></button>
           <button type="button" id="v1821MapWellnessBtn" class="btn btn-glass" onclick="if(window.openPublicQrWellnessModalV182)openPublicQrWellnessModalV182()">🧘 नशा मुक्ति / BK केंद्र</button>
-          <button type="button" id="v182CentreLoginBtn" class="btn btn-amber" style="background:#0f766e;color:#fff;border:1.5px solid #fbbf24;" onclick="if(window.openCentreLoginModalV182)openCentreLoginModalV182()">🏫 BK Centre Login</button>
+          <button type="button" id="nmbaBookVanBtn" class="btn btn-amber" style="background:#f59e0b;color:#0f172a;border:1.5px solid #fef08a;font-weight:800;" onclick="if(typeof nmbaOpenMapBookingModal==='function')nmbaOpenMapBookingModal()">📅 <span data-i18n="btnBook">Book Seva Van</span></button>
+          <button type="button" id="v182CentreLoginBtn" class="btn btn-glass" style="background:#0f766e;color:#fff;border:1.5px solid #fbbf24;font-weight:800;" onclick="if(window.openCentreLoginModalV182)openCentreLoginModalV182()">🏫 BK Centre Login</button>
           <a id="driverPortalLink" class="btn btn-glass" target="_blank" rel="noopener noreferrer" href="https://bkmedicalwing.github.io/nmba/DriverPortal.html">🚐 Driver Portal ↗</a>
         </div>
       </div>
@@ -582,7 +583,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.6.2';
+  var BUILD_ID = 'V21.6.4';
   var vehicles = [];
   var impactSummary = null;
   var PUBLIC_CONFIG = {};
@@ -608,7 +609,7 @@ window.v19Toast = function (msg) {
     en: {
       hdrTitle: 'Nasha Mukt Bharat Abhiyan & RERF — India Seva Impact & Fleet Map',
       hdrSub: 'Pan-India Seva Fleet • Last verified check-ins (not continuous live tracking)',
-      btnBook: 'Book Seva Van (Teachers)', btnShortcut: 'Shortcut', btnSync: 'Sync', btnReset: 'India View',
+      btnBook: 'Book Seva Van', btnShortcut: 'Shortcut', btnSync: 'Sync', btnReset: 'India View',
       kpiTotal: 'Seva Vehicles', kpiTotalSub: 'Synced Fleet Count',
       kpiActive: 'Active Seva Vehicles', kpiActiveSub: 'Available / On Camp',
       kpiStates: 'Current States / UTs', kpiStatesSub: 'Current Distribution',
@@ -619,7 +620,7 @@ window.v19Toast = function (msg) {
     hi: {
       hdrTitle: 'नशा मुक्त भारत अभियान एवं आर.ई.आर.एफ. — सेवा प्रभाव व वाहन मानचित्र',
       hdrSub: 'अखिल भारतीय सेवा बेड़ा • अंतिम सत्यापित स्थान (निरंतर ट्रैकिंग नहीं)',
-      btnBook: 'सेवा वैन बुकिंग (शिक्षिका)', btnShortcut: 'शॉर्टकट', btnSync: 'सिंक', btnReset: 'भारत दृश्य',
+      btnBook: 'सेवा वाहन बुक करें', btnShortcut: 'शॉर्टकट', btnSync: 'सिंक', btnReset: 'भारत दृश्य',
       kpiTotal: 'सेवा वाहन', kpiTotalSub: 'सिंक की गई संख्या',
       kpiActive: 'सक्रिय सेवा वाहन', kpiActiveSub: 'उपलब्ध / कैंप में',
       kpiStates: 'वर्तमान राज्य / केंद्रशासित', kpiStatesSub: 'वर्तमान वितरण',
@@ -3216,7 +3217,7 @@ html, body {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.6.2)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
+        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.6.4)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
         '<p>HQ द्वारा सत्यापित Centre Certificate / PAD No और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre Certificate / PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
@@ -8932,7 +8933,7 @@ html, body {
           '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
           '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
         '</div>' +
-        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.6.2 • Official Seva Platform</div>';
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.6.4 • Official Seva Platform</div>';
       if (document.body) document.body.appendChild(bar);
       var btn = document.getElementById('v21CopyTagsBtn');
       if (btn) {
@@ -9865,7 +9866,7 @@ html, body {
         var txt = (b.textContent || '').trim();
         var insideTabs = b.closest && b.closest('#v214RoleLoginTabs');
         if (insideTabs) continue;
-        if (txt === '🛡 HQ Admin' || txt === '🛡️ HQ Admin' || txt === 'HQ Admin' || txt === '🏫 BK Centre Login' || txt === 'BK Centre Login') {
+        if (txt === '🛡 HQ Admin' || txt === '🛡️ HQ Admin' || txt === 'HQ Admin') {
           b.style.display = 'none';
         }
       }
@@ -10001,7 +10002,7 @@ html, body {
   }
 
   
-  /* V21.6.2 Mobile BK Centre Login card zero-clip fix */
+  /* V21.6.4 Mobile BK Centre Login card zero-clip fix */
 
   #v182LoginModal .v182-hdr {
     display: flex !important;
@@ -10222,6 +10223,8 @@ html, body {
 </script>
 
 <style id="v2162FleetMapPolish">
+  /* 0. V21.6.4 Public FleetMap: always show Book Seva Van & BK Centre Login */
+  #nmbaBookVanBtn, #v182CentreLoginBtn { display: inline-flex !important; visibility: visible !important; align-items: center !important; gap: 5px !important; }
   /* 1. Unified 1280px silhouette across Map, Gallery & Footer */
   #campaignGallerySection,
   #v21BrandingFooterStrip {
@@ -10274,6 +10277,10 @@ html, body {
 
   function syncHeaderBtnLang(langCode) {
     var hi = (langCode === 'hi');
+    var bookBtn = document.getElementById('nmbaBookVanBtn');
+    if (bookBtn) { var sp = bookBtn.querySelector('[data-i18n="btnBook"]'); if (sp) sp.textContent = hi ? 'सेवा वाहन बुक करें' : 'Book Seva Van'; else bookBtn.textContent = hi ? '📅 सेवा वाहन बुक करें' : '📅 Book Seva Van'; }
+    var ctrBtn = document.getElementById('v182CentreLoginBtn');
+    if (ctrBtn) { ctrBtn.style.removeProperty('display'); ctrBtn.textContent = hi ? '🏫 BK केंद्र लॉगिन' : '🏫 BK Centre Login'; }
     var well = document.getElementById('v1821MapWellnessBtn');
     if (well) well.textContent = hi ? '🧘 नशा मुक्ति / BK केंद्र' : '🧘 BK Centres';
     var btns = document.querySelectorAll('button');
@@ -10324,6 +10331,42 @@ html, body {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   setTimeout(boot, 800);
+})();
+</script>
+
+
+<script id="v2163HardLinkLock">
+(function(){
+  'use strict';
+  var MAP_URL = 'https://bkmedicalwing.github.io/nmba/FleetMap.html';
+  var DRV_URL = 'https://bkmedicalwing.github.io/nmba/DriverPortal.html';
+  function lockLinks() {
+    var ml = document.getElementById('hdrMapLink');
+    if (ml) {
+      ml.href = MAP_URL;
+      ml.setAttribute('href', MAP_URL);
+    }
+    var links = document.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].getAttribute('href') || '';
+      var t = (links[i].textContent || '').toLowerCase();
+      if (h.indexOf('script.google.com/macros/') !== -1) {
+        if (t.indexOf('map') !== -1 || t.indexOf('मानचित्र') !== -1 || links[i].id === 'hdrMapLink') {
+          links[i].setAttribute('href', MAP_URL);
+        } else if (t.indexOf('driver') !== -1 || t.indexOf('ड्राइवर') !== -1) {
+          links[i].setAttribute('href', DRV_URL);
+        }
+      }
+    }
+  }
+  window.safeMapUrlV2163 = function(u) {
+    var s = String(u || '').trim();
+    if (!s || s.indexOf('script.google.com/macros/') !== -1) return MAP_URL;
+    return s;
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lockLinks);
+  else lockLinks();
+  setInterval(lockLinks, 1500);
 })();
 </script>
 

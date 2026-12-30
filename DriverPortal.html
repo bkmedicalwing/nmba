@@ -6,7 +6,7 @@
   'use strict';
   if (window.__V214_CORE_READY__) return;
   window.__V214_CORE_READY__ = true;
-  window.APP_VERSION_V214 = 'V21.6.2';
+  window.APP_VERSION_V214 = 'V21.6.4';
 
   // 1. Safe non-spammy catch ring buffer
   window.__v214CaughtErrors = window.__v214CaughtErrors || [];
@@ -233,7 +233,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="NMBA Fleet" />
   <link id="appManifestLink" rel="manifest" href="" />
-  <title>NMBA &amp; RERF Medical Wing — Fleet Seva Portal V21.6.2</title>
+  <title>NMBA &amp; RERF Medical Wing — Fleet Seva Portal V21.6.4</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; }
     body { margin: 0; padding: 8px; background: #eef6f7; color: #0f292e; line-height: 1.45; }
@@ -747,7 +747,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.6.2';
+  var BUILD_ID = 'V21.6.4';
   var FLEET = [];
   var PUBLIC_CONFIG = {};
   var driverSession = { token: '', regNo: '', vehicle: null, isDemo: false };
@@ -904,8 +904,7 @@ window.v19Toast = function (msg) {
     gasCall('getPublicConfig', [], function(cfg) {
       PUBLIC_CONFIG = cfg || {};
       var ml = document.getElementById('hdrMapLink');
-      if (cfg.mapUrl) ml.href = cfg.mapUrl;
-      else ml.onclick = function(e) { e.preventDefault(); showMsg('Map URL not configured in Script Properties'); };
+      ml.href = (window.safeMapUrlV2163 ? window.safeMapUrlV2163(cfg.mapUrl) : 'https://bkmedicalwing.github.io/nmba/FleetMap.html');
     }, function() {});
 
 
@@ -2800,7 +2799,7 @@ window.v19Toast = function (msg) {
     if (ml) ml.href = DEFAULT_MAP_URL;
     gasCall('getPublicConfig', [], function(cfg) {
       PUBLIC_CONFIG = cfg || {};
-      var _mu = String(cfg.mapUrl || '').replace(/\/macros\/u\/\d+\/s\//, '/macros/s/');
+      var _mu = 'https://bkmedicalwing.github.io/nmba/FleetMap.html';
       if (!_mu || _mu.indexOf('AKfycbyCOGJrTowC6Dm3WmHEXbk4InUvnxSKNj6JaatrzPCpaT1oQ0_8eBjrN2qplr_S6xe8') !== -1) _mu = DEFAULT_MAP_URL;
       if (ml) ml.href = _mu;
     }, function() {});
@@ -3937,7 +3936,7 @@ function makeQrMatrix(text) {
         if (res && res.config) {
           PUBLIC_CONFIG = res.config;
           var ml = document.getElementById('hdrMapLink');
-          if (ml && res.config.mapUrl) ml.href = res.config.mapUrl;
+          if (ml) ml.href = (window.safeMapUrlV2163 ? window.safeMapUrlV2163(res.config.mapUrl) : 'https://bkmedicalwing.github.io/nmba/FleetMap.html');
           var wl = document.getElementById('hdrWaGroupLink');
           if (wl && res.config.whatsappGroupUrl) wl.href = res.config.whatsappGroupUrl;
         }
@@ -3954,7 +3953,7 @@ function makeQrMatrix(text) {
       if (res && res.config) {
         PUBLIC_CONFIG = res.config;
         var ml = document.getElementById('hdrMapLink');
-        if (ml && res.config.mapUrl) ml.href = res.config.mapUrl;
+        if (ml) ml.href = (window.safeMapUrlV2163 ? window.safeMapUrlV2163(res.config.mapUrl) : 'https://bkmedicalwing.github.io/nmba/FleetMap.html');
           var wl = document.getElementById('hdrWaGroupLink');
           if (wl && res.config.whatsappGroupUrl) wl.href = res.config.whatsappGroupUrl;
       }
@@ -11993,7 +11992,7 @@ window.s360RenderOfficialMagazineTemplateV17 = function (data) {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.6.2)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
+        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.6.4)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
         '<p>HQ द्वारा सत्यापित Centre Certificate / PAD No और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre Certificate / PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
@@ -19344,7 +19343,7 @@ html, body {
           '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
           '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
         '</div>' +
-        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.6.2 • Official Seva Platform</div>';
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.6.4 • Official Seva Platform</div>';
       if (document.body) document.body.appendChild(bar);
       var btn = document.getElementById('v21CopyTagsBtn');
       if (btn) {
@@ -20408,7 +20407,7 @@ html, body {
   }
 
   
-  /* V21.6.2 Mobile BK Centre Login card zero-clip fix */
+  /* V21.6.4 Mobile BK Centre Login card zero-clip fix */
 
   #v182LoginModal .v182-hdr {
     display: flex !important;
@@ -20629,7 +20628,7 @@ html, body {
 </script>
 
 <style id="v2160UnifiedUxStyles">
-  /* V21.6.2: Unified 760px silhouette across header, card, WhatsApp bar, and footer */
+  /* V21.6.4: Unified 760px silhouette across header, card, WhatsApp bar, and footer */
   #v21BrandingFooterStrip {
     width: calc(100% - 24px) !important;
     max-width: 760px !important;
@@ -20675,7 +20674,7 @@ html, body {
   }
   .v2160-veh-clear:hover { background: #cbd5e1; }
   
-  /* V21.6.2: Clean Login Screen — show ONLY 1-Step Seva Report under Quick Services */
+  /* V21.6.4: Clean Login Screen — show ONLY 1-Step Seva Report under Quick Services */
   #v184QuickAccessBlock button[onclick*="openNashaMuktVeerSelfieV183"],
   #v184QuickAccessBlock button[onclick*="openPublicQrWellnessModalV182"],
   #v184QuickAccessBlock button[onclick*="openCentreLoginModalV182"] {
@@ -21166,6 +21165,42 @@ html, body {
   else boot();
   setTimeout(boot, 700);
   setTimeout(ensurePasswordEyes, 1200);
+})();
+</script>
+
+
+<script id="v2163HardLinkLock">
+(function(){
+  'use strict';
+  var MAP_URL = 'https://bkmedicalwing.github.io/nmba/FleetMap.html';
+  var DRV_URL = 'https://bkmedicalwing.github.io/nmba/DriverPortal.html';
+  function lockLinks() {
+    var ml = document.getElementById('hdrMapLink');
+    if (ml) {
+      ml.href = MAP_URL;
+      ml.setAttribute('href', MAP_URL);
+    }
+    var links = document.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].getAttribute('href') || '';
+      var t = (links[i].textContent || '').toLowerCase();
+      if (h.indexOf('script.google.com/macros/') !== -1) {
+        if (t.indexOf('map') !== -1 || t.indexOf('मानचित्र') !== -1 || links[i].id === 'hdrMapLink') {
+          links[i].setAttribute('href', MAP_URL);
+        } else if (t.indexOf('driver') !== -1 || t.indexOf('ड्राइवर') !== -1) {
+          links[i].setAttribute('href', DRV_URL);
+        }
+      }
+    }
+  }
+  window.safeMapUrlV2163 = function(u) {
+    var s = String(u || '').trim();
+    if (!s || s.indexOf('script.google.com/macros/') !== -1) return MAP_URL;
+    return s;
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lockLinks);
+  else lockLinks();
+  setInterval(lockLinks, 1500);
 })();
 </script>
 
