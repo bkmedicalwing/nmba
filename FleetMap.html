@@ -6,7 +6,7 @@
   'use strict';
   if (window.__V214_CORE_READY__) return;
   window.__V214_CORE_READY__ = true;
-  window.APP_VERSION_V214 = 'V21.6.4';
+  window.APP_VERSION_V214 = 'V21.7.0';
 
   // 1. Safe non-spammy catch ring buffer
   window.__v214CaughtErrors = window.__v214CaughtErrors || [];
@@ -232,7 +232,7 @@
   <meta name="theme-color" content="#0b4f56" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="NMBA Fleet Map" />
-  <title>NMBA &amp; RERF Medical Wing — India Seva Impact &amp; Fleet Map V21.6.4</title>
+  <title>NMBA &amp; RERF Medical Wing — India Seva Impact &amp; Fleet Map V21.7.0</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -583,7 +583,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.6.4';
+  var BUILD_ID = 'V21.7.0';
   var vehicles = [];
   var impactSummary = null;
   var PUBLIC_CONFIG = {};
@@ -1042,7 +1042,7 @@ window.v19Toast = function (msg) {
   }
 
 
-  function nmbaOpenMapBookingModal() { if(window._v211VoiceAutoCalling){ if(window.showToastV21) window.showToastV21('Booking ke liye pehle BK Centre Login karein.','warn'); return; } if(!window._v182CentreSession?.token||window._v182CentreSession.mustChangePassword)return openCentreLoginModalV182(); window._v211BookingJustSubmitted = false; window._v211ConfirmAsked = false; setTimeout(function(){ if(typeof window.v21AutoFillBookingFromSession==='function') window.v21AutoFillBookingFromSession(); }, 60);
+  function nmbaOpenMapBookingModal() { if(window._v211VoiceAutoCalling){ if(window.showToastV21) window.showToastV21('Booking ke liye pehle BK Centre Login karein.','warn'); return; } if(!window._v182CentreSession?.token||window._v182CentreSession.mustChangePassword){ return (typeof window.v2165OpenPublicBookGuide==='function') ? window.v2165OpenPublicBookGuide() : openCentreLoginModalV182(); } window._v211BookingJustSubmitted = false; window._v211ConfirmAsked = false; setTimeout(function(){ if(typeof window.v21AutoFillBookingFromSession==='function') window.v21AutoFillBookingFromSession(); }, 60);
     var sel = document.getElementById('mapBkVehicleSelect');
     sel.textContent = '';
     sel.add(new Option('HQ Assignment / मुख्यालय आवंटन', ''));
@@ -3217,7 +3217,7 @@ html, body {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.6.4)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
+        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.7.0)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
         '<p>HQ द्वारा सत्यापित Centre Certificate / PAD No और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre Certificate / PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
@@ -8113,16 +8113,28 @@ html, body {
       };
     }
 
-    // 4. Booking / Seva Tour
+    // V21.7.0 _v2170_fm_hooked: Free-first dynamic + off-topic shield before AI
+    if (typeof window.askSevaSahayakV2170 === 'function') {
+      var _v2170r = window.askSevaSahayakV2170(q);
+      if (_v2170r && _v2170r.handled) return { hi: _v2170r.answer, en: _v2170r.answer };
+    }
+    // 4. Booking / Seva Tour (V21.7.0: Public visitors redirected to nearest BK Centre)
     if (/(book|booking|tour|event|बुकिंग|कार्यक्रम\s*बुक|वाहन\s*बुक)/i.test(low)) {
+      var _isCtrAuth = !!(window._v182CentreSession && window._v182CentreSession.token && !window._v182CentreSession.mustChangePassword);
+      if (!_isCtrAuth) {
+        return {
+          hi: 'Seva Van ki online booking sirf authorized Brahma Kumaris Centres ke liye hai. Agar aap bina centre login ke booking chahte hain, to kripya apne najdeeki Brahma Kumaris Centre (सेवाकेंद्र) se sampark karein — upar "BK Centres" button se aap apne shehar ka kendra dhundh sakte hain.',
+          en: 'Online Seva Van booking is only for authorized Brahma Kumaris Centres. If you are a member of the public, school, or organization, please contact your nearest Brahma Kumaris Centre — tap "BK Centres" above to find one near you.'
+        };
+      }
       return {
         hi: pickNonRepeat([
-          'Seva Van book karne ke liye "Book Seva Van" button dabayein aur apna Centre name, city/state, dates, venue, expected audience aur mobile number bharein.',
-          'Vehicle booking ke liye upar yellow "Book Seva Van (Teachers)" button se request daal dein — save se pehle complete summary confirm hogi.'
+          'Seva Van book karne ke liye upar "Book Seva Van" button dabayein aur apna Centre name, city/state, dates, venue, expected audience aur mobile number bharein.',
+          'Vehicle booking ke liye "Book Seva Van" button se request daal dein — save se pehle complete summary confirm hogi.'
         ]),
         en: pickNonRepeat([
           'To book a Seva Van, tap "Book Seva Van" and fill in Centre name, city/state, tour dates, venue, expected audience, and mobile number.',
-          'Use the "Book Seva Van (Teachers)" button to send a tour request — you will confirm the summary before submitting.'
+          'Use the "Book Seva Van" button to send a tour request — you will confirm the summary before submitting.'
         ])
       };
     }
@@ -8933,7 +8945,7 @@ html, body {
           '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
           '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
         '</div>' +
-        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.6.4 • Official Seva Platform</div>';
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.7.0 • Official Seva Platform</div>';
       if (document.body) document.body.appendChild(bar);
       var btn = document.getElementById('v21CopyTagsBtn');
       if (btn) {
@@ -9059,8 +9071,13 @@ html, body {
       window.openSevaSetuWizardV15();
       return '1-Step Seva Report form khol diya hai. Sabhi demographic counts dalne par Total apne aap update hoga.';
     }
-    if (/book\s*van|booking|gadi\s*book|van\s*chahiye/i.test(ql)) {
+    if (/book\s*van|booking|gadi\s*book|van\s*chahiye|बुकिंग|वाहन\s*बुक/i.test(ql)) {
       _lastTopicV21 = 'booking';
+      var _hasCtr = !!(window._v182CentreSession && window._v182CentreSession.token && !window._v182CentreSession.mustChangePassword);
+      if (!_hasCtr) {
+        if (typeof window.v2165OpenPublicBookGuide === 'function') window.v2165OpenPublicBookGuide();
+        return 'Seva Van ki online booking sirf authorized Brahma Kumaris Centres ke liye hai. Agar aap aam nagarik, school ya sanstha se hain, to kripya apne najdeeki Brahma Kumaris Centre (सेवाकेंद्र) se sampark karein.';
+      }
       if (typeof window.nmbaOpenMapBookingModal === 'function') { window._v211VoiceAutoCalling = true; try { window.nmbaOpenMapBookingModal(); } finally { window._v211VoiceAutoCalling = false; } }
       return 'Seva Van Booking form khol diya hai. Agar WhatsApp number alag hai to Same uncheck karke Alternate number daal sakte hain.';
     }
@@ -10002,7 +10019,7 @@ html, body {
   }
 
   
-  /* V21.6.4 Mobile BK Centre Login card zero-clip fix */
+  /* V21.7.0 Mobile BK Centre Login card zero-clip fix */
 
   #v182LoginModal .v182-hdr {
     display: flex !important;
@@ -10223,7 +10240,7 @@ html, body {
 </script>
 
 <style id="v2162FleetMapPolish">
-  /* 0. V21.6.4 Public FleetMap: always show Book Seva Van & BK Centre Login */
+  /* 0. V21.7.0 Public FleetMap: always show Book Seva Van & BK Centre Login */
   #nmbaBookVanBtn, #v182CentreLoginBtn { display: inline-flex !important; visibility: visible !important; align-items: center !important; gap: 5px !important; }
   /* 1. Unified 1280px silhouette across Map, Gallery & Footer */
   #campaignGallerySection,
@@ -10367,6 +10384,365 @@ html, body {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lockLinks);
   else lockLinks();
   setInterval(lockLinks, 1500);
+})();
+</script>
+
+
+<script id="v2165PublicBookGuideScript">
+(function(){
+  'use strict';
+  window.v2165OpenPublicBookGuide = function() {
+    var old = document.getElementById('v2165PublicBookGuideModal');
+    if (old) old.remove();
+    var hiBtn = document.getElementById('nmbaLangBtnHi');
+    var isHi = !!(hiBtn && ((hiBtn.classList && (hiBtn.classList.contains('active') || hiBtn.classList.contains('btn-white'))) || (typeof lang !== 'undefined' && lang === 'hi')));
+    var bd = document.createElement('div');
+    bd.id = 'v2165PublicBookGuideModal';
+    bd.className = 'v182-backdrop';
+    bd.setAttribute('role', 'dialog');
+    bd.setAttribute('aria-modal', 'true');
+    bd.innerHTML =
+      '<div class="v182-card" style="max-width:480px !important;width:min(92vw,480px) !important;background:#fff;border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(15,23,42,.35);box-sizing:border-box;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;">' +
+          '<h3 style="margin:0;color:#0b4f56;font-size:17px;line-height:1.3;">' +
+            (isHi ? '🙏 सेवा वाहन बुकिंग हेतु मार्गदर्शन' : '🙏 Seva Van Booking Guidance') +
+          '</h3>' +
+          '<button type="button" id="v2165GuideClose" style="border:0;background:#e2e8f0;color:#0f172a;border-radius:8px;padding:4px 10px;font-weight:800;cursor:pointer;">✕</button>' +
+        '</div>' +
+        '<div style="background:#f0fdfa;border:1.5px solid #0d9488;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:#134e4a;margin-bottom:14px;">' +
+          (isHi
+            ? 'सेवा वाहन की ऑनलाइन बुकिंग केवल अधिकृत <strong>ब्रह्माकुमारीज़ सेवाकेंद्रों (BK Centres)</strong> के लिए है। यदि आप बिना केंद्र लॉगिन के कार्यक्रम हेतु वाहन चाहते हैं, तो कृपया अपने <strong>नजदीकी ब्रह्माकुमारीज़ सेवाकेंद्र</strong> से संपर्क करें।'
+            : 'Online Seva Van booking is reserved for authorized <strong>Brahma Kumaris Centres</strong>. If you are a member of the public, school, or organization, please contact your <strong>nearest Brahma Kumaris Centre</strong> to arrange a programme.') +
+        '</div>' +
+        '<div style="display:grid;gap:10px;">' +
+          '<button type="button" id="v2165FindCentreBtn" style="width:100%;padding:12px 14px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:14px;font-weight:800;cursor:pointer;">' +
+            (isHi ? '🧘 नजदीकी ब्रह्माकुमारीज़ केंद्र खोजें' : '🧘 Find Nearest Brahma Kumaris Centre') +
+          '</button>' +
+          '<button type="button" id="v2165CentreLoginBtn" style="width:100%;padding:11px 14px;border:1.5px solid #0f766e;border-radius:10px;background:#fff;color:#0f766e;font-size:13.5px;font-weight:800;cursor:pointer;">' +
+            (isHi ? '🏫 BK केंद्र लॉगिन (अधिकृत केंद्रों हेतु)' : '🏫 BK Centre Login (Authorized Centres)') +
+          '</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(bd);
+    bd.addEventListener('click', function(e){ if (e.target === bd) bd.remove(); });
+    document.getElementById('v2165GuideClose').onclick = function(){ bd.remove(); };
+    document.getElementById('v2165FindCentreBtn').onclick = function(){
+      bd.remove();
+      if (typeof window.openPublicQrWellnessModalV182 === 'function') window.openPublicQrWellnessModalV182();
+    };
+    document.getElementById('v2165CentreLoginBtn').onclick = function(){
+      bd.remove();
+      if (typeof window.openCentreLoginModalV182 === 'function') window.openCentreLoginModalV182();
+    };
+  };
+})();
+</script>
+
+
+<script id="v2170SmartSevaSahayak">
+(function(){
+  'use strict';
+  var _lastPick = {};
+  function pick(key, arr) {
+    if (!arr || !arr.length) return '';
+    if (arr.length === 1) return arr[0];
+    var prev = _lastPick[key];
+    var idx = Math.floor(Math.random() * arr.length);
+    if (idx === prev) idx = (idx + 1) % arr.length;
+    _lastPick[key] = idx;
+    return arr[idx];
+  }
+
+  function detectHi(q) {
+    if (/[\u0900-\u097F]/.test(q)) return true;
+    var hiBtn = document.getElementById('nmbaLangBtnHi');
+    if (hiBtn && (hiBtn.classList.contains('btn-white') || hiBtn.classList.contains('active'))) return true;
+    if (/\b(kya|kaise|kahan|kaha|kitne|kitni|kaun|kab|hai|hain|karna|karein|batao|bataiye|chahiye|nahi|apna|meri|mera|hamara|gaadi|gadi|seva|kendra|kripya|dhanyawad|shukriya|aap|sunao|ek|koi|bhai|didi|mujhe)\b/i.test(q)) return true;
+    return false;
+  }
+
+  function getFleetList() {
+    if (typeof window.vehicles !== 'undefined' && Array.isArray(window.vehicles)) return window.vehicles;
+    if (typeof vehicles !== 'undefined' && Array.isArray(vehicles)) return vehicles;
+    if (typeof window.FLEET !== 'undefined' && Array.isArray(window.FLEET)) return window.FLEET;
+    if (typeof FLEET !== 'undefined' && Array.isArray(FLEET)) return FLEET;
+    return [];
+  }
+
+  function isCentreAuthed() {
+    return !!(window._v182CentreSession && window._v182CentreSession.token && !window._v182CentreSession.mustChangePassword);
+  }
+
+  function getDriverCtx() {
+    if (typeof dv !== 'undefined' && dv && dv.regNo) return dv;
+    if (window.dv && window.dv.regNo) return window.dv;
+    return null;
+  }
+
+  var OFF_TOPIC_RE = /\b(cricket|ipl|virat|dhoni|rohit|football|fifa|movie|film|bollywood|hollywood|song|gaana|music|joke|chutkula|shayari|meme|recipe|khana|biryani|pizza|burger|weather|mausam|barish|temperature|stock|share market|bitcoin|crypto|election|bjp|congress|modi|rahul|politics|rajneeti|girlfriend|boyfriend|love story|shaadi|pyar|horoscope|rashi|rashifal|astrology|coding|python|javascript|java|homework|exam paper|pubg|free\s*fire|gta|game)\b/i;
+  var ON_TOPIC_RE = /(seva|sukham|nmba|spandan|ncb|cbn|my\s*bharat|yuva|raksha|brahma|kumaris|\bbk\b|om\s*shanti|nasha|addict|sharab|alcohol|tobacco|tambaku|gutkha|smoking|drug|de-?addict|rajyoga|meditat|mind|stress|health|swasth|van|fleet|vehicle|gaadi|gadi|driver|centre|center|kendra|pad\b|pin\b|login|book|booking|tour|camp|program|event|rally|school|college|youth|report|1-?step|sevasetu|gps|track|map|location|route|km|odometer|fuel|diesel|petrol|expense|safety|sos|accident|breakdown|puncture|doc|document|rc\b|insurance|bima|puc|permit|fitness|service|gallery|photo|video|press|magazine|news\s*note|hashtag|selfie|pledge|pratigya|certificate|qr\b|verify|mount\s*abu|abu\s*road|medical\s*wing|rerf|volunteer|join|whatsapp|contact|helpline|mic|voice|hindi|english|offline|sync|shortcut|app|install|hq\b|admin|coordinator|sevadhari|didi|bhai)/i;
+
+  var STATES = ['rajasthan','gujarat','maharashtra','delhi','uttar pradesh','uttarakhand','bihar','assam','haryana','punjab','madhya pradesh','karnataka','tamil nadu','kerala','telangana','andhra pradesh','west bengal','odisha','jharkhand','chhattisgarh','himachal pradesh','jammu','kashmir','goa','tripura','manipur','meghalaya','mizoram','nagaland','sikkim','arunachal pradesh','chandigarh'];
+
+  // 28 Curated Natural Intents (Zero API, Zero Quota)
+  var KB = [
+    { id:'greet', re:/^(hi|hello|hey|namaste|namaskar|pranam|om\s*shanti|good\s*(morning|afternoon|evening)|ओम\s*शांति|नमस्ते|प्रणाम|हेलो)\b/i,
+      hi:['Om Shanti 🙏 Seva Sahayak mein aapka swagat hai. Aap Seva Van, nearest Brahma Kumaris Centre, SUKHAM100, ya portal help ke baare mein pooch sakte hain.','Om Shanti! 🙏 Kaise madad kar sakta hoon? Vehicle status, BK Centre, booking guidance ya seva report — jo chahein poochiye.'],
+      en:['Om Shanti! 🙏 Welcome to Seva Sahayak. Ask me about the Seva Fleet, nearest Brahma Kumaris Centre, SUKHAM100, or portal help.','Om Shanti 🙏 How can I help you today? Feel free to ask about vehicles, BK Centres, booking guidance, or seva reporting.'] },
+    { id:'thanks', re:/^(thanks|thank\s*you|thx|shukriya|dhanyawad|bahut\s*dhanyawad|bye|goodbye|alvida|ok\s*bye|धन्यवाद|शुक्रिया|अलविदा)\b/i,
+      hi:['Om Shanti 🙏 Aapka din shubh aur nasha-mukt rahe. Jab bhi madad chahiye, main yahin hoon.','Shukriya 🙏 Seva mein aapka sahyog bahut sarahniya hai. Om Shanti!'],
+      en:['Om Shanti! 🙏 Wishing you a peaceful and healthy day ahead. Always here whenever you need help.','You’re very welcome! Thank you for supporting the Nasha Mukt Bharat Abhiyan. Om Shanti 🙏'] },
+    { id:'who', re:/(who\s*are\s*you|what\s*can\s*you\s*do|tum\s*kaun|aap\s*kaun|kya\s*kar\s*sakte|kaise\s*madad|help\s*me|madad|सहायता|मदद|कौन\s*हो)/i,
+      hi:['Main NMBA & RERF Medical Wing ka Seva Sahayak hoon 🙏 Main aapko live fleet count, vehicle status, nearest BK Centre, booking guidance, 1-Step Seva Report, aur Driver/Centre login mein turant madad karta hoon.','Main SevaSetu 360 ka digital sahayak hoon — bina kisi fee ke aap vehicle tracking, SUKHAM100 info, documents check, aur BK Centre details pooch sakte hain.'],
+      en:['I’m the Seva Sahayak for NMBA & RERF Medical Wing 🙏 I can help with live fleet counts, vehicle status, nearest BK Centres, booking guidance, 1-Step Seva Reports, and portal login support.','Think of me as your free guide for SevaSetu 360 — ask about available vans, SUKHAM100, documents, safety checks, or BK Centres near you.'] },
+    { id:'cost', re:/(free|cost|charge|charges|fee|fees|price|paisa|paise|rupees|kitna\s*lagta|donation|शुल्क|फ्री|पैसा|खर्च)/i,
+      hi:['Brahma Kumaris Medical Wing (RERF) ke sabhi nasha-mukti aur swasthya jagrukta karyakram samaj seva ke tahat nishulk (free) hote hain. Kripya adhik jankari ke liye apne najdeeki Brahma Kumaris Centre se sampark karein.','Yeh seva poori tarah lok-kalyan ke liye nishulk hai — karyakram ke liye aap apne shehar ke najdeeki BK सेवाकेंद्र se baat kar sakte hain.'],
+      en:['All Nasha Mukt Bharat & wellness awareness programmes by Brahma Kumaris Medical Wing (RERF) are offered as selfless community service (free of charge). Please coordinate details with your nearest Brahma Kumaris Centre.','Our awareness programmes are completely service-driven and free for communities, schools, and youth. Contact your nearest BK Centre to coordinate.'] },
+    { id:'centre', re:/(nearest\s*(bk|brahma)|bk\s*cent|brahma\s*kumaris\s*cent|kendra\s*kahan|center\s*kahan|find\s*cent|locate\s*cent|rajyoga|meditat|de-?addict|nasha\s*mukti|sharab|tambaku|gutkha|smoking|alcohol|drug|नशा\s*मुक्ति|केंद्र\s*कहाँ|सेवाकेंद्र|राजयोग|ध्यान)/i,
+      hi:['Apne nazdeeki Brahma Kumaris Centre aur nasha-mukti sahayata kendra dhundhne ke liye upar "BK Centres" button dabayein. Wahan state/city ke hisaab se aap center dekh sakte hain aur nishulk Rajyoga meditation seekh sakte hain.','Nasha mukti aur mansik shanti ke liye "BK Centres" option kholein — wahan sabse nazdeeki Brahma Kumaris सेवाकेंद्र ki jankari mil jayegi.'],
+      en:['Tap the "BK Centres" button in the top bar to locate the nearest Brahma Kumaris Centre for free Rajyoga meditation and de-addiction awareness support.','Open "BK Centres" to find verified centres near your city or state for guidance and wellness sessions.'] },
+    { id:'selfie', re:/(selfie|pledge|pratigya|certificate|praman\s*patra|veer\s*selfie|सेल्फी|प्रतिज्ञा|प्रमाण\s*पत्र)/i,
+      hi:['Nasha Mukt Veer Selfie aur digital pratigya certificate ke liye FleetMap par upar yellow "Selfie Point" button dabayein — photo frame banakar aap turant download aur share kar sakte hain.','Aap "Selfie Point" se apni nasha-mukti pratigya selfie bana sakte hain aur parivar/mitron ke saath share karke jagrukta badha sakte hain.'],
+      en:['Tap the yellow "Selfie Point" button on the Live India Fleet Map to create your Nasha Mukt Veer pledge selfie and share it with friends and family.','You can take a quick pledge and generate your framed Selfie Point card right inside the Fleet Map portal.'] },
+    { id:'sukham', re:/(sukham|100\s*week|100\s*saptah|सुखम|सप्ताह)/i,
+      hi:['SUKHAM100 (100 Saptah ka Swasth Jeevan Shaili Karyakram) yuvaon aur parivaron ko nasha-mukt aur positive lifestyle sikhane ki pahal hai. Theme hai: Seekhein • Anubhav Karein • Samudayik Kriya • Manayein • Pratigya Karein.','SUKHAM100 ke antargat 100 saptah tak desh bhar ke schools, colleges aur centres mein swasth jeevan shaili aur nasha-mukti workshops chalayi jaati hain.'],
+      en:['SUKHAM100 is a 100-week healthy lifestyle programme for youth and families — focused on learning, experience, community action, celebration, and pledge for a drug-free India.','SUKHAM100 runs weekly awareness themes across schools, colleges, and Brahma Kumaris Centres nationwide to build positive, addiction-free habits.'] },
+    { id:'nmba', re:/(nmba|nasha\s*mukt\s*bharat|mission\s*spandan|spandan|\bncb\b|\bcbn\b|my\s*bharat|partners|sahyogi)/i,
+      hi:['Yeh abhiyan 5 pramukh sansthaon ke sahyog se chal raha hai: MY Bharat (MoYAS), NMBA (MoSJE), NCB — Mission SPANDAN (MHA), CBN (MoF), aur Brahma Kumaris Medical Wing (RERF), Mount Abu.','Nasha Mukt Bharat Abhiyan (NMBA) aur RERF Medical Wing milkar poore Bharat mein seva vans ke zariye yuvaon aur samaj ko jagruk kar rahe hain.'],
+      en:['This initiative brings together 5 official partners: MY Bharat (MoYAS), NMBA (MoSJE), NCB — Mission SPANDAN (MHA), CBN (Dept. of Revenue, MoF), and Brahma Kumaris Medical Wing (RERF), Mount Abu.','Together under NMBA & RERF Medical Wing, mobile awareness vans travel across India conducting youth and community de-addiction programmes.'] },
+    { id:'school', re:/(school|college|university|student|youth|yuva|workshop|seminar|campus|विद्यालय|स्कूल|कॉलेज|युवा)/i,
+      hi:['Apne school, college ya sanstha mein nasha-mukti karyakram karwane ke liye kripya apne nazdeeki Brahma Kumaris Centre se sampark karein — woh aapke liye Seva Van ya speaker session coordinate kar denge.','Yuvaon aur students ke liye awareness workshop arrange karne hetu "BK Centres" button se apne shehar ka kendra dhundh kar baat karein.'],
+      en:['To host an awareness workshop at your school, college, or youth campus, please reach out to your nearest Brahma Kumaris Centre — they will coordinate a Seva Van or speaker session for you.','Use the "BK Centres" locator to connect with your local centre for school and college Nasha Mukt Yuva programmes.'] },
+    { id:'report', re:/(seva\s*report|1-?step|report\s*kaise|report\s*bhar|submit\s*report|sevasetu|रिपोर्ट)/i,
+      hi:['Seva report bharne ke liye "1-Step Seva Report" button kholein → campaign (SUKHAM100 / NMBA / SPANDAN / Yuva Raksha) chunein → venue, participants counts aur photos daal kar Save karein.','Aap Driver Portal login screen se bina full login ke bhi "1-Step Seva Report" directly kholkar apna karyakram darj kar sakte hain.'],
+      en:['Open "1-Step Seva Report", choose your campaign (SUKHAM100 / NMBA / SPANDAN / Yuva Raksha), enter venue, participant counts, and photos, then submit.','You can launch "1-Step Seva Report" directly from the Driver Portal login page without needing a full vehicle login.'] },
+    { id:'driver_login', re:/(driver\s*login|forgot\s*pin|pin\s*bhool|reset\s*pin|pin\s*kya|open\s*my\s*vehicle|लॉगिन\s*नहीं|पिन\s*भूल)/i,
+      hi:['Driver login ke liye "Driver" tab par apni gaadi ka number chunein aur 4–6 digit PIN dalein (initial default: registered mobile ke last 4 digits). PIN bhool gaye hon to "Forgot Password / PIN?" ya HQ Admin se contact karein.','Apni gaadi open karne ke liye Search box mein vehicle number likh kar select karein aur PIN dalein — eye icon se aap apna PIN check kar sakte hain.'],
+      en:['In the "Driver" tab, search and select your vehicle number, then enter your 4–6 digit PIN (initial default: last 4 digits of registered mobile). Tap "Forgot Password / PIN?" or contact HQ Admin if locked out.','Use the eye icon beside the PIN field to double-check your entry before tapping "Open My Vehicle".'] },
+    { id:'centre_login', re:/(centre\s*login|center\s*login|pad\s*number|pad\s*no|bk\s*login|केंद्र\s*लॉगिन)/i,
+      hi:['Authorized Brahma Kumaris Centres apne PAD / Certificate Number aur password se "BK Centre Login" button ke zariye login karke Seva Van booking request bhej sakte hain aur apna status dekh sakte hain.','Agar aapko apna BK Centre password yaad nahi hai to login card mein "Forgot Password?" ya HQ Admin se sampark karein.'],
+      en:['Authorized Brahma Kumaris Centres can sign in via "BK Centre Login" using their PAD / Certificate Number and password to submit Seva Van booking requests and track approvals.','If you forgot your Centre password, use the reset option or contact HQ Admin for assistance.'] },
+    { id:'hq_login', re:/(hq\s*admin|hq\s*login|admin\s*login|super\s*admin|एडमिन\s*लॉगिन)/i,
+      hi:['HQ Admin login sirf authorized Mount Abu Medical Wing coordinators ke liye hai. Driver Portal par "HQ Admin" tab chunein aur apna HQ username व password dalein.','HQ Admin se bookings approve, vehicles manage, aur system logs dekhe ja sakte hain.'],
+      en:['HQ Admin access is restricted to authorized Mount Abu Medical Wing coordinators via the "HQ Admin" tab on the Driver Portal.','Inside HQ Admin, coordinators can review bookings, manage fleet vehicles, and monitor reports.'] },
+    { id:'privacy', re:/(driver\s*number|mobile\s*number|phone\s*number|contact\s*driver|ड्राइवर\s*का\s*नंबर|मोबाइल\s*नंबर)/i,
+      hi:['Suraksha aur privacy ke kaaran driver ka personal mobile number public map par nahi dikhaya jaata. Karyakram ya gaadi se judi kisi bhi baat ke liye kripya apne nazdeeki BK Centre ya HQ Admin se sampark karein.','Privacy policy ke tahat driver contact details surakshit rakhi jaati hain — aam public ko seedha HQ ya local BK Centre se connect karne ki salah di jaati hai.'],
+      en:['For driver safety and privacy, personal phone numbers are never displayed on the public Fleet Map. Please reach out through your nearest BK Centre or HQ Admin.','Driver contact details stay private; official coordination happens through authorized BK Centres and HQ.'] },
+    { id:'docs', re:/(\brc\b|insurance|bima|puc|fitness|permit|document|documents|kagaz|dastavez|service\s*due|दस्तावेज|बीमा|कागज)/i,
+      hi:['Gaadi ke RC, Insurance, PUC, Fitness aur Permit alerts dekhne ke liye Driver Portal mein apni gaadi login karke "Documents" section kholein — expiring documents wahan red/amber mein dikhte hain.','Surakshit yatra ke liye samay par Insurance, PUC aur Fitness renew rakhna zaroori hai; alert HQ dashboard par bhi dikhta hai.'],
+      en:['Log in to your assigned vehicle inside the Driver Portal and open the "Documents" section to check RC, Insurance, PUC, Fitness, and Permit expiry dates.','Any upcoming or expired document alert is highlighted automatically for both drivers and HQ Admin.'] },
+    { id:'km_fuel', re:/(\bkm\b|odometer|kilomet|fuel|diesel|petrol|expense|kharcha|मीटर|डीजल|पेट्रोल|खर्च)/i,
+      hi:['KM reading, diesel/petrol entry aur safar ke kharche update karne ke liye Driver Portal mein apni gaadi open karke Odometer / Fuel Expense section mein entry save karein.','Har yatra ke baad sahi KM reading dalne se Verified Seva Distance dashboard apne aap update ho jaata hai.'],
+      en:['After logging in to the Driver Portal, update your latest odometer KM reading and diesel/petrol expenses in the vehicle panel so the Verified Seva Distance stays accurate.','Consistent KM updates keep HQ maintenance alerts and national impact totals accurate.'] },
+    { id:'sos', re:/(accident|sos|emergency|breakdown|puncture|kharab|safety\s*check|दुर्घटना|आपात|एक्सीडेंट|खराब)/i,
+      hi:['Kisi bhi emergency ya accident ki sthiti mein sabse pehle surakshit jagah par rukein aur 112 / local madad bulayein. Phir Driver Portal ke andar "SOS / Safety Check" se HQ ko turant soochit karein.','Gaadi kharab ya puncture hone par safety indicator on karein aur HQ Admin ko live location share karein.'],
+      en:['In any emergency or accident, move to safety first and dial 112 for immediate help. Then notify HQ immediately using the "SOS / Safety Check" option inside your Driver Portal.','For breakdowns, turn on hazard lights, stay off traffic lanes, and update HQ Admin with your current location.'] },
+    { id:'gallery', re:/(gallery|photo|video|media|tasveer|फोटो|वीडियो|गैलरी)/i,
+      hi:['Approved karyakramon ke photos aur videos dekhne ke liye FleetMap par neeche "Campaign Photo & Video Gallery" tak scroll karein. Aap state, district, vehicle ya date se filter kar sakte hain.','Gallery mein sirf HQ se approved public photos aur videos hi dikhte hain.'],
+      en:['Scroll down on the Live India Fleet Map to view the "Campaign Photo & Video Gallery". You can filter approved media by state, district, vehicle, centre, or date.','Only HQ-approved public campaign photos and videos are displayed in the gallery.'] },
+    { id:'press', re:/(press\s*note|magazine|newspaper|news\s*report|hashtag|social\s*media|प्रेस\s*नोट|पत्रिका)/i,
+      hi:['Driver Portal aur BK Centre Dashboard mein built-in Press Note (Pre & Post Event) aur Magazine generator maujood hai. Official footer se aap 10 mandatory hashtags ek tap mein copy kar sakte hain.','Har report ke liye social media caption aur 1-tap hashtags footer par "Copy Official Hashtags" button mein mil jayenge.'],
+      en:['Authorized portals include built-in Pre/Post Press Note and A4 Magazine generators. You can copy all 10 mandatory campaign hashtags in one tap from the footer.','Look for the "Copy Official Hashtags" button in the footer of either portal for official social media posts.'] },
+    { id:'lang', re:/(language|hindi|english|bhasha|change\s*lang|भाषा|हिंदी|अंग्रेज़ी)/i,
+      hi:['Bhasha badalne ke liye upar header mein "English" ya "हिंदी" button dabayein — portal ke labels, buttons aur booking card turant us bhasha mein badal jayenge.','Aap kabhi bhi ek tap se English aur हिंदी ke beech switch kar sakte hain.'],
+      en:['Use the "English" and "हिंदी" buttons in the top header bar anytime to switch the portal interface and key dialogs between languages.','Language switching takes effect immediately with a single tap.'] },
+    { id:'install', re:/(install|download\s*app|home\s*screen|shortcut|mobile\s*app|apk|ऐप|शॉर्टकट)/i,
+      hi:['Is portal ko mobile app ki tarah chalane ke liye header mein "Add to Home Screen" / "Shortcut" button dabayein — browser menu se add karne par yeh bina extra APK ke seedha app jaisa khulega.','Alag se app download karne ki zaroorat nahi hai; "Add to Home Screen" se ek tap shortcut bana sakte hain.'],
+      en:['No separate APK download is needed! Tap "Add to Home Screen" / "Shortcut" in the top bar to save this portal on your phone just like an app.','Saving it to your home screen gives fast 1-tap access on both Android and iPhone.'] },
+    { id:'offline', re:/(offline|internet|network|sync\s*fail|load\s*nahi|net\s*band|इंटरनेट|ऑफलाइन)/i,
+      hi:['Agar internet band ho ya slow ho to chinta na karein — aapka saved data surakshit rehta hai. Signal aane par upar "Sync" button dabayein to live data turant update ho jayega.','Offline sthiti mein bhi directory/forms ka basic use jaari rakha ja sakta hai; online hote hi Sync zaroor karein.'],
+      en:['If your internet drops temporarily, your entered data stays safe. Once signal returns, tap the "Sync" button in the top header to refresh live fleet data.','You can keep viewing basic details offline and hit Sync when back online.'] },
+    { id:'about', re:/(mount\s*abu|abu\s*road|medical\s*wing|rerf|about\s*portal|kisne\s*banaya|माउंट\s*आबू|मेडिकल\s*विंग)/i,
+      hi:['Yeh platform Medical Wing — Rajyoga Education & Research Foundation (RERF), Prajapita Brahma Kumaris Ishwariya Vishwavidyalaya, Mount Abu (Rajasthan) dwara desh bhar ke nasha-mukti abhiyan ke liye sanchalit hai.','Medical Wing (RERF) poore Bharat mein swasthya, tanav-mukti aur nasha-mukt jeevan shaili ke liye karyakram chalata hai.'],
+      en:['This platform is operated by the Medical Wing — Rajyoga Education & Research Foundation (RERF), Prajapita Brahma Kumaris Ishwariya Vishwavidyalaya, Mount Abu, Rajasthan.','Through nationwide awareness vans and centres, the Medical Wing promotes healthy, stress-free, addiction-free living.'] },
+    { id:'contact', re:/(contact|helpline|whatsapp|sampark|phone|email|संपर्क|हेल्पलाइन|व्हाट्सएप)/i,
+      hi:['Official sampark aur updates ke liye Driver Portal ke neeche "Join WhatsApp Group" button dekhein, ya aam public sampark ke liye apne nazdeeki Brahma Kumaris Centre ("BK Centres") se baat karein.','Apne kshetra mein program ya seva se judne ke liye local Brahma Kumaris Centre sabse tez aur sahi madhyam hai.'],
+      en:['For general inquiries or local programmes, please contact your nearest Brahma Kumaris Centre via the "BK Centres" button. Coordinators can also join the official WhatsApp group from the Driver Portal footer.','Local BK Centres are the fastest point of contact for community programme requests.'] },
+    { id:'mic', re:/(\bmic\b|microphone|voice|awaaz|sun\s*nahi|bolne|बोलने|आवाज़|माइक)/i,
+      hi:['Voice istemal karne ke liye browser mein Microphone permission "Allow" karein. Agar mic kaam na kare to aap neeche text box mein type karke bhi seedha jawab le sakte hain.','Voice band hone par bhi type karke ya quick buttons se saari jankari turant milti hai.'],
+      en:['Please allow Microphone permission in your browser to use voice input. You can always type your question in the box below if voice is unavailable.','Both voice and typed questions give the exact same fast answers.'] },
+    { id:'qr', re:/(\bqr\b|scan|verify|स्कैन|क्यूआर)/i,
+      hi:['Seva Van par lage QR code ko scan karne se us gaadi ki official jankari, Selfie Point aur nazdeeki BK Centre ka option khulta hai.','QR verification system se har vehicle aur karyakram ki pramanikta aasani se jaanchi ja sakti hai.'],
+      en:['Scanning the QR code on a Seva Van opens its verified vehicle details, Pledge Selfie Point, and the nearest BK Centre locator.','The QR check helps visitors verify official campaign vans quickly.'] },
+    { id:'volunteer', re:/(volunteer|join\s*seva|seva\s*karni|judna|bharti|स्वयंसेवक|सेवा\s*करनी|जुड़ना)/i,
+      hi:['Om Shanti 🙏 Is punya seva se judne ke liye apna swagat hai! Kripya apne nazdeeki Brahma Kumaris Centre ("BK Centres") par milkar local NMBA / SUKHAM100 volunteer team ke saath jud sakte hain.','Yuvaon aur nagrikon ke liye seva avsar local BK Centres aur MY Bharat portal ke madhyam se uplabdh hote hain.'],
+      en:['Om Shanti! 🙏 Thank you for your interest in serving. Please visit your nearest Brahma Kumaris Centre (tap "BK Centres") to join local NMBA and SUKHAM100 awareness activities.','Volunteers can connect directly with their local BK Centre to participate in upcoming programmes.'] },
+    { id:'map_info', re:/(fleet\s*map|india\s*map|pin\s*color|green\s*pin|orange\s*pin|map\s*kaise|मानचित्र|नक्शा)/i,
+      hi:['Live India Fleet Map par aap pure Bharat ki seva gaadiyon ka last verified check-in, state filter, "Available for Seva" gaadiyan, aur approved gallery dekh sakte hain.','Map par "India View" button se pure desh ka drishya wapas aa jaata hai; state button dabane se us rajya ki gaadiyan filter ho jaati hain.'],
+      en:['The Live India Fleet Map shows last verified check-ins across India, state-wise filters, "Available for Seva" vans, and approved campaign media.','Tap "India View" anytime to reset the map zoom, or click any state chip to filter its vehicles.'] }
+  ];
+
+  function answerDynamic(rawQ) {
+    var q = String(rawQ || '').trim();
+    if (!q) return null;
+    var low = q.toLowerCase();
+    var hi = detectHi(q);
+
+    // 1. Booking (Policy-enforced, auth-aware)
+    if (/(book|booking|van\s*chahiye|gadi\s*chahiye|seva\s*van\s*book|बुकिंग|वाहन\s*बुक|गाड़ी\s*बुक|कार्यक्रम\s*बुक)/i.test(low)) {
+      if (!isCentreAuthed()) {
+        if (typeof window.v2165OpenPublicBookGuide === 'function' && /book|बुक/i.test(low)) {
+          try { window.v2165OpenPublicBookGuide(); } catch(_e){}
+        }
+        return {
+          handled: true, skipAi: true, source: 'policy_booking',
+          answer: hi
+            ? 'Seva Van ki online booking sirf authorized Brahma Kumaris Centres ke liye hai. Agar aap bina centre login ke booking chahte hain, to kripya apne najdeeki Brahma Kumaris Centre (सेवाकेंद्र) se sampark karein — upar "BK Centres" button se aap apne shehar ka kendra dhundh sakte hain.'
+            : 'Online Seva Van booking is reserved for authorized Brahma Kumaris Centres. If you are a member of the public, school, or organization, please contact your nearest Brahma Kumaris Centre — tap "BK Centres" above to find one near you.'
+        };
+      }
+      return {
+        handled: true, skipAi: true, source: 'policy_booking_auth',
+        answer: hi
+          ? 'Aapka BK Centre login active hai 🙏 Upar yellow "Book Seva Van" button dabayein aur apna programme date, venue, expected audience aur mobile number bharkar request submit karein.'
+          : 'Your BK Centre session is active 🙏 Tap the amber "Book Seva Van" button above to enter your dates, venue, expected audience, and contact details.'
+      };
+    }
+
+    // 2. Live Vehicle Lookup (e.g. RJ38GA3463)
+    var vehMatch = q.match(/\b([A-Z]{2}\d{2}[A-Z]{1,2}\d{4})\b/i);
+    if (vehMatch) {
+      var reg = vehMatch[1].toUpperCase();
+      var list = getFleetList();
+      var found = list.find(function(v){ return String(v.regNo || v.vehicleNo || '').toUpperCase() === reg; });
+      if (found) {
+        var loc = [found.location || found.city, found.state].filter(Boolean).join(', ');
+        var st = found.availability || found.status || 'Synced';
+        var curDv = getDriverCtx();
+        var extra = (curDv && String(curDv.regNo).toUpperCase() === reg && curDv.currentKm)
+          ? (hi ? (' Current KM: ' + curDv.currentKm + '.') : (' Current KM: ' + curDv.currentKm + '.')) : '';
+        return {
+          handled: true, skipAi: true, source: 'live_vehicle',
+          answer: hi
+            ? (reg + ' ka live status "' + st + '" hai' + (loc ? (' — last verified location: ' + loc + '.') : '.') + extra)
+            : (reg + ' currently shows status "' + st + '"' + (loc ? (' — last verified location: ' + loc + '.') : '.') + extra)
+        };
+      }
+      if (list.length > 0) {
+        return {
+          handled: true, skipAi: true, source: 'live_vehicle_miss',
+          answer: hi
+            ? ('Abhi synced list mein ' + reg + ' nahi mili (' + list.length + ' gaadiyan loaded hain). Kripya vehicle number dobara check karein.')
+            : (reg + ' wasn’t found in the currently loaded ' + list.length + ' vehicles. Please double-check the registration number.')
+        };
+      }
+    }
+
+    // 3. Live State-wise Count
+    var list2 = getFleetList();
+    for (var si = 0; si < STATES.length; si++) {
+      var stName = STATES[si];
+      if (low.indexOf(stName) !== -1 && /(kitni|kitne|how\s*many|count|gaadi|gadi|van|vehicle|available|status|list|show|dikha|कहाँ|कहां|कितनी|कितने|गाड़ी)/i.test(low)) {
+        if (!list2.length) {
+          return {
+            handled: true, skipAi: true, source: 'live_state_nosync',
+            answer: hi
+              ? 'Abhi live fleet data sync nahi hua hai — kripya upar "Sync" button dabayein, phir main exact count bata dunga.'
+              : 'Live fleet data hasn’t synced yet — please tap "Sync" above and ask again for the exact count.'
+          };
+        }
+        var matches = list2.filter(function(v){ return String(v.state || v.location || '').toLowerCase().indexOf(stName) !== -1; });
+        var avail = matches.filter(function(v){ return String(v.availability || '').toLowerCase().indexOf('available') !== -1; }).length;
+        var titleSt = stName.replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+        return {
+          handled: true, skipAi: true, source: 'live_state',
+          answer: hi
+            ? (titleSt + ' mein abhi ' + matches.length + ' Seva gaadiyan darj hain' + (matches.length ? (' (unmein se ' + avail + ' Seva ke liye available dikh rahi hain).') : '.'))
+            : (titleSt + ' currently has ' + matches.length + ' synced Seva vehicle(s)' + (matches.length ? (' (' + avail + ' marked Available for Seva).') : '.'))
+        };
+      }
+    }
+
+    // 4. Live Fleet Total / Available Count
+    if (/(kitni\s*(gaadi|gadi|van|vehicle)|total\s*(van|vehicle|fleet|gaadi|gadi)|available\s*(van|vehicle|gaadi|gadi)|how\s*many\s*(van|vehicle)|कुल\s*गाड़|कितनी\s*गाड़)/i.test(low)) {
+      if (!list2.length) {
+        return {
+          handled: true, skipAi: true, source: 'live_total_nosync',
+          answer: hi
+            ? 'Abhi fleet sheet sync pending hai — upar "Sync" button dabate hi main exact total aur available gaadiyan bata dunga.'
+            : 'Fleet data hasn’t synced yet — tap "Sync" above and I’ll give you the exact total and available counts.'
+        };
+      }
+      var avCount = list2.filter(function(v){ return String(v.availability || '').toLowerCase().indexOf('available') !== -1; }).length;
+      var stSet = {};
+      list2.forEach(function(v){ if (v.state) stSet[String(v.state).trim()] = 1; });
+      return {
+        handled: true, skipAi: true, source: 'live_total',
+        answer: hi
+          ? ('Abhi pure Bharat mein ' + list2.length + ' Seva gaadiyan synced hain — ' + Object.keys(stSet).length + ' states/UTs mein, jinmein se ' + avCount + ' Seva ke liye available hain.')
+          : ('There are currently ' + list2.length + ' synced Seva vehicles across ' + Object.keys(stSet).length + ' states/UTs, with ' + avCount + ' marked Available for Seva.')
+      };
+    }
+
+    // 5. Logged-in Driver Personal Context (Zero API!)
+    var myDv = getDriverCtx();
+    if (myDv) {
+      if (/(my\s*driver|mera\s*driver|driver\s*kaun|who\s*is\s*my\s*driver|मेरा\s*ड्राइवर)/i.test(low) && myDv.driver) {
+        return { handled: true, skipAi: true, source: 'live_driver',
+          answer: hi ? ('Aapki gaadi ' + myDv.regNo + ' par assigned driver: ' + myDv.driver + '.') : ('Assigned driver for ' + myDv.regNo + ': ' + myDv.driver + '.') };
+      }
+      if (/(my\s*km|kitne\s*km|current\s*km|reading\s*kya|किलोमीटर)/i.test(low) && myDv.currentKm) {
+        return { handled: true, skipAi: true, source: 'live_km',
+          answer: hi ? (myDv.regNo + ' ki latest recorded KM reading: ' + myDv.currentKm + ' km.') : ('Latest recorded KM for ' + myDv.regNo + ': ' + myDv.currentKm + ' km.') };
+      }
+    }
+
+    // 6. Curated 28-Intent Natural KB (Zero API!)
+    var _isOpenEnded = /\b(motivate|speech|essay|bhashan|script|story|ideas|tips|strategy|explain\s*in\s*detail|kaise\s*samjha|write\s+a|likh\s*do)\b/i.test(low) && !OFF_TOPIC_RE.test(low) && ON_TOPIC_RE.test(low);
+    if (!_isOpenEnded) for (var i = 0; i < KB.length; i++) {
+      if (KB[i].re.test(low)) {
+        return { handled: true, skipAi: true, source: 'kb_' + KB[i].id, answer: pick(KB[i].id, hi ? KB[i].hi : KB[i].en) };
+      }
+    }
+
+    // 7. Off-Topic / "Faltu Baat" Shield — NEVER spend Gemini free quota!
+    if (OFF_TOPIC_RE.test(low) || !ON_TOPIC_RE.test(low)) {
+      return {
+        handled: true, skipAi: true, source: 'off_topic_guard',
+        answer: pick('offtopic', hi ? [
+          'Om Shanti 🙏 Main keval Brahma Kumaris Medical Wing, NMBA, SUKHAM100, Seva Vans aur BK Centres se jude sawaalon mein madad karta hoon. Kripya isse sambandhit koi prashn poochiye.',
+          'Dhanyawad 🙏 Yeh vishay mere seva kshetra se bahar hai. Aap Seva Van, nearest BK Centre, ya nasha-mukti karyakram ke baare mein pooch sakte hain.',
+          'Om Shanti! Is prashn ka jawab main nahi de sakta — main sirf Seva Fleet, report, login aur BK Centres ki sahayata ke liye bana hoon.'
+        ] : [
+          'Om Shanti 🙏 I’m here specifically to help with Brahma Kumaris Medical Wing, NMBA, SUKHAM100, Seva Vans, and BK Centres. Please feel free to ask anything related!',
+          'Thank you for asking 🙏 That’s a bit outside my role — I can help with Seva Fleet status, nearest BK Centres, reports, or portal guidance.',
+          'Om Shanti! I focus only on SevaSetu 360 and our awareness campaign — let me know how I can help with vehicles, centres, or reports.'
+        ])
+      };
+    }
+
+    // 8. On-topic open-ended question -> Allow optional Gemini Free Tier call
+    return { handled: false, skipAi: false, source: 'allow_ai', answer: null };
+  }
+
+  window.askSevaSahayakV2170 = answerDynamic;
+
+  // Hook into DriverPortal's handleVoiceCommand when present
+  function hookDriverVoice() {
+    if (typeof window.handleVoiceCommand === 'function' && !window.handleVoiceCommand._v2170Hooked) {
+      var orig = window.handleVoiceCommand;
+      var wrapped = function(spoken) {
+        var r = answerDynamic(spoken);
+        if (r && r.handled && r.skipAi) {
+          if (typeof window.speakVoice === 'function') {
+            try { window.speakVoice(r.answer); } catch(_e){}
+          }
+          var out = document.getElementById('voiceTranscript') || document.getElementById('voiceStatus') || document.getElementById('vOut');
+          if (out) out.textContent = r.answer;
+          if (typeof window.showMsg === 'function') { try { window.showMsg(r.answer); } catch(_e){} }
+          if (typeof window.toast === 'function') { try { window.toast(r.answer); } catch(_e){} }
+          return r.answer;
+        }
+        return orig.apply(this, arguments);
+      };
+      wrapped._v2170Hooked = true;
+      window.handleVoiceCommand = wrapped;
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hookDriverVoice);
+  else hookDriverVoice();
+  setTimeout(hookDriverVoice, 900);
 })();
 </script>
 
