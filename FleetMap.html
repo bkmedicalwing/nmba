@@ -6,7 +6,7 @@
   'use strict';
   if (window.__V214_CORE_READY__) return;
   window.__V214_CORE_READY__ = true;
-  window.APP_VERSION_V214 = 'V21.6.1';
+  window.APP_VERSION_V214 = 'V21.6.2';
 
   // 1. Safe non-spammy catch ring buffer
   window.__v214CaughtErrors = window.__v214CaughtErrors || [];
@@ -232,7 +232,7 @@
   <meta name="theme-color" content="#0b4f56" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="NMBA Fleet Map" />
-  <title>NMBA &amp; RERF Medical Wing — India Seva Impact &amp; Fleet Map V13.0</title>
+  <title>NMBA &amp; RERF Medical Wing — India Seva Impact &amp; Fleet Map V21.6.2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -364,7 +364,7 @@ window.v19Toast = function (msg) {
 </style>
 </head>
 <body>
-  <div class="version-bar">NMBA &amp; RERF — V21.6.1 • Public Seva Impact &amp; Teacher Booking</div>
+  <div class="version-bar">SevaSetu 360 • Live India Fleet &amp; Seva Map</div>
   <div id="nmbaMapToast" class="toast hidden" role="status"></div>
 
 
@@ -582,7 +582,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.6.1';
+  var BUILD_ID = 'V21.6.2';
   var vehicles = [];
   var impactSummary = null;
   var PUBLIC_CONFIG = {};
@@ -3216,7 +3216,7 @@ html, body {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.6.1)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
+        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.6.2)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
         '<p>HQ द्वारा सत्यापित Centre Certificate / PAD No और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre Certificate / PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
@@ -8932,7 +8932,7 @@ html, body {
           '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
           '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
         '</div>' +
-        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.6.1 • Official Seva Platform</div>';
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.6.2 • Official Seva Platform</div>';
       if (document.body) document.body.appendChild(bar);
       var btn = document.getElementById('v21CopyTagsBtn');
       if (btn) {
@@ -10001,7 +10001,7 @@ html, body {
   }
 
   
-  /* V21.6.1 Mobile BK Centre Login card zero-clip fix */
+  /* V21.6.2 Mobile BK Centre Login card zero-clip fix */
 
   #v182LoginModal .v182-hdr {
     display: flex !important;
@@ -10220,5 +10220,112 @@ html, body {
   setTimeout(fixHqTab, 600);
 })();
 </script>
+
+<style id="v2162FleetMapPolish">
+  /* 1. Unified 1280px silhouette across Map, Gallery & Footer */
+  #campaignGallerySection,
+  #v21BrandingFooterStrip {
+    max-width: 1280px !important;
+    width: calc(100% - 24px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+  /* 2. Gallery filter bar: clean 2-row 4-column grid on desktop (NO clipped dropdown text!) */
+  #campaignGallerySection .v2162-gal-filters {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  #campaignGallerySection .v2162-gal-filters select,
+  #campaignGallerySection .v2162-gal-filters input {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 900px) {
+    #campaignGallerySection .v2162-gal-filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+  @media (max-width: 520px) {
+    #campaignGallerySection .v2162-gal-filters {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+<script id="v2162FleetMapInit">
+(function(){
+  'use strict';
+
+  function tagGalleryFilters() {
+    var sec = document.getElementById('campaignGallerySection');
+    if (!sec) return;
+    var nodes = sec.querySelectorAll('div');
+    for (var i = 0; i < nodes.length; i++) {
+      var controls = nodes[i].querySelectorAll(':scope > select, :scope > input');
+      if (controls.length >= 6) {
+        nodes[i].classList.add('v2162-gal-filters');
+        break;
+      }
+    }
+  }
+
+  function syncHeaderBtnLang(langCode) {
+    var hi = (langCode === 'hi');
+    var well = document.getElementById('v1821MapWellnessBtn');
+    if (well) well.textContent = hi ? '🧘 नशा मुक्ति / BK केंद्र' : '🧘 BK Centres';
+    var btns = document.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var t = (btns[i].textContent || '').trim();
+      if (/नशा मुक्त वीर सेल्फी|Selfie Point/i.test(t) && btns[i].id !== 'v183SelfieClose') {
+        btns[i].textContent = hi ? '📸 नशा मुक्त वीर सेल्फी' : '📸 Selfie Point';
+      }
+    }
+  }
+
+  function wireLangButtons() {
+    var en = document.getElementById('nmbaLangBtnEn');
+    var hi = document.getElementById('nmbaLangBtnHi');
+    if (en && en.dataset.v2162 !== '1') {
+      en.dataset.v2162 = '1';
+      en.addEventListener('click', function(){ setTimeout(function(){ syncHeaderBtnLang('en'); }, 20); });
+    }
+    if (hi && hi.dataset.v2162 !== '1') {
+      hi.dataset.v2162 = '1';
+      hi.addEventListener('click', function(){ setTimeout(function(){ syncHeaderBtnLang('hi'); }, 20); });
+    }
+  }
+
+  // Guard: FleetMap is public; never emit Invalid API method for SUPER_ADMIN-only error logs
+  var origGasCall = window.gasCall;
+  if (typeof origGasCall === 'function' && !origGasCall._v2162Guarded) {
+    var guarded = function(fn, args, ok, fail, to) {
+      if (fn === 'logClientErrorV17') {
+        if (typeof ok === 'function') ok({ ok: true, skipped: 'driver_hq_only' });
+        return;
+      }
+      return origGasCall.apply(this, arguments);
+    };
+    guarded._v2162Guarded = true;
+    window.gasCall = guarded;
+  }
+
+  function boot() {
+    tagGalleryFilters();
+    wireLangButtons();
+    // Match initial active language button state
+    var hiBtn = document.getElementById('nmbaLangBtnHi');
+    var isHi = hiBtn && hiBtn.classList && hiBtn.classList.contains('active');
+    syncHeaderBtnLang(isHi ? 'hi' : 'en');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  setTimeout(boot, 800);
+})();
+</script>
+
 </body>
 </html>
