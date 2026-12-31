@@ -6,7 +6,7 @@
   'use strict';
   if (window.__V214_CORE_READY__) return;
   window.__V214_CORE_READY__ = true;
-  window.APP_VERSION_V214 = 'V21.7.1';
+  window.APP_VERSION_V214 = 'V21.7.2';
 
   // 1. Safe non-spammy catch ring buffer
   window.__v214CaughtErrors = window.__v214CaughtErrors || [];
@@ -233,7 +233,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="NMBA Fleet" />
   <link id="appManifestLink" rel="manifest" href="" />
-  <title>NMBA &amp; RERF Medical Wing — Fleet Seva Portal V21.7.1</title>
+  <title>NMBA &amp; RERF Medical Wing — Fleet Seva Portal V21.7.2</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; }
     body { margin: 0; padding: 8px; background: #eef6f7; color: #0f292e; line-height: 1.45; }
@@ -536,7 +536,7 @@ window.v19Toast = function (msg) {
           <button type="button" class="tile110" onclick="v9Form('daily')"><span class="ico">✅</span><span data-i18n="tDaily">Safety Check (21)</span></button>
         </div>
         <div style="margin-top:14px;padding-top:10px;border-top:1px solid #e2e8f0;">
-          <div style="font-weight:800;font-size:13px;color:#0b4f56;padding:2px 0 4px;">⚙️ अन्य विकल्प (Service, Handover, Kit, Records, PIN)</div>
+          <div id="v2172OtherOpsHdr" style="font-weight:800;font-size:13px;color:#0b4f56;padding:2px 0 4px;">⚙️ More Options (Service, Handover, Kit, Records, PIN)</div>
           <div class="tiles110" style="margin-top:8px;">
             <button type="button" class="tile110" onclick="openServiceMenu()"><span class="ico">🔧</span><span data-i18n="tService">Service &amp; Repair</span></button>
             <button type="button" class="tile110" onclick="openHandoverModal()"><span class="ico">🔄</span><span>Handover Vehicle</span></button>
@@ -558,7 +558,7 @@ window.v19Toast = function (msg) {
       <section class="card" style="border-color:#fca5a5;background:#fef2f2;">
         <h3 style="margin:0 0 6px;font-size:15px;color:#991b1b;" data-i18n="sosHdr">Emergency SOS &amp; Safety</h3>
         <div class="sos-stack">
-          <button type="button" class="sos-btn" onclick="openSosBuilderModal()" data-i18n="sosBtn">🚨 EMERGENCY SOS / आपातकालीन सहायता</button>
+          <button type="button" class="sos-btn" onclick="openSosBuilderModal()" data-i18n="sosBtn">🚨 EMERGENCY SOS</button>
           <button type="button" class="btn btn-wa" onclick="openSosBuilderModal()" data-i18n="sosWaBtn">💬 Prepare Detailed WhatsApp SOS (Manual Send)</button>
         </div>
         <details style="margin-top:10px;">
@@ -747,7 +747,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.7.1';
+  var BUILD_ID = 'V21.7.2';
   var FLEET = [];
   var PUBLIC_CONFIG = {};
   var driverSession = { token: '', regNo: '', vehicle: null, isDemo: false };
@@ -774,7 +774,7 @@ window.v19Toast = function (msg) {
       tDaily: 'Safety Check (21)', tKit: 'Safety Kit (14)', tPhotos: 'Vehicle Photos',
       tBookings: 'Bookings', tRecords: 'All Records', tPin: 'Change PIN', tResources: 'Seva Resources',
       tReports: 'Official Reports', officialHdr: 'Official Programme Entry (Website Only)',
-      sosHdr: 'Emergency SOS & Safety', sosBtn: '🚨 EMERGENCY SOS / आपातकालीन सहायता',
+      sosHdr: 'Emergency SOS & Safety', sosBtn: '🚨 EMERGENCY SOS',
       sosWaBtn: '💬 Prepare WhatsApp SOS Message (Manual Send)', healthSum: 'Safety & Maintenance Summary',
       hqGateTitle: '🛡️ HQ Scoped Admin Login', hqGateSub: 'Sign in with your assigned Admin Username and Password. All actions are audited.'
     },
@@ -790,7 +790,7 @@ window.v19Toast = function (msg) {
       tDaily: 'सुरक्षा जांच (Weekly/Monthly)', tKit: 'सुरक्षा किट (14)', tPhotos: 'वाहन फोटो',
       tBookings: 'बुकिंग', tRecords: 'सभी रिकॉर्ड', tPin: 'PIN बदलें', tResources: 'सेवा संसाधन',
       tReports: 'आधिकारिक रिपोर्ट', officialHdr: 'आधिकारिक कार्यक्रम प्रविष्टि (केवल वेबसाइट)',
-      sosHdr: 'आपातकालीन SOS और सुरक्षा', sosBtn: '🚨 EMERGENCY SOS / आपातकालीन सहायता',
+      sosHdr: 'आपातकालीन SOS और सुरक्षा', sosBtn: '🚨 आपातकालीन सहायता (SOS)',
       sosWaBtn: '💬 WhatsApp SOS संदेश तैयार करें (स्वयं भेजें)', healthSum: 'सुरक्षा एवं रखरखाव सारांश',
       hqGateTitle: '🛡️ मुख्यालय स्कोप्ड एडमिन लॉगिन', hqGateSub: 'अपने एडमिन यूज़रनेम और पासवर्ड से लॉगिन करें।'
     }
@@ -1099,7 +1099,8 @@ window.v19Toast = function (msg) {
       if (expCnt) parts.push(expCnt + ' Expired');
       if (urgCnt) parts.push(urgCnt + ' Urgent');
       if (upCnt) parts.push(upCnt + ' Upcoming');
-      sumBtn.textContent = parts.join(' • ') + ' — विवरण नीचे देखें / Update All →';
+      var _isHiAlert = (typeof currentLang !== 'undefined' && currentLang === 'hi');
+      sumBtn.textContent = parts.join(' • ') + (_isHiAlert ? ' — सभी अपडेट करें →' : ' — Update All →');
       sumBtn.onclick = openBulkUploadModal;
       alertBox.appendChild(sumBtn);
 
@@ -1113,7 +1114,7 @@ window.v19Toast = function (msg) {
         left.style.cssText = 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;';
         left.innerHTML = '<span style="font-weight:900;color:' + item.color + ';font-size:11px;">' + esc(item.badge) + '</span>' +
           '<strong style="color:#0f172a;">' + esc(item.name) + '</strong>' +
-          '<span style="color:#475569;">(' + esc(item.dateStr) + ' • <b style="color:' + item.color + ';">' + esc(item.detail) + '</b>)</span>';
+          '<span style="color:#475569;">(' + esc(String(item.dateStr || '').replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3.$2.$1')) + ' • <b style="color:' + item.color + ';">' + esc(item.detail) + '</b>)</span>';
         var actBtn = document.createElement('button');
         actBtn.type = 'button';
         actBtn.className = 'btn ' + (item.rank === 0 ? 'btn-danger' : 'btn-teal');
@@ -1124,7 +1125,14 @@ window.v19Toast = function (msg) {
         row.appendChild(actBtn);
         listWrap.appendChild(row);
       });
-      alertBox.appendChild(listWrap);
+      var detWrap = document.createElement('details');
+      detWrap.style.cssText = 'margin-top:6px;';
+      var detSum = document.createElement('summary');
+      detSum.style.cssText = 'cursor:pointer;font-size:12px;font-weight:800;color:#991b1b;padding:4px 2px;';
+      detSum.textContent = (_isHiAlert ? 'विवरण देखें / छुपाएँ (' : 'View / Hide Details (') + alertItems.length + ')';
+      detWrap.appendChild(detSum);
+      detWrap.appendChild(listWrap);
+      alertBox.appendChild(detWrap);
     }
     var ub = document.getElementById('urgentBanner');
     ub.style.background = worst === 0 ? '#fee2e2' : worst === 1 ? '#ffedd5' : worst <= 3 ? '#fef9c3' : '#f0fdfa';
@@ -1266,6 +1274,9 @@ window.v19Toast = function (msg) {
       var rem = document.getElementById('kmInpRem').value.trim();
       var pf = document.getElementById('kmInpPhoto').files[0];
       if (!km || (v.currentKm != null && km < v.currentKm)) return showMsg('KM cannot be less than ' + (v.currentKm || 0));
+      if (v.currentKm != null && (km - v.currentKm) > 2500) {
+        if (!confirm('⚠️ Odometer jumped by ' + (km - v.currentKm) + ' km (from ' + v.currentKm + ' to ' + km + ').\n\nConfirm this reading is correct?')) return;
+      }
       if (!loc) return showMsg('Enter current place');
       sub.disabled = true; sub.textContent = 'Saving...';
       try {
@@ -12008,7 +12019,7 @@ window.s360RenderOfficialMagazineTemplateV17 = function (data) {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.7.1)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
+        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.7.2)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
         '<p>HQ द्वारा सत्यापित Centre Certificate / PAD No और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre Certificate / PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
@@ -19359,7 +19370,7 @@ html, body {
           '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
           '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
         '</div>' +
-        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.7.1 • Official Seva Platform</div>';
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.7.2 • Official Seva Platform</div>';
       if (document.body) document.body.appendChild(bar);
       var btn = document.getElementById('v21CopyTagsBtn');
       if (btn) {
@@ -20423,7 +20434,7 @@ html, body {
   }
 
   
-  /* V21.7.1 Mobile BK Centre Login card zero-clip fix */
+  /* V21.7.2 Mobile BK Centre Login card zero-clip fix */
 
   #v182LoginModal .v182-hdr {
     display: flex !important;
@@ -20644,7 +20655,7 @@ html, body {
 </script>
 
 <style id="v2160UnifiedUxStyles">
-  /* V21.7.1: Unified 760px silhouette across header, card, WhatsApp bar, and footer */
+  /* V21.7.2: Unified 760px silhouette across header, card, WhatsApp bar, and footer */
   #v21BrandingFooterStrip {
     width: calc(100% - 24px) !important;
     max-width: 760px !important;
@@ -20690,7 +20701,7 @@ html, body {
   }
   .v2160-veh-clear:hover { background: #cbd5e1; }
   
-  /* V21.7.1: Clean Login Screen — show ONLY 1-Step Seva Report under Quick Services */
+  /* V21.7.2: Clean Login Screen — show ONLY 1-Step Seva Report under Quick Services */
   #v184QuickAccessBlock button[onclick*="openNashaMuktVeerSelfieV183"],
   #v184QuickAccessBlock button[onclick*="openPublicQrWellnessModalV182"],
   #v184QuickAccessBlock button[onclick*="openCentreLoginModalV182"] {
@@ -21525,6 +21536,63 @@ html, body {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hookDriverVoice);
   else hookDriverVoice();
   setTimeout(hookDriverVoice, 900);
+})();
+</script>
+
+
+<style id="v2172DriverPolish">
+  /* Balance orphan Change PIN button in 3-col grid */
+  .tiles110 > .tile110[onclick*="openPinChangeModal"] {
+    grid-column: 1 / -1 !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    min-height: 44px !important;
+    padding: 10px 14px !important;
+  }
+  /* Make GPS capture button clearly clickable */
+  #extraModal button.btn-white {
+    border: 1.5px solid #0d9488 !important;
+    background: #f0fdfa !important;
+    color: #0f766e !important;
+    font-weight: 800 !important;
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+  }
+  #extraModal button.btn-white:hover {
+    background: #ccfbf1 !important;
+  }
+</style>
+<script id="v2172DriverSync">
+(function(){
+  'use strict';
+  function syncOtherOps(hi) {
+    var hdr = document.getElementById('v2172OtherOpsHdr');
+    if (hdr) hdr.textContent = hi ? '⚙️ अन्य विकल्प (सर्विस, हैंडओवर, किट, रिकॉर्ड, PIN)' : '⚙️ More Options (Service, Handover, Kit, Records, PIN)';
+  }
+  if (typeof window.setLang === 'function' && !window.setLang._v2172) {
+    var _ol = window.setLang;
+    var _wl = function(l) {
+      var res = _ol.apply(this, arguments);
+      syncOtherOps(l === 'hi');
+      return res;
+    };
+    _wl._v2172 = true;
+    window.setLang = _wl;
+  }
+  // Add helper line below Current Odometer KM input inside Daily Check-in modal
+  var obs = new MutationObserver(function(){
+    var kmInp = document.getElementById('kmInpCur');
+    if (kmInp && !document.getElementById('v2172KmHelper')) {
+      var p = document.createElement('div');
+      p.id = 'v2172KmHelper';
+      p.style.cssText = 'font-size:11.5px;color:#475569;margin:-4px 0 8px;font-weight:600;';
+      var last = kmInp.value ? Number(kmInp.value).toLocaleString('en-IN') : '';
+      p.textContent = last ? ('Last recorded: ' + last + ' km — enter equal or higher reading.') : 'Enter current odometer KM reading.';
+      kmInp.parentNode.insertBefore(p, kmInp.nextSibling);
+    }
+  });
+  obs.observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
 
