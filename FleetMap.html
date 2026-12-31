@@ -6,7 +6,7 @@
   'use strict';
   if (window.__V214_CORE_READY__) return;
   window.__V214_CORE_READY__ = true;
-  window.APP_VERSION_V214 = 'V21.8.1';
+  window.APP_VERSION_V214 = 'V21.8.3';
 
   // 1. Safe non-spammy catch ring buffer
   window.__v214CaughtErrors = window.__v214CaughtErrors || [];
@@ -232,7 +232,7 @@
   <meta name="theme-color" content="#0b4f56" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="NMBA Fleet Map" />
-  <title>NMBA &amp; RERF Medical Wing — India Seva Impact &amp; Fleet Map V21.8.1</title>
+  <title>NMBA &amp; RERF Medical Wing — India Seva Impact &amp; Fleet Map V21.8.3</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -583,7 +583,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.8.1';
+  var BUILD_ID = 'V21.8.3';
   var vehicles = [];
   var impactSummary = null;
   var PUBLIC_CONFIG = {};
@@ -3217,7 +3217,7 @@ html, body {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.8.1)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
+        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.8.3)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
         '<p>HQ द्वारा सत्यापित Centre Certificate / PAD No और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre Certificate / PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
@@ -8113,12 +8113,12 @@ html, body {
       };
     }
 
-    // V21.8.1 _v2170_fm_hooked: Free-first dynamic + off-topic shield before AI
+    // V21.8.3 _v2170_fm_hooked: Free-first dynamic + off-topic shield before AI
     if (typeof window.askSevaSahayakV2170 === 'function') {
       var _v2170r = window.askSevaSahayakV2170(q);
       if (_v2170r && _v2170r.handled) return { hi: _v2170r.answer, en: _v2170r.answer };
     }
-    // 4. Booking / Seva Tour (V21.8.1: Public visitors redirected to nearest BK Centre)
+    // 4. Booking / Seva Tour (V21.8.3: Public visitors redirected to nearest BK Centre)
     if (/(book|booking|tour|event|बुकिंग|कार्यक्रम\s*बुक|वाहन\s*बुक)/i.test(low)) {
       var _isCtrAuth = !!(window._v182CentreSession && window._v182CentreSession.token && !window._v182CentreSession.mustChangePassword);
       if (!_isCtrAuth) {
@@ -8945,7 +8945,7 @@ html, body {
           '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
           '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
         '</div>' +
-        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.8.1 • Official Seva Platform</div>';
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.8.3 • Official Seva Platform</div>';
       if (document.body) document.body.appendChild(bar);
       var btn = document.getElementById('v21CopyTagsBtn');
       if (btn) {
@@ -10019,7 +10019,7 @@ html, body {
   }
 
   
-  /* V21.8.1 Mobile BK Centre Login card zero-clip fix */
+  /* V21.8.3 Mobile BK Centre Login card zero-clip fix */
 
   #v182LoginModal .v182-hdr {
     display: flex !important;
@@ -10240,7 +10240,7 @@ html, body {
 </script>
 
 <style id="v2162FleetMapPolish">
-  /* 0. V21.8.1 Public FleetMap: always show Book Seva Van & BK Centre Login */
+  /* 0. V21.8.3 Public FleetMap: always show Book Seva Van & BK Centre Login */
   #nmbaBookVanBtn, #v182CentreLoginBtn { display: inline-flex !important; visibility: visible !important; align-items: center !important; gap: 5px !important; }
   /* 1. Unified 1280px silhouette across Map, Gallery & Footer */
   #campaignGallerySection,
@@ -10913,12 +10913,12 @@ html, body {
 
   function docStatusReply(v, norm, hi) {
     var docs = [
-      { key:'insurance', name: hi ? 'Insurance (बीमा)' : 'Insurance', date: v.insuranceExpiry },
-      { key:'permit', name: hi ? 'Permit (परमिट)' : 'Permit', date: v.permitExpiry },
-      { key:'fitness', name: hi ? 'Fitness (फिटनेस)' : 'Fitness', date: v.fitnessExpiry },
-      { key:'puc', name: 'PUC', date: v.pucExpiry },
-      { key:'service', name: hi ? 'Next Service' : 'Next Service', date: v.serviceDate },
-      { key:'licence', name: hi ? 'Driving Licence' : 'Driving Licence', date: v.licenceExpiry || v.dlExpiry }
+      { key:'insurance', name: hi ? 'बीमा' : 'Insurance', date: v.insuranceExpiry },
+      { key:'permit', name: hi ? 'परमिट' : 'Permit', date: v.permitExpiry },
+      { key:'fitness', name: hi ? 'फिटनेस' : 'Fitness', date: v.fitnessExpiry },
+      { key:'puc', name: hi ? 'पीयूसी' : 'PUC', date: v.pucExpiry },
+      { key:'service', name: hi ? 'अगली सर्विस' : 'Next Service', date: v.serviceDate },
+      { key:'licence', name: hi ? 'ड्राइविंग लाइसेंस' : 'Driving Licence', date: v.licenceExpiry || v.dlExpiry }
     ];
     for (var i = 0; i < docs.length; i++) {
       var d = docs[i];
@@ -10927,13 +10927,13 @@ html, body {
         var dt = fmtDate(d.date);
         if (n === null) return d.name + ': ' + dt;
         if (n < 0) return hi
-          ? (d.name + ' (' + v.regNo + '): ' + dt + ' ko expire ho chuka hai (' + Math.abs(n) + ' din pehle). Kripya jaldi update karein.')
+          ? ('वाहन ' + v.regNo + ' का ' + d.name + ' दिनांक ' + dt + ' को समाप्त हो चुका है (' + Math.abs(n) + ' दिन पहले समाप्त)। कृपया इसे शीघ्र अपडेट करें।')
           : (d.name + ' (' + v.regNo + ') expired on ' + dt + ' (' + Math.abs(n) + ' day(s) ago). Please renew soon.');
         if (n === 0) return hi
-          ? (d.name + ' (' + v.regNo + ') aaj (' + dt + ') expire ho raha hai!')
+          ? ('वाहन ' + v.regNo + ' का ' + d.name + ' आज (' + dt + ') समाप्त हो रहा है। कृपया शीघ्र नवीनीकरण करें।')
           : (d.name + ' (' + v.regNo + ') expires today (' + dt + ')!');
         return hi
-          ? (d.name + ' (' + v.regNo + ') ' + dt + ' tak valid hai (' + n + ' din baki hain).')
+          ? ('वाहन ' + v.regNo + ' का ' + d.name + ' दिनांक ' + dt + ' तक मान्य है (' + n + ' दिन शेष हैं)।')
           : (d.name + ' (' + v.regNo + ') is valid until ' + dt + ' (' + n + ' day(s) left).');
       }
     }
@@ -10943,16 +10943,16 @@ html, body {
       if (!d.date) return;
       var n = daysLeft(d.date);
       var label = d.name + ' (' + fmtDate(d.date) + ')';
-      if (n !== null && n < 0) exp.push(label + (hi ? (' — ' + Math.abs(n) + ' din overdue') : (' — ' + Math.abs(n) + 'd overdue')));
-      else if (n !== null && n <= 30) soon.push(label + (hi ? (' — ' + n + ' din') : (' — ' + n + 'd left')));
+      if (n !== null && n < 0) exp.push(label + (hi ? (', ' + Math.abs(n) + ' दिन पहले समाप्त') : (' — ' + Math.abs(n) + 'd overdue')));
+      else if (n !== null && n <= 30) soon.push(label + (hi ? (', ' + n + ' दिन शेष') : (' — ' + n + 'd left')));
       else ok.push(label);
     });
     if (exp.length || soon.length || ok.length) {
       var parts = [];
-      if (exp.length) parts.push((hi ? '🚨 Expired: ' : '🚨 Expired: ') + exp.join(', '));
-      if (soon.length) parts.push((hi ? '⚠️ Jald expire: ' : '⚠️ Due soon: ') + soon.join(', '));
-      if (!exp.length && !soon.length && ok.length) parts.push((hi ? '✅ Sabhi documents valid hain: ' : '✅ All tracked documents valid: ') + ok.join(', '));
-      return v.regNo + ' — ' + parts.join(' | ');
+      if (exp.length) parts.push((hi ? 'समाप्त दस्तावेज़: ' : 'Expired: ') + exp.join(' | '));
+      if (soon.length) parts.push((hi ? 'शीघ्र समाप्त होने वाले: ' : 'Due soon: ') + soon.join(' | '));
+      if (!exp.length && !soon.length && ok.length) parts.push((hi ? 'सभी दस्तावेज़ मान्य हैं: ' : 'All tracked documents valid: ') + ok.join(', '));
+      return hi ? ('वाहन ' + v.regNo + ' — ' + parts.join('। ') + '।') : (v.regNo + ' — ' + parts.join(' | '));
     }
     return null;
   }
@@ -11176,6 +11176,39 @@ html, body {
     var low = q.toLowerCase();
     var v = getActiveDriverVehicle();
 
+    // V21.8.3 Hands-free 1-Step Seva Report opener (NMBA / SUKHAM100 / SPANDAN / General)
+    if (/(report|riport|रिपोर्ट|दर्ज|darj|darje|darja)/i.test(low) && /(darj|darje|darja|दर्ज|khare|kare|karna|kholo|bharna|bhar|submit|new|nayi|नई|नयी|nmba|sukham|sukhm|सुखम|spandan|yuva|1[- ]?step|seva)/i.test(low)) {
+      var campPick = '';
+      if (/sukham|sukhm|सुखम/i.test(low)) campPick = 'SUKHAM100';
+      else if (/nmba|एनएमबीए|nasha\s*mukt/i.test(low)) campPick = 'NMBA';
+      else if (/spandan|स्पंदन/i.test(low)) campPick = 'SPANDAN';
+      else if (/yuva|युवा/i.test(low)) campPick = 'Yuva Raksha';
+      else if (/general|सामान्य/i.test(low)) campPick = 'General';
+
+      if (typeof window.openSevaSetuWizardV15 === 'function') {
+        try { window.openSevaSetuWizardV15(); } catch(_e){}
+        if (campPick) {
+          setTimeout(function() {
+            var btns = document.querySelectorAll('#extraModal button');
+            for (var bi = 0; bi < btns.length; bi++) {
+              var bt = (btns[bi].textContent || '').trim().toUpperCase();
+              if (bt === campPick.toUpperCase() || bt.indexOf(campPick.toUpperCase()) !== -1) {
+                try { btns[bi].click(); } catch(_e){}
+                break;
+              }
+            }
+          }, 180);
+        }
+      }
+      var _isHiR = /[\u0900-\u097F]/.test(q) || /\b(darj|darje|darja|kare|khare|karna|kholo|bharna|nayi|seva|hai)\b/i.test(q);
+      return {
+        handled: true, skipAi: true, source: 'open_1step_report' + (campPick ? ('_' + campPick) : ''),
+        answer: _isHiR
+          ? ('1-Step सेवा रिपोर्ट खोल दी गई है' + (campPick ? (' और अभियान ' + campPick + ' चुन दिया गया है') : '') + '। अब आप बोलकर या लिखकर विवरण भर सकते हैं।')
+          : ('Opened 1-Step Seva Report' + (campPick ? (' with ' + campPick + ' selected') : '') + '. You can now speak or type the report details.')
+      };
+    }
+
     // 1. Logged-in Driver: Bookings command (NEVER give public booking redirect!)
     if (v && /(booking|bookings|buking|बुकिंग|आज\s*की\s*बुकिंग|आज\s*का\s*बुकिंग|मेरी\s*बुकिंग)/i.test(low)) {
       if (typeof window.openDriverBookingsModal === 'function') {
@@ -11191,10 +11224,11 @@ html, body {
     if (/(folder|foulder|फोलडर|फोल्डर|file|files|फाइल|locker|लॉकर|uploaded)/i.test(low)) {
       if (v && typeof window.openBulkUploadModal === 'function') {
         try { window.openBulkUploadModal(); } catch(_e){}
-        var docRes = (typeof _prevAsk2180 === 'function') ? _prevAsk2180('sabhi documents status') : null;
+        var _isHiF = /[\u0900-\u097F]/.test(q) || /\b(kholo|batao|file|folder|kya)\b/i.test(q);
+        var docRes = (typeof _prevAsk2180 === 'function') ? _prevAsk2180(_isHiF ? 'सभी दस्तावेज़ स्थिति' : 'all documents status') : null;
         return {
           handled: true, skipAi: true, source: 'driver_folder_open',
-          answer: 'Documents & Locker folder khol diya hai.' + (docRes && docRes.answer ? (' ' + docRes.answer) : '')
+          answer: (_isHiF ? 'दस्तावेज़ और लॉकर फ़ोल्डर खोल दिया गया है।' : 'Documents & Locker folder opened.') + (docRes && docRes.answer ? (' ' + docRes.answer) : '')
         };
       }
     }
@@ -11235,6 +11269,124 @@ html, body {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', patchVoiceHook);
   else patchVoiceHook();
   setTimeout(patchVoiceHook, 1400);
+})();
+</script>
+
+
+<script id="v2183HandsFreeEngine">
+(function(){
+  if (window.__v2183Loaded) return;
+  window.__v2183Loaded = true;
+  window.__v2183Version = 'V21.8.3';
+  window.__v2183Speaking = false;
+  window.__v2183LastSpokenText = '';
+
+  function isHindiText(t) {
+    var s = String(t || '');
+    if (/[\u0900-\u097F]/.test(s)) return true;
+    return /\b(aaj|kal|parso|ghadi|gaadi|kholo|dikhao|batao|karo|kare|karna|chahiye|hai|hain|mera|meri|kya|kitni|kitna|bina|login|van|book|sabhi|khali|bharat|yojana|plan|band|dobara|madad)\b/i.test(s);
+  }
+
+  function showReplyInDock(text) {
+    var msg = String(text || '').trim();
+    if (!msg) return;
+    window.__v2183LastSpokenText = msg;
+    var box = document.getElementById('mapVoiceTranscript')
+      || document.getElementById('voiceTranscript')
+      || document.querySelector('#mapVoicePanel [id*="Status"], #voicePanel [id*="Status"]');
+    if (box) { box.textContent = msg; box.style.whiteSpace = 'pre-wrap'; }
+  }
+
+  function speakRealV2183(text, forceLang) {
+    var msg = String(text || '').trim();
+    if (!msg) return;
+    showReplyInDock(msg);
+    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(msg.replace(/[*_`#]/g, ' '));
+      var useHi = forceLang ? /^hi/i.test(forceLang) : isHindiText(msg);
+      u.lang = useHi ? 'hi-IN' : 'en-IN';
+      var voices = window.speechSynthesis.getVoices ? (window.speechSynthesis.getVoices() || []) : [];
+      for (var i = 0; i < voices.length; i++) {
+        var vl = (voices[i].lang || '').toLowerCase();
+        var vn = (voices[i].name || '').toLowerCase();
+        if (useHi && (vl.indexOf('hi') === 0 || vn.indexOf('hindi') !== -1)) { u.voice = voices[i]; break; }
+        if (!useHi && vl.indexOf('en-in') === 0) { u.voice = voices[i]; break; }
+      }
+      window.__v2183Speaking = true;
+      u.onend = function() { window.__v2183Speaking = false; };
+      u.onerror = function() { window.__v2183Speaking = false; };
+      window.speechSynthesis.speak(u);
+    } catch(_e) { window.__v2183Speaking = false; }
+  }
+  window.speakRealV2183 = speakRealV2183;
+
+  function clickBtnByText(regex) {
+    var btns = document.querySelectorAll('button, a');
+    for (var i = 0; i < btns.length; i++) {
+      if (regex.test((btns[i].textContent || '').trim())) {
+        try { btns[i].click(); return true; } catch(_e){}
+      }
+    }
+    return false;
+  }
+
+  function makeReply(source, hiMsg, enMsg, q) {
+    var useEn = !isHindiText(q) && /[a-z]/i.test(q);
+    return { handled: true, skipAi: true, source: source, answer: useEn ? enMsg : hiMsg, lang: useEn ? 'en-IN' : 'hi-IN' };
+  }
+
+  var _prevAsk = window.askSevaSahayakV2170;
+  window.askSevaSahayakV2183 = function(rawQuery) {
+    var q = String(rawQuery || '').trim();
+    if (!q) return { handled: false, skipAi: false, source: 'empty', answer: null };
+    var low = q.toLowerCase();
+    if (/(india\s*view|all\s*india|poora\s*bharat|पूरा\s*भारत)/i.test(low)) { clickBtnByText(/India\s*View|All\s*India/i); return makeReply('map_india_view', 'पूरे भारत का नक्शा दिखा दिया गया है।', 'Switched to India View.', q); }
+    if (/(available\s*for\s*seva|khali\s*gaadi|sirf\s*khali|खाली\s*गाड़)/i.test(low)) { clickBtnByText(/Available\s*for\s*Seva/i); return makeReply('map_available', 'केवल सेवा के लिए उपलब्ध गाड़ियाँ दिखाई जा रही हैं।', 'Showing vehicles Available for Seva.', q); }
+    if (/(all\s*vehicles|sabhi\s*gaadi|सभी\s*गाड़)/i.test(low)) { clickBtnByText(/All\s*Vehicles/i); return makeReply('map_all', 'सभी गाड़ियाँ दिखाई जा रही हैं।', 'Showing All Vehicles.', q); }
+    if (/(state\s*density|स्टेट\s*डेंसिटी)/i.test(low)) { clickBtnByText(/State\s*Density/i); return makeReply('map_density', 'राज्य घनत्व दृश्य खोल दिया गया है।', 'Switched to State Density view.', q); }
+    if (/(clean\s*political|राजनीतिक\s*नक्शा)/i.test(low)) { clickBtnByText(/Clean\s*Political/i); return makeReply('map_political', 'स्वच्छ राजनीतिक नक्शा लगा दिया गया है।', 'Switched to Clean Political map.', q); }
+    if (/(school\s*permission|स्कूल\s*परमिशन)/i.test(low)) { clickBtnByText(/School\s*Permission/i); return makeReply('form_school_perm', 'स्कूल परमिशन फ़ॉर्म खोल दिया गया है।', 'Opened School Permission form.', q); }
+    if (/(vip\s*proforma|वीआईपी\s*प्रोफॉर्मा)/i.test(low)) { clickBtnByText(/VIP\s*Proforma/i); return makeReply('form_vip', 'वीआईपी प्रोफॉर्मा खोल दिया गया है।', 'Opened VIP Proforma.', q); }
+    if (/(post[\s\-]*event|पोस्ट\s*इवेंट)/i.test(low)) { clickBtnByText(/Post-Event\s*Confirm/i); return makeReply('form_post_event', 'पोस्ट-इवेंट कन्फर्म विंडो खोल दी गई है।', 'Opened Post-Event Confirmation.', q); }
+    if (/(press\s*note|प्रेस\s*नोट)/i.test(low)) { clickBtnByText(/Press\s*Note/i); return makeReply('form_press_note', 'प्रेस नोट विकल्प खोल दिया गया है।', 'Opened Press Note.', q); }
+    if (/(magazine\s*report|मैगजीन\s*रिपोर्ट)/i.test(low)) { clickBtnByText(/Magazine\s*Report/i); return makeReply('form_magazine', 'मैगज़ीन रिपोर्ट खोल दी गई है।', 'Opened Magazine Report.', q); }
+    if (/(30[\s\-]*day\s*plan|30\s*दिन\s*का\s*प्लान)/i.test(low)) { clickBtnByText(/30-Day\s*Plan/i); return makeReply('plan_30day', '30 दिन की योजना बनाई जा रही है।', 'Generating 30-Day Plan.', q); }
+    if (/(11[\s\-]*step\s*mode|11\s*स्टेप)/i.test(low)) { clickBtnByText(/11-Step\s*Mode/i); return makeReply('plan_11step', 'आज का 11-स्टेप मोड शुरू कर दिया गया है।', 'Started Today\'s 11-Step Mode.', q); }
+    if (/(book\s*seva\s*van|van\s*book|gaadi\s*book|बुकिंग\s*करनी)/i.test(low)) { clickBtnByText(/Book\s*Seva\s*Van/i); return makeReply('public_book_guide', 'सेवा वैन की ऑनलाइन बुकिंग केवल अधिकृत ब्रह्माकुमारीज़ सेवाकेंद्र के लिए है। कृपया अपने नज़दीकी सेवाकेंद्र से संपर्क करें।', 'Seva Van online booking is for authorized Brahma Kumaris Centres. Please contact your nearest BK Centre.', q); }
+    if (/(help|kya\s*bol\s*sakta|commands|मदद)/i.test(low)) {
+      return makeReply(
+        'help_map',
+        'आप बोल सकते हैं: पूरा भारत दिखाओ, सभी गाड़ियाँ दिखाओ, खाली गाड़ियाँ दिखाओ, स्कूल परमिशन खोलो, वीआईपी प्रोफॉर्मा खोलो, प्रेस नोट बनाओ, 30 दिन का प्लान बनाओ, या सेवा वैन बुकिंग।',
+        'You can say: India view, all vehicles, available for seva, school permission, VIP proforma, press note, 30-day plan, or book seva van.',
+        q
+      );
+    }
+    if (typeof _prevAsk === 'function') {
+      var prev = _prevAsk(q);
+      if (prev && prev.answer) return { handled: !!prev.handled, skipAi: !!prev.skipAi, source: prev.source || 'prev', answer: prev.answer, lang: isHindiText(prev.answer) ? 'hi-IN' : 'en-IN' };
+      return prev;
+    }
+    return { handled: false, skipAi: false, source: 'allow_ai', answer: null };
+  };
+
+  function installHook() {
+    if (typeof window.handleVoiceCommand === 'function' && !window.handleVoiceCommand._v2183Wrapped) {
+      var _o = window.handleVoiceCommand;
+      var _w = function(s) {
+        if (window.__v2183Speaking) return '';
+        var r = window.askSevaSahayakV2183(s);
+        if (r && r.handled && r.skipAi) { speakRealV2183(r.answer, r.lang); return r.answer; }
+        return _o.apply(this, arguments);
+      };
+      _w._v2183Wrapped = true;
+      window.handleVoiceCommand = _w;
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installHook);
+  else installHook();
+  setTimeout(installHook, 1600);
 })();
 </script>
 
