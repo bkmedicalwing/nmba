@@ -6,7 +6,7 @@
   'use strict';
   if (window.__V214_CORE_READY__) return;
   window.__V214_CORE_READY__ = true;
-  window.APP_VERSION_V214 = 'V21.9.0';
+  window.APP_VERSION_V214 = 'V22.0.0';
 
   // 1. Safe non-spammy catch ring buffer
   window.__v214CaughtErrors = window.__v214CaughtErrors || [];
@@ -233,7 +233,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="NMBA Fleet" />
   <link id="appManifestLink" rel="manifest" href="" />
-  <title>NMBA &amp; RERF Medical Wing — Fleet Seva Portal V21.9.0</title>
+  <title>NMBA &amp; RERF Medical Wing — Fleet Seva Portal V22.0.0</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; }
     body { margin: 0; padding: 8px; background: #eef6f7; color: #0f292e; line-height: 1.45; }
@@ -747,7 +747,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.9.0';
+  var BUILD_ID = 'V22.0.0';
   var FLEET = [];
   var PUBLIC_CONFIG = {};
   var driverSession = { token: '', regNo: '', vehicle: null, isDemo: false };
@@ -3861,10 +3861,10 @@ function makeQrMatrix(text) {
 
 
   <!-- FLOATING SMART SEVA VOICE ASSISTANT -->
-  <button type="button" class="voice-fab no-print" id="voiceFabBtn" aria-label="NMBA & RERF Smart Seva Assistant" onclick="toggleVoicePanel()">🎙️</button>
+  <button type="button" class="voice-fab no-print" id="voiceFabBtn" aria-label="Seva Sahayak" onclick="toggleVoicePanel()">🎙️</button>
   <div id="voicePanel" class="voice-panel hidden no-print" role="dialog" aria-label="Smart Seva Assistant">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <strong style="font-size:13px;color:#0b4f56;">⠿ 🎙️ NMBA &amp; RERF Smart Seva Assistant</strong>
+      <strong style="font-size:13px;color:#0b4f56;">⠿ 🎙️ Seva Sahayak</strong>
       <button type="button" class="btn btn-dark" style="min-height:28px;padding:4px 8px;" onclick="toggleVoicePanel()">✕</button>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
@@ -12019,7 +12019,7 @@ window.s360RenderOfficialMagazineTemplateV17 = function (data) {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.9.0)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
+        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V22.0.0)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
         '<p>HQ द्वारा सत्यापित Centre Certificate / PAD No और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre Certificate / PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
@@ -19370,7 +19370,7 @@ html, body {
           '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
           '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
         '</div>' +
-        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.9.0 • Official Seva Platform</div>';
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V22.0.0 • Official Seva Platform</div>';
       if (document.body) document.body.appendChild(bar);
       var btn = document.getElementById('v21CopyTagsBtn');
       if (btn) {
@@ -20434,7 +20434,7 @@ html, body {
   }
 
   
-  /* V21.9.0 Mobile BK Centre Login card zero-clip fix */
+  /* V22.0.0 Mobile BK Centre Login card zero-clip fix */
 
   #v182LoginModal .v182-hdr {
     display: flex !important;
@@ -20655,7 +20655,7 @@ html, body {
 </script>
 
 <style id="v2160UnifiedUxStyles">
-  /* V21.9.0: Unified 760px silhouette across header, card, WhatsApp bar, and footer */
+  /* V22.0.0: Unified 760px silhouette across header, card, WhatsApp bar, and footer */
   #v21BrandingFooterStrip {
     width: calc(100% - 24px) !important;
     max-width: 760px !important;
@@ -20701,7 +20701,7 @@ html, body {
   }
   .v2160-veh-clear:hover { background: #cbd5e1; }
   
-  /* V21.9.0: Clean Login Screen — show ONLY 1-Step Seva Report under Quick Services */
+  /* V22.0.0: Clean Login Screen — show ONLY 1-Step Seva Report under Quick Services */
   #v184QuickAccessBlock button[onclick*="openNashaMuktVeerSelfieV183"],
   #v184QuickAccessBlock button[onclick*="openPublicQrWellnessModalV182"],
   #v184QuickAccessBlock button[onclick*="openCentreLoginModalV182"] {
@@ -22026,7 +22026,7 @@ html, body {
     var low = q.toLowerCase();
     var v = getActiveDriverVehicle();
 
-    // V21.9.0 Hands-free 1-Step Seva Report opener (NMBA / SUKHAM100 / SPANDAN / General)
+    // V22.0.0 Hands-free 1-Step Seva Report opener (NMBA / SUKHAM100 / SPANDAN / General)
     if (/(report|riport|रिपोर्ट|दर्ज|darj|darje|darja)/i.test(low) && /(darj|darje|darja|दर्ज|khare|kare|karna|kholo|bharna|bhar|submit|new|nayi|नई|नयी|nmba|sukham|sukhm|सुखम|spandan|yuva|1[- ]?step|seva)/i.test(low)) {
       var campPick = '';
       if (/sukham|sukhm|सुखम/i.test(low)) campPick = 'SUKHAM100';
@@ -22127,7 +22127,7 @@ html, body {
 (function(){
   if (window.__v2183Loaded) return;
   window.__v2183Loaded = true;
-  window.__v2183Version = 'V21.9.0';
+  window.__v2183Version = 'V22.0.0';
   window.__v2183Speaking = false;
   window.__v2183PhotoStep = 0; // 0 = inactive, 1..5 = active slot
   window.__v2183Photos = [null, null, null, null, null];
@@ -22754,7 +22754,7 @@ html, body {
 (function(){
   if (window.__v2190Loaded) return;
   window.__v2190Loaded = true;
-  window.__v2190Version = 'V21.9.0';
+  window.__v2190Version = 'V22.0.0';
   window.__v2190State = 'IDLE'; // IDLE | LISTENING | THINKING | SPEAKING
   window.__v2190HandsFree = false;
   window.__v2190RestartTimer = null;
@@ -23039,6 +23039,163 @@ html, body {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectEmergencyBarInDock);
   else injectEmergencyBarInDock();
   setTimeout(injectEmergencyBarInDock, 1500);
+})();
+</script>
+
+
+<style id="v2200CleanMinimalCSS">
+  /* 1. Gemini/ChatGPT-style ultra-clean Voice Dock */
+  #voicePanel {
+    border-radius: 20px !important;
+    padding: 10px 12px !important;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.22) !important;
+    max-height: 36vh !important;
+    border: 1px solid rgba(15, 118, 110, 0.25) !important;
+    background: rgba(255,255,255,0.97) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  /* Hide clutter: Jarvis badge, language/speed dropdowns, giant instructions */
+  #voicePanel select,
+  #voicePanel [id*="Jarvis"],
+  #voicePanel .jarvis-badge,
+  #v2190EmergencyBar .v2190-extra-hide {
+    display: none !important;
+  }
+  /* Compact Emergency SOS bar inside voice dock */
+  #v2190EmergencyBar {
+    padding: 4px 2px 0 !important;
+    background: transparent !important;
+    border-top: 1px solid #f1f5f9 !important;
+    margin-top: 4px !important;
+  }
+  /* 2. Remove ALL duplicate voice bars & clutter inside 1-Step Seva Report */
+  #v2190SmartFillBar,
+  #v2183PhotoSeqPanel {
+    display: none !important;
+  }
+  /* Clean circular avatar thumbnails inside uploaded photo cards */
+  #extraContent img {
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    border: 2px solid #0f766e !important;
+  }
+  /* Keep uploaded photo cards compact (fix giant black dropdown arrows & huge vertical height) */
+  #extraContent select {
+    max-height: 38px !important;
+    font-size: 13px !important;
+    padding: 6px 10px !important;
+    appearance: auto !important;
+    background-image: none !important;
+  }
+  #extraContent [data-v2200-compact="1"] {
+    padding: 8px 10px !important;
+    margin: 6px 0 !important;
+  }
+</style>
+<script id="v2200CleanReset">
+(function(){
+  if (window.__v2200Loaded) return;
+  window.__v2200Loaded = true;
+  window.__v2200Version = 'V22.0.0';
+
+  function shortenVoiceTitle() {
+    var vp = document.getElementById('voicePanel');
+    if (!vp) return;
+    // Shorten "NMBA & RERF Smart Seva Assistant" -> "Seva Sahayak"
+    var walker = document.createTreeWalker(vp, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      var val = node.nodeValue || '';
+      if (/NMBA\s*&\s*RERF\s*Smart\s*Seva\s*Assistant/i.test(val) || /Smart\s*Seva\s*Assistant/i.test(val)) {
+        node.nodeValue = val.replace(/NMBA\s*&\s*RERF\s*Smart\s*Seva\s*Assistant/gi, 'Seva Sahayak')
+                            .replace(/Smart\s*Seva\s*Assistant/gi, 'Seva Sahayak');
+      }
+      if (/Jarvis:\s*ON/i.test(val)) {
+        if (node.parentElement) node.parentElement.style.display = 'none';
+      }
+    }
+  }
+
+  function cleanReportModal() {
+    var em = document.getElementById('extraModal');
+    if (!em || getComputedStyle(em).display === 'none') return;
+    var titleEl = document.getElementById('extraModalTitle') || document.getElementById('extraTitle');
+    var tTxt = titleEl ? (titleEl.textContent || '') : '';
+    if (!/1-Step|Seva Report|आसान रिपोर्ट/i.test(tTxt)) return;
+
+    var content = em.querySelector('#extraContent');
+    if (!content) return;
+
+    // 1. Hide redundant duplicate voice buttons INSIDE the report modal (keep ONLY 1 clean floating Seva Sahayak mic!)
+    var btns = content.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var bt = (btns[i].textContent || '').trim();
+      if (/Smart\s*Voice\s*Assistant|Voice\s*Fill|Voice\s*Guide:\s*(ON|OFF)/i.test(bt)) {
+        var row = btns[i].closest('div');
+        if (row && (row.textContent || '').length < 180 && /Voice|बोलकर/i.test(row.textContent || '')) {
+          row.style.display = 'none';
+        } else {
+          btns[i].style.display = 'none';
+        }
+      }
+    }
+
+    // 2. Auto-clear stale pre-filled sample/old values ONCE when modal opens fresh
+    if (!em.__v2200ClearedOnce) {
+      em.__v2200ClearedOnce = true;
+      var padInput = content.querySelector('input[placeholder*="PAD"], input[placeholder*="Certificate"]');
+      if (padInput && /^420$/.test((padInput.value || '').trim())) padInput.value = '';
+      var venueInput = content.querySelector('input[placeholder*="Govt College"], input[placeholder*="Venue"], input[id*="Venue"], input[id*="venue"]');
+      if (venueInput && /^modern\s*college$/i.test((venueInput.value || '').trim())) venueInput.value = '';
+    }
+
+    // 3. Hide the duplicate bottom dark floating voice-fill popup when inside report
+    var popups = document.querySelectorAll('div');
+    for (var j = 0; j < popups.length; j++) {
+      var pt = (popups[j].textContent || '');
+      if (pt.length < 320 && /1\/12\s*\(Centre\s*Certificate|Mic\s*नहीं\s*सुना/i.test(pt)) {
+        var cs = getComputedStyle(popups[j]);
+        if (cs.position === 'fixed') popups[j].style.display = 'none';
+      }
+    }
+
+    // 4. Compact photo tag pills (keep selected, hide cluttering giant boxes behind simple single-line summary)
+    var imgs = content.querySelectorAll('img');
+    for (var k = 0; k < imgs.length; k++) {
+      var img = imgs[k];
+      img.style.borderRadius = '50%';
+      img.style.width = '54px';
+      img.style.height = '54px';
+      img.style.objectFit = 'cover';
+      var card = img.parentElement && img.parentElement.parentElement;
+      if (card) card.setAttribute('data-v2200-compact', '1');
+    }
+  }
+
+  // Wrap openSevaSetuWizardV15 so stale data resets cleanly on every new open
+  var _prevWiz = window.openSevaSetuWizardV15;
+  if (typeof _prevWiz === 'function' && !_prevWiz._v2200Wrapped) {
+    var _nw = function() {
+      var em = document.getElementById('extraModal');
+      if (em) em.__v2200ClearedOnce = false;
+      var r = _prevWiz.apply(this, arguments);
+      setTimeout(cleanReportModal, 220);
+      setTimeout(cleanReportModal, 600);
+      return r;
+    };
+    _nw._v2200Wrapped = true;
+    window.openSevaSetuWizardV15 = _nw;
+  }
+
+  function initV2200() {
+    shortenVoiceTitle();
+    cleanReportModal();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV2200);
+  else initV2200();
+  setTimeout(initV2200, 1200);
+  window.v2200ShortenVoiceTitle = shortenVoiceTitle;
+  window.v2200CleanReportModal = cleanReportModal;
 })();
 </script>
 
