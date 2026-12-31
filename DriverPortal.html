@@ -6,7 +6,7 @@
   'use strict';
   if (window.__V214_CORE_READY__) return;
   window.__V214_CORE_READY__ = true;
-  window.APP_VERSION_V214 = 'V21.8.3';
+  window.APP_VERSION_V214 = 'V21.9.0';
 
   // 1. Safe non-spammy catch ring buffer
   window.__v214CaughtErrors = window.__v214CaughtErrors || [];
@@ -233,7 +233,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="NMBA Fleet" />
   <link id="appManifestLink" rel="manifest" href="" />
-  <title>NMBA &amp; RERF Medical Wing — Fleet Seva Portal V21.8.3</title>
+  <title>NMBA &amp; RERF Medical Wing — Fleet Seva Portal V21.9.0</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; }
     body { margin: 0; padding: 8px; background: #eef6f7; color: #0f292e; line-height: 1.45; }
@@ -747,7 +747,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.8.3';
+  var BUILD_ID = 'V21.9.0';
   var FLEET = [];
   var PUBLIC_CONFIG = {};
   var driverSession = { token: '', regNo: '', vehicle: null, isDemo: false };
@@ -12019,7 +12019,7 @@ window.s360RenderOfficialMagazineTemplateV17 = function (data) {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.8.3)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
+        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.9.0)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
         '<p>HQ द्वारा सत्यापित Centre Certificate / PAD No और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre Certificate / PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
@@ -19370,7 +19370,7 @@ html, body {
           '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
           '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
         '</div>' +
-        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.8.3 • Official Seva Platform</div>';
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.9.0 • Official Seva Platform</div>';
       if (document.body) document.body.appendChild(bar);
       var btn = document.getElementById('v21CopyTagsBtn');
       if (btn) {
@@ -20434,7 +20434,7 @@ html, body {
   }
 
   
-  /* V21.8.3 Mobile BK Centre Login card zero-clip fix */
+  /* V21.9.0 Mobile BK Centre Login card zero-clip fix */
 
   #v182LoginModal .v182-hdr {
     display: flex !important;
@@ -20655,7 +20655,7 @@ html, body {
 </script>
 
 <style id="v2160UnifiedUxStyles">
-  /* V21.8.3: Unified 760px silhouette across header, card, WhatsApp bar, and footer */
+  /* V21.9.0: Unified 760px silhouette across header, card, WhatsApp bar, and footer */
   #v21BrandingFooterStrip {
     width: calc(100% - 24px) !important;
     max-width: 760px !important;
@@ -20701,7 +20701,7 @@ html, body {
   }
   .v2160-veh-clear:hover { background: #cbd5e1; }
   
-  /* V21.8.3: Clean Login Screen — show ONLY 1-Step Seva Report under Quick Services */
+  /* V21.9.0: Clean Login Screen — show ONLY 1-Step Seva Report under Quick Services */
   #v184QuickAccessBlock button[onclick*="openNashaMuktVeerSelfieV183"],
   #v184QuickAccessBlock button[onclick*="openPublicQrWellnessModalV182"],
   #v184QuickAccessBlock button[onclick*="openCentreLoginModalV182"] {
@@ -22026,7 +22026,7 @@ html, body {
     var low = q.toLowerCase();
     var v = getActiveDriverVehicle();
 
-    // V21.8.3 Hands-free 1-Step Seva Report opener (NMBA / SUKHAM100 / SPANDAN / General)
+    // V21.9.0 Hands-free 1-Step Seva Report opener (NMBA / SUKHAM100 / SPANDAN / General)
     if (/(report|riport|रिपोर्ट|दर्ज|darj|darje|darja)/i.test(low) && /(darj|darje|darja|दर्ज|khare|kare|karna|kholo|bharna|bhar|submit|new|nayi|नई|नयी|nmba|sukham|sukhm|सुखम|spandan|yuva|1[- ]?step|seva)/i.test(low)) {
       var campPick = '';
       if (/sukham|sukhm|सुखम/i.test(low)) campPick = 'SUKHAM100';
@@ -22127,7 +22127,7 @@ html, body {
 (function(){
   if (window.__v2183Loaded) return;
   window.__v2183Loaded = true;
-  window.__v2183Version = 'V21.8.3';
+  window.__v2183Version = 'V21.9.0';
   window.__v2183Speaking = false;
   window.__v2183PhotoStep = 0; // 0 = inactive, 1..5 = active slot
   window.__v2183Photos = [null, null, null, null, null];
@@ -22358,13 +22358,24 @@ html, body {
   function renderPhotoSeqPanelV2183() {
     var em = document.getElementById('extraModal');
     if (!em) return;
-    var body = em.querySelector('#extraModalBody') || em;
+    var body = em.querySelector('#extraContent') || em.querySelector('.modal-box') || em;
     var existing = document.getElementById('v2183PhotoSeqPanel');
+    if (existing && existing.parentElement !== body) {
+      existing.remove();
+      existing = null;
+    }
     if (!existing) {
       existing = document.createElement('div');
       existing.id = 'v2183PhotoSeqPanel';
-      existing.style.cssText = 'margin:12px 0;padding:12px;border-radius:12px;background:#f0fdfa;border:1.5px solid #0d9488;';
-      body.insertBefore(existing, body.firstChild);
+      existing.style.cssText = 'margin:10px 0 12px;padding:12px;border-radius:12px;background:#f0fdfa;border:1.5px solid #0d9488;box-sizing:border-box;width:100%;max-width:100%;';
+      var step2 = null;
+      var els = body.children;
+      for (var s = 0; s < els.length; s++) {
+        if (/Step 2:\s*Photos Upload/i.test(els[s].textContent || '')) { step2 = els[s]; break; }
+      }
+      if (step2 && step2.nextSibling) body.insertBefore(existing, step2.nextSibling);
+      else if (step2) body.appendChild(existing);
+      else body.insertBefore(existing, body.firstChild);
     }
     var cur = window.__v2183PhotoStep || 1;
     var cards = '';
@@ -22448,7 +22459,7 @@ html, body {
     setTimeout(function() {
       var em = document.getElementById('extraModal');
       if (!em) return;
-      var body = em.querySelector('#extraModalBody') || em;
+      var body = em.querySelector('#extraContent') || em.querySelector('.modal-box') || em;
       var old = document.getElementById('v2183ViewFilterBanner');
       if (old) old.remove();
       var b = document.createElement('div');
@@ -22735,6 +22746,299 @@ html, body {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installHookV2183);
   else installHookV2183();
   setTimeout(installHookV2183, 1600);
+})();
+</script>
+
+
+<script id="v2190MasterEngine">
+(function(){
+  if (window.__v2190Loaded) return;
+  window.__v2190Loaded = true;
+  window.__v2190Version = 'V21.9.0';
+  window.__v2190State = 'IDLE'; // IDLE | LISTENING | THINKING | SPEAKING
+  window.__v2190HandsFree = false;
+  window.__v2190RestartTimer = null;
+
+  // Extended Hindi/Hinglish spoken number map (adds 11..99 including chhattis=36)
+  var NUM_EXTRA = {
+    'gyarah':11,'ग्यारह':11,'barah':12,'बारह':12,'terah':13,'तेरह':13,'chaudah':14,'चौदह':14,
+    'pandrah':15,'पंद्रह':15,'solah':16,'सोलह':16,'satrah':17,'सत्रह':17,'atharah':18,'अठारह':18,
+    'unnis':19,'उन्नीस':19,'ikkees':21,'इक्कीस':21,'bais':22,'बाईस':22,'teis':23,'तेईस':23,
+    'chaubis':24,'चौबीस':24,'pachis':25,'पच्चीस':25,'pachchis':25,'chhabbis':26,'छब्बीस':26,
+    'chhattis':36,'chhatis':36,'छत्तीस':36,'pachpan':55,'पचपन':55,'pachhattar':75,'पचहत्तर':75
+  };
+
+  window.parseSpokenNumV2190 = function(q) {
+    var s = String(q || '').toLowerCase();
+    var dm = s.match(/\b(\d{1,7})\b/);
+    if (dm) return parseInt(dm[1], 10);
+    var base = {
+      'ek':1,'एक':1,'one':1,'do':2,'दो':2,'two':2,'teen':3,'तीन':3,'three':3,'char':4,'चार':4,'four':4,
+      'paanch':5,'panch':5,'पांच':5,'पाँच':5,'five':5,'chhe':6,'छह':6,'six':6,'saat':7,'सात':7,'seven':7,
+      'aath':8,'आठ':8,'eight':8,'nau':9,'नौ':9,'nine':9,'das':10,'दस':10,'ten':10,
+      'bees':20,'बीस':20,'twenty':20,'tees':30,'तीस':30,'thirty':30,'chalis':40,'चालीस':40,'forty':40,
+      'pachas':50,'पचास':50,'fifty':50,'saath':60,'साठ':60,'sixty':60,'sattar':70,'सत्तर':70,'seventy':70,
+      'assi':80,'अस्सी':80,'eighty':80,'nabbe':90,'नब्बे':90,'ninety':90,
+      'sau':100,'सौ':100,'hundred':100,'hazar':1000,'hazaar':1000,'हजार':1000,'हज़ार':1000,'thousand':1000
+    };
+    Object.keys(NUM_EXTRA).forEach(function(k){ base[k] = NUM_EXTRA[k]; });
+    var toks = s.replace(/[^\u0900-\u097Fa-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+    var total = 0, cur = 0, hit = false;
+    for (var i = 0; i < toks.length; i++) {
+      var v = base[toks[i]];
+      if (v === undefined) continue;
+      hit = true;
+      if (v === 100) cur = (cur || 1) * 100;
+      else if (v === 1000) { total += (cur || 1) * 1000; cur = 0; }
+      else cur += v;
+    }
+    return hit ? (total + cur) : null;
+  };
+  window.parseSpokenNumV2183 = window.parseSpokenNumV2190;
+
+  function setVoiceState(st) {
+    window.__v2190State = st;
+    var badge = document.getElementById('v2190StateBadge');
+    if (badge) {
+      var map = {
+        IDLE: '⚪ Ready',
+        LISTENING: '🟢 Sun rahe hain...',
+        THINKING: '🟡 Samajh rahe hain...',
+        SPEAKING: '🔊 Bol rahe hain...'
+      };
+      badge.textContent = map[st] || st;
+    }
+  }
+  window.setVoiceStateV2190 = setVoiceState;
+
+  function scheduleHandsFreeRestart(delayMs) {
+    if (window.__v2190RestartTimer) { clearTimeout(window.__v2190RestartTimer); window.__v2190RestartTimer = null; }
+    if (!window.__v2190HandsFree) { setVoiceState('IDLE'); return; }
+    window.__v2190RestartTimer = setTimeout(function() {
+      if (!window.__v2190HandsFree || window.__v2183Speaking) return;
+      setVoiceState('LISTENING');
+      try {
+        if (typeof window.startVoiceCmd === 'function') window.startVoiceCmd();
+      } catch(_e){}
+    }, delayMs || 380);
+  }
+  window.scheduleHandsFreeRestartV2190 = scheduleHandsFreeRestart;
+
+  // Wrap speakRealV2183 so SPEAKING -> auto-restart LISTENING works when hands-free is ON
+  var _prevSpeak = window.speakRealV2183;
+  window.speakRealV2190 = function(text, forceLang) {
+    setVoiceState('SPEAKING');
+    window.__v2183Speaking = true;
+    var msg = String(text || '').trim();
+    if (typeof _prevSpeak === 'function') {
+      _prevSpeak(msg, forceLang);
+    }
+    // Safety fallback timer in case Android WebView drops utterances' onend event
+    var estMs = Math.min(7000, Math.max(1200, msg.length * 55));
+    setTimeout(function() {
+      window.__v2183Speaking = false;
+      scheduleHandsFreeRestart(300);
+    }, estMs);
+  };
+  window.speakRealV2183 = window.speakRealV2190;
+  window.speakRealV2181 = window.speakRealV2190;
+
+  // Smart 1-Sentence Local Parser (ZERO Gemini quota!)
+  window.parseSmartReportSentenceV2190 = function(sentence) {
+    var s = String(sentence || '').trim();
+    if (!s) return null;
+    var low = s.toLowerCase();
+    var res = { campaign: '', date: '', venue: '', total: null, pledge: null, guest: '' };
+
+    if (/sukham|sukhm|सुखम/i.test(low)) res.campaign = 'SUKHAM100';
+    else if (/nmba|nmab|एनएमबीए|nasha\s*mukt/i.test(low)) res.campaign = 'NMBA';
+    else if (/spandan|स्पंदन/i.test(low)) res.campaign = 'SPANDAN';
+    else if (/yuva|युवा/i.test(low)) res.campaign = 'Yuva Raksha';
+    else res.campaign = 'General';
+
+    if (typeof window.parseRelativeDateV2183 === 'function') {
+      res.date = window.parseRelativeDateV2183(s) || '';
+    }
+
+    // Venue extraction ("... mein", "at ...")
+    var vm = s.match(/(?:aaj|kal|parso|today|yesterday)?\s*([A-Za-z\u0900-\u097F0-9\s,.\-]{4,55}?)\s+(?:mein|me|में)\s+(?:nmba|sukham|spandan|programme|program|camp|karyakram|कार्यक्रम)/i);
+    if (!vm) vm = s.match(/\bat\s+([A-Za-z\u0900-\u097F0-9\s,.\-]{4,50})/i);
+    if (vm) res.venue = vm[1].replace(/^\s*(aaj|kal|parso|today|yesterday)\s+/i, '').trim();
+
+    // Total participants
+    var tm = s.match(/(\d{1,6})\s*(?:log|logo|logon|people|participants|students|bachche|yuva|लोग|विद्यार्थी|प्रतिभागी)/i);
+    if (tm) res.total = parseInt(tm[1], 10);
+
+    // Pledge count
+    var pm = s.match(/(\d{1,6})\s*(?:ne|logon\s*ne|logo\s*ne|ने)?\s*(?:shapath|pledge|शपथ)/i);
+    if (pm) res.pledge = parseInt(pm[1], 10);
+
+    // Chief guest
+    var gm = s.match(/(?:main\s*guest|chief\s*guest|mukhya\s*atithi|मुख्य\s*अतिथि)\s*[:\-]?\s*([A-Za-z\u0900-\u097F.\s]{3,45}?)(?:\s+(?:the|thi|थे|थी)|[.,;]|$)/i);
+    if (gm) res.guest = gm[1].trim();
+
+    return res;
+  };
+
+  function applySmartFillToModal(parsed) {
+    if (!parsed) return;
+    var em = document.getElementById('extraModal');
+    if (!em) return;
+    if (parsed.date) {
+      var dEl = document.getElementById('s360Date');
+      if (dEl) { dEl.value = parsed.date; dEl.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
+    if (parsed.venue) {
+      var vEl = em.querySelector('input[placeholder*="Venue"], input[placeholder*="College"], input[id*="Venue"], input[id*="venue"]');
+      if (vEl) { vEl.value = parsed.venue; vEl.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
+    if (parsed.total !== null) {
+      var tEl = em.querySelector('input[id*="Youth"], input[id*="Total"], input[name*="total"]');
+      if (tEl) { tEl.value = String(parsed.total); tEl.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
+    if (parsed.pledge !== null) {
+      var pEl = em.querySelector('input[id*="Pledge"], input[id*="pledge"], input[placeholder*="Pledge"], input[placeholder*="शपथ"]');
+      if (pEl) { pEl.value = String(parsed.pledge); pEl.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
+    if (parsed.guest) {
+      var gEl = em.querySelector('input[id*="Guest"], input[id*="Speaker"], input[placeholder*="Speaker"], input[placeholder*="Guest"]');
+      if (gEl) { gEl.value = parsed.guest; gEl.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
+    if (parsed.campaign) {
+      var cBtn = document.getElementById('s360Camp' + parsed.campaign);
+      if (cBtn) try { cBtn.click(); } catch(_e){}
+    }
+  }
+
+  function injectEmergencyBarInDock() {
+    var vp = document.getElementById('voicePanel');
+    if (!vp || document.getElementById('v2190EmergencyBar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'v2190EmergencyBar';
+    bar.style.cssText = 'display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;border-top:1px solid #e2e8f0;background:#fef2f2;font-size:11px;';
+    var v = window.dv || null;
+    var reg = v ? (v.regNo || v.vehicleNo || 'Seva Van') : 'Seva Van';
+    var sosText = encodeURIComponent('EMERGENCY SOS — ' + reg + ' needs urgent help. Please contact immediately.');
+    bar.innerHTML =
+      '<span id="v2190StateBadge" style="font-weight:700;color:#0f5132;margin-right:auto;">⚪ Ready</span>' +
+      '<a href="tel:112" style="padding:4px 8px;border-radius:6px;background:#dc2626;color:#fff;text-decoration:none;font-weight:700;">📞 SOS Call</a>' +
+      '<a id="v2190SosWa" href="https://wa.me/?text=' + sosText + '" target="_blank" rel="noopener" style="padding:4px 8px;border-radius:6px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;">💬 SOS WA</a>';
+    vp.appendChild(bar);
+  }
+
+  function enhanceReportModalV2190() {
+    var em = document.getElementById('extraModal');
+    if (!em || getComputedStyle(em).display === 'none') return;
+    var content = em.querySelector('#extraContent');
+    if (!content) return;
+    // Only inject in 1-Step Seva Report modal
+    var titleEl = document.getElementById('extraModalTitle') || document.getElementById('extraTitle');
+    var titleTxt = titleEl ? (titleEl.textContent || '') : (em.textContent || '').slice(0, 120);
+    if (!/1-Step|Seva Report|आसान रिपोर्ट/i.test(titleTxt)) return;
+    if (document.getElementById('v2190SmartFillBar')) return;
+
+    var bar = document.createElement('div');
+    bar.id = 'v2190SmartFillBar';
+    bar.style.cssText = 'margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#eff6ff;border:1.5px solid #3b82f6;box-sizing:border-box;width:100%;';
+    bar.innerHTML =
+      '<div style="font-weight:700;font-size:13px;color:#1e3a8a;margin-bottom:6px;">⚡ 1-Line Smart Auto-Fill (Zero Quota)</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+      '<input type="text" id="v2190SmartInput" placeholder="e.g. Aaj Modern College Abu Road mein NMBA programme hua, 250 log aaye, 200 ne shapath li, main guest BK Sharma" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #93c5fd;border-radius:8px;font-size:12px;" />' +
+      '<button type="button" id="v2190SmartApply" style="padding:8px 12px;border:none;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:700;font-size:12px;cursor:pointer;">Auto-Fill</button>' +
+      '</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+      '<button type="button" data-v2190-tpl="school" style="padding:4px 9px;border-radius:999px;border:1px solid #60a5fa;background:#fff;color:#1e40af;font-size:11px;cursor:pointer;">🏫 School Camp</button>' +
+      '<button type="button" data-v2190-tpl="college" style="padding:4px 9px;border-radius:999px;border:1px solid #60a5fa;background:#fff;color:#1e40af;font-size:11px;cursor:pointer;">🎓 College Camp</button>' +
+      '<button type="button" data-v2190-tpl="village" style="padding:4px 9px;border-radius:999px;border:1px solid #60a5fa;background:#fff;color:#1e40af;font-size:11px;cursor:pointer;">🏘️ Village / Community</button>' +
+      '<button type="button" id="v2190RestoreDraft" style="margin-left:auto;padding:4px 9px;border-radius:999px;border:1px solid #10b981;background:#ecfdf5;color:#065f46;font-size:11px;cursor:pointer;display:none;">♻️ Restore Draft</button>' +
+      '</div>' +
+      '<div id="v2190SmartStatus" style="margin-top:6px;font-size:11px;color:#1e3a8a;display:none;"></div>';
+
+    content.insertBefore(bar, content.firstChild);
+
+    bar.querySelector('#v2190SmartApply').onclick = function() {
+      var val = bar.querySelector('#v2190SmartInput').value;
+      var parsed = window.parseSmartReportSentenceV2190(val);
+      applySmartFillToModal(parsed);
+      var st = bar.querySelector('#v2190SmartStatus');
+      if (parsed && st) {
+        st.style.display = 'block';
+        st.textContent = 'Filled: Campaign=' + parsed.campaign + (parsed.date ? (' | Date=' + parsed.date) : '') + (parsed.venue ? (' | Venue=' + parsed.venue) : '') + (parsed.total !== null ? (' | Total=' + parsed.total) : '') + (parsed.pledge !== null ? (' | Pledge=' + parsed.pledge) : '') + (parsed.guest ? (' | Guest=' + parsed.guest) : '');
+        window.speakRealV2190('जानकारी अपने-आप भर दी गई है। कृपया एक बार जाँच लें।', 'hi-IN');
+      }
+    };
+
+    var tpls = bar.querySelectorAll('button[data-v2190-tpl]');
+    for (var i = 0; i < tpls.length; i++) {
+      tpls[i].onclick = function() {
+        var k = this.getAttribute('data-v2190-tpl');
+        var vEl = em.querySelector('input[placeholder*="Programme Title"], input[id*="Title"]');
+        if (vEl) {
+          vEl.value = k === 'school' ? 'School Nasha-Mukt Awareness Camp' : (k === 'college' ? 'College Youth Nasha-Mukt Seminar' : 'Village Nasha-Mukt Community Camp');
+          vEl.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        window.speakRealV2190('टेम्पलेट चुन लिया गया है।', 'hi-IN');
+      };
+    }
+
+    // Offline Draft Auto-Save & Restore
+    try {
+      var saved = localStorage.getItem('v2190_report_draft');
+      if (saved) {
+        var rb = bar.querySelector('#v2190RestoreDraft');
+        rb.style.display = 'inline-block';
+        rb.onclick = function() {
+          try {
+            var obj = JSON.parse(saved);
+            if (obj.smartText) bar.querySelector('#v2190SmartInput').value = obj.smartText;
+            applySmartFillToModal(obj.parsed);
+            window.speakRealV2190('पिछला अधूरा ड्राफ्ट वापस भर दिया गया है।', 'hi-IN');
+          } catch(_e){}
+        };
+      }
+    } catch(_e){}
+
+    bar.querySelector('#v2190SmartInput').addEventListener('input', function() {
+      try {
+        localStorage.setItem('v2190_report_draft', JSON.stringify({
+          smartText: this.value,
+          parsed: window.parseSmartReportSentenceV2190(this.value)
+        }));
+      } catch(_e){}
+    });
+  }
+  window.enhanceReportModalV2190 = enhanceReportModalV2190;
+
+  // Hook openSevaSetuWizardV15 so Smart Bar appears immediately inside #extraContent
+  var _prevWiz = window.openSevaSetuWizardV15;
+  if (typeof _prevWiz === 'function' && !_prevWiz._v2190Wrapped) {
+    var _nw = function() {
+      var r = _prevWiz.apply(this, arguments);
+      setTimeout(enhanceReportModalV2190, 260);
+      return r;
+    };
+    _nw._v2190Wrapped = true;
+    window.openSevaSetuWizardV15 = _nw;
+  }
+
+  // Hook Start/Stop Listening buttons to toggle master hands-free loop
+  document.addEventListener('click', function(ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+    if (!btn) return;
+    var t = (btn.textContent || '').trim();
+    if (/Start\s*Listening|Start\s*Voice/i.test(t)) {
+      window.__v2190HandsFree = true;
+      setVoiceState('LISTENING');
+    } else if (/^Stop$|⏹\s*Stop|Voice\s*Assistant\s*बंद/i.test(t)) {
+      window.__v2190HandsFree = false;
+      if (window.__v2190RestartTimer) clearTimeout(window.__v2190RestartTimer);
+      setVoiceState('IDLE');
+    }
+  }, true);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectEmergencyBarInDock);
+  else injectEmergencyBarInDock();
+  setTimeout(injectEmergencyBarInDock, 1500);
 })();
 </script>
 
