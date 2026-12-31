@@ -6,7 +6,7 @@
   'use strict';
   if (window.__V214_CORE_READY__) return;
   window.__V214_CORE_READY__ = true;
-  window.APP_VERSION_V214 = 'V21.8.0';
+  window.APP_VERSION_V214 = 'V21.8.1';
 
   // 1. Safe non-spammy catch ring buffer
   window.__v214CaughtErrors = window.__v214CaughtErrors || [];
@@ -232,7 +232,7 @@
   <meta name="theme-color" content="#0b4f56" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="NMBA Fleet Map" />
-  <title>NMBA &amp; RERF Medical Wing — India Seva Impact &amp; Fleet Map V21.8.0</title>
+  <title>NMBA &amp; RERF Medical Wing — India Seva Impact &amp; Fleet Map V21.8.1</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -583,7 +583,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V21.8.0';
+  var BUILD_ID = 'V21.8.1';
   var vehicles = [];
   var impactSummary = null;
   var PUBLIC_CONFIG = {};
@@ -3217,7 +3217,7 @@ html, body {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.8.0)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
+        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V21.8.1)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
         '<p>HQ द्वारा सत्यापित Centre Certificate / PAD No और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre Certificate / PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
@@ -8113,12 +8113,12 @@ html, body {
       };
     }
 
-    // V21.8.0 _v2170_fm_hooked: Free-first dynamic + off-topic shield before AI
+    // V21.8.1 _v2170_fm_hooked: Free-first dynamic + off-topic shield before AI
     if (typeof window.askSevaSahayakV2170 === 'function') {
       var _v2170r = window.askSevaSahayakV2170(q);
       if (_v2170r && _v2170r.handled) return { hi: _v2170r.answer, en: _v2170r.answer };
     }
-    // 4. Booking / Seva Tour (V21.8.0: Public visitors redirected to nearest BK Centre)
+    // 4. Booking / Seva Tour (V21.8.1: Public visitors redirected to nearest BK Centre)
     if (/(book|booking|tour|event|बुकिंग|कार्यक्रम\s*बुक|वाहन\s*बुक)/i.test(low)) {
       var _isCtrAuth = !!(window._v182CentreSession && window._v182CentreSession.token && !window._v182CentreSession.mustChangePassword);
       if (!_isCtrAuth) {
@@ -8945,7 +8945,7 @@ html, body {
           '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
           '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
         '</div>' +
-        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.8.0 • Official Seva Platform</div>';
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V21.8.1 • Official Seva Platform</div>';
       if (document.body) document.body.appendChild(bar);
       var btn = document.getElementById('v21CopyTagsBtn');
       if (btn) {
@@ -10019,7 +10019,7 @@ html, body {
   }
 
   
-  /* V21.8.0 Mobile BK Centre Login card zero-clip fix */
+  /* V21.8.1 Mobile BK Centre Login card zero-clip fix */
 
   #v182LoginModal .v182-hdr {
     display: flex !important;
@@ -10240,7 +10240,7 @@ html, body {
 </script>
 
 <style id="v2162FleetMapPolish">
-  /* 0. V21.8.0 Public FleetMap: always show Book Seva Van & BK Centre Login */
+  /* 0. V21.8.1 Public FleetMap: always show Book Seva Van & BK Centre Login */
   #nmbaBookVanBtn, #v182CentreLoginBtn { display: inline-flex !important; visibility: visible !important; align-items: center !important; gap: 5px !important; }
   /* 1. Unified 1280px silhouette across Map, Gallery & Footer */
   #campaignGallerySection,
@@ -11048,6 +11048,193 @@ html, body {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installSafeVoiceBypass);
   else installSafeVoiceBypass();
   setTimeout(installSafeVoiceBypass, 1200);
+})();
+</script>
+
+
+<style id="v2181VoicePanelCleanLayout">
+  @media (max-width: 640px) {
+    #voicePanel:not(.hidden), #mapVoicePanel:not(.hidden) {
+      display: flex !important;
+      flex-direction: column !important;
+      position: fixed !important;
+      left: 8px !important;
+      right: 8px !important;
+      bottom: 8px !important;
+      top: auto !important;
+      width: auto !important;
+      max-width: calc(100vw - 16px) !important;
+      max-height: 52vh !important;
+      overflow-y: auto !important;
+      padding: 10px !important;
+      gap: 6px !important;
+      border-radius: 14px !important;
+      border: 2px solid #0d9488 !important;
+      background: #ffffff !important;
+      box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.28) !important;
+      z-index: 180000 !important;
+    }
+    #voicePanel:not(.hidden) > div {
+      flex-shrink: 0 !important;
+      margin-bottom: 0 !important;
+    }
+    #voiceTranscript, #mapVoiceTranscript {
+      flex: 1 1 auto !important;
+      overflow-y: auto !important;
+      min-height: 42px !important;
+      max-height: 118px !important;
+      line-height: 1.4 !important;
+      font-size: 12.5px !important;
+      padding: 7px 9px !important;
+      word-break: break-word !important;
+      white-space: pre-wrap !important;
+      margin: 0 !important;
+    }
+    /* v2181-grid-compact */
+    #voicePanel:not(.hidden) > div:nth-child(2) { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
+    #voicePanel:not(.hidden) select, #mapVoicePanel:not(.hidden) select {
+      font-size: 11px !important;
+      padding: 3px 6px !important;
+      min-height: 28px !important;
+      margin: 0 !important;
+    }
+    #voicePanel:not(.hidden) input, #mapVoicePanel:not(.hidden) input {
+      font-size: 12px !important;
+      padding: 6px 8px !important;
+      min-height: 32px !important;
+      margin: 0 !important;
+    }
+    #voicePanel:not(.hidden) button, #mapVoicePanel:not(.hidden) button {
+      font-size: 11px !important;
+      padding: 5px 9px !important;
+      min-height: 30px !important;
+    }
+  }
+</style>
+
+
+<script id="v2181VoiceFixAndActions">
+(function(){
+  'use strict';
+
+  function speakRealV2181(text) {
+    try {
+      var muteBtn = document.getElementById('btnVoiceMute');
+      if (muteBtn && /unmute|muted/i.test(muteBtn.textContent || '')) return;
+      var clean = String(text || '')
+        .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '')
+        .replace(/[|•→—]/g, ', ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!clean) return;
+      if (window.speechSynthesis && typeof SpeechSynthesisUtterance === 'function') {
+        try { window.speechSynthesis.cancel(); } catch(_e){}
+        var u = new SpeechSynthesisUtterance(clean);
+        var langSel = document.getElementById('voiceLangSel');
+        var spdSel = document.getElementById('voiceSpeedSel');
+        var hasDevanagari = /[\u0900-\u097F]/.test(clean);
+        u.lang = (langSel && langSel.value) ? langSel.value : (hasDevanagari ? 'hi-IN' : 'en-IN');
+        u.rate = (spdSel && Number(spdSel.value)) ? Number(spdSel.value) : 1.0;
+        u.pitch = 1.0;
+        window.speechSynthesis.speak(u);
+      } else if (typeof window.speakText === 'function') {
+        window.speakText(clean);
+      }
+    } catch(_e){}
+  }
+  window.speakRealV2181 = speakRealV2181;
+
+  function getActiveDriverVehicle() {
+    try {
+      if (typeof dv !== 'undefined' && dv && dv.regNo) return dv;
+      if (window.dv && window.dv.regNo) return window.dv;
+      if (window.driverSession && window.driverSession.vehicle && window.driverSession.vehicle.regNo) return window.driverSession.vehicle;
+      if (typeof driverSession !== 'undefined' && driverSession && driverSession.vehicle && driverSession.vehicle.regNo) return driverSession.vehicle;
+    } catch(_e){}
+    return null;
+  }
+
+  function showInsideVoiceOnly(ans) {
+    var out = document.getElementById('voiceTranscript') || document.getElementById('mapVoiceTranscript') || document.getElementById('voiceStatus');
+    if (out) {
+      out.textContent = ans;
+      out.scrollTop = 0;
+    }
+    var vp = document.getElementById('voicePanel') || document.getElementById('mapVoicePanel');
+    var panelVisible = !!(vp && !vp.classList.contains('hidden') && getComputedStyle(vp).display !== 'none');
+    // Only show toast if the voice panel is closed (avoids duplicate giant black toast!)
+    if (!panelVisible && typeof window.showMsg === 'function') {
+      try { window.showMsg(ans); } catch(_e){}
+    }
+    speakRealV2181(ans);
+  }
+
+  var _prevAsk2180 = window.askSevaSahayakV2180;
+  window.askSevaSahayakV2181 = function(rawQ) {
+    var q = String(rawQ || '').trim();
+    if (!q) return null;
+    var low = q.toLowerCase();
+    var v = getActiveDriverVehicle();
+
+    // 1. Logged-in Driver: Bookings command (NEVER give public booking redirect!)
+    if (v && /(booking|bookings|buking|बुकिंग|आज\s*की\s*बुकिंग|आज\s*का\s*बुकिंग|मेरी\s*बुकिंग)/i.test(low)) {
+      if (typeof window.openDriverBookingsModal === 'function') {
+        try { window.openDriverBookingsModal(); } catch(_e){}
+      }
+      return {
+        handled: true, skipAi: true, source: 'driver_bookings_open',
+        answer: 'Aapki gaadi ' + v.regNo + ' ki Bookings list khol di hai. Wahan se aap sabhi assigned programs dekh sakte hain.'
+      };
+    }
+
+    // 2. Folder / File / Documents & Locker command
+    if (/(folder|foulder|फोलडर|फोल्डर|file|files|फाइल|locker|लॉकर|uploaded)/i.test(low)) {
+      if (v && typeof window.openBulkUploadModal === 'function') {
+        try { window.openBulkUploadModal(); } catch(_e){}
+        var docRes = (typeof _prevAsk2180 === 'function') ? _prevAsk2180('sabhi documents status') : null;
+        return {
+          handled: true, skipAi: true, source: 'driver_folder_open',
+          answer: 'Documents & Locker folder khol diya hai.' + (docRes && docRes.answer ? (' ' + docRes.answer) : '')
+        };
+      }
+    }
+
+    // 3. Extreme typo fix for SUKHAM100
+    if (/sukhm|सुखम/i.test(low)) {
+      if (typeof _prevAsk2180 === 'function') return _prevAsk2180('sukham100');
+    }
+
+    if (typeof _prevAsk2180 === 'function') return _prevAsk2180(q);
+    return { handled: false, skipAi: false, source: 'allow_ai', answer: null };
+  };
+  window.askSevaSahayakV2180 = window.askSevaSahayakV2181;
+  window.askSevaSahayakV2170 = window.askSevaSahayakV2181;
+
+  function patchVoiceHook() {
+    if (typeof window.handleVoiceCommand !== 'function' || window.handleVoiceCommand._v2181Wrapped) return;
+    var _orig = window.handleVoiceCommand;
+    var _wrap = function(spoken) {
+      var s = String(spoken || '').trim();
+      // If active form modal (like 1-Step Seva Report) is open, let dictation pass straight through
+      var em = document.getElementById('extraModal');
+      var formOpen = !!(em && !em.classList.contains('hidden') && getComputedStyle(em).display !== 'none' && em.querySelector('input,select,textarea'));
+      if (formOpen && !/(insurance|permit|fitness|puc|bima|parmit|folder|फोल्डर|फाइल|booking|बुकिंग|expiry|documents)/i.test(s)) {
+        return _orig.apply(this, arguments);
+      }
+      var r = window.askSevaSahayakV2181(s);
+      if (r && r.handled && r.skipAi) {
+        showInsideVoiceOnly(r.answer);
+        return r.answer;
+      }
+      return _orig.apply(this, arguments);
+    };
+    _wrap._v2181Wrapped = true;
+    window.handleVoiceCommand = _wrap;
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', patchVoiceHook);
+  else patchVoiceHook();
+  setTimeout(patchVoiceHook, 1400);
 })();
 </script>
 
