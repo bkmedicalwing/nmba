@@ -6,7 +6,7 @@
   'use strict';
   if (window.__V214_CORE_READY__) return;
   window.__V214_CORE_READY__ = true;
-  window.APP_VERSION_V214 = 'V22.1.0';
+  window.APP_VERSION_V214 = 'V22.2.0';
 
   // 1. Safe non-spammy catch ring buffer
   window.__v214CaughtErrors = window.__v214CaughtErrors || [];
@@ -233,7 +233,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="NMBA Fleet" />
   <link id="appManifestLink" rel="manifest" href="" />
-  <title>NMBA &amp; RERF Medical Wing — Fleet Seva Portal V22.1.0</title>
+  <title>NMBA &amp; RERF Medical Wing — Fleet Seva Portal V22.2.0</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; }
     body { margin: 0; padding: 8px; background: #eef6f7; color: #0f292e; line-height: 1.45; }
@@ -747,7 +747,7 @@ window.v19Toast = function (msg) {
 
 
 <script>
-  var BUILD_ID = 'V22.1.0';
+  var BUILD_ID = 'V22.2.0';
   var FLEET = [];
   var PUBLIC_CONFIG = {};
   var driverSession = { token: '', regNo: '', vehicle: null, isDemo: false };
@@ -12019,7 +12019,7 @@ window.s360RenderOfficialMagazineTemplateV17 = function (data) {
     bd.className = 'v182-backdrop';
     bd.innerHTML =
       '<div class="v182-card" style="max-width:410px;" role="dialog" aria-modal="true">' +
-        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V22.1.0)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
+        '<div class="v182-hdr"><h3>🏫 BK Centre Login (SevaSetu 360 V22.2.0)</h3><button type="button" class="v182-close" onclick="document.getElementById(\'v182LoginModal\').remove()">✕</button></div>' +
         '<p>HQ द्वारा सत्यापित Centre Certificate / PAD No और पासवर्ड दर्ज करें। पहली बार या पुराने साझा पासवर्ड के लिए HQ से संपर्क करें।</p>' +
         '<label class="v182-lbl">Centre Certificate / PAD No *</label>' +
         '<input id="v182PadInp" class="v182-inp" placeholder="e.g. RJ001 or 1234" autocomplete="username" />' +
@@ -19370,7 +19370,7 @@ html, body {
           '<span style="color:#475569;font-size:10.5px;">' + escFn(tagsStr) + '</span>' +
           '<button type="button" id="v21CopyTagsBtn" style="padding:3px 9px;border-radius:6px;border:1px solid #0d9488;background:#fff;color:#0b4f56;font-size:10.5px;font-weight:700;cursor:pointer;">Copy Official Hashtags</button>' +
         '</div>' +
-        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V22.1.0 • Official Seva Platform</div>';
+        '<div style="color:#64748b;font-size:10px;margin-top:4px;">SevaSetu 360 • V22.2.0 • Official Seva Platform</div>';
       if (document.body) document.body.appendChild(bar);
       var btn = document.getElementById('v21CopyTagsBtn');
       if (btn) {
@@ -20434,7 +20434,7 @@ html, body {
   }
 
   
-  /* V22.1.0 Mobile BK Centre Login card zero-clip fix */
+  /* V22.2.0 Mobile BK Centre Login card zero-clip fix */
 
   #v182LoginModal .v182-hdr {
     display: flex !important;
@@ -20655,7 +20655,7 @@ html, body {
 </script>
 
 <style id="v2160UnifiedUxStyles">
-  /* V22.1.0: Unified 760px silhouette across header, card, WhatsApp bar, and footer */
+  /* V22.2.0: Unified 760px silhouette across header, card, WhatsApp bar, and footer */
   #v21BrandingFooterStrip {
     width: calc(100% - 24px) !important;
     max-width: 760px !important;
@@ -20701,7 +20701,7 @@ html, body {
   }
   .v2160-veh-clear:hover { background: #cbd5e1; }
   
-  /* V22.1.0: Clean Login Screen — show ONLY 1-Step Seva Report under Quick Services */
+  /* V22.2.0: Clean Login Screen — show ONLY 1-Step Seva Report under Quick Services */
   #v184QuickAccessBlock button[onclick*="openNashaMuktVeerSelfieV183"],
   #v184QuickAccessBlock button[onclick*="openPublicQrWellnessModalV182"],
   #v184QuickAccessBlock button[onclick*="openCentreLoginModalV182"] {
@@ -22026,7 +22026,7 @@ html, body {
     var low = q.toLowerCase();
     var v = getActiveDriverVehicle();
 
-    // V22.1.0 Hands-free 1-Step Seva Report opener (NMBA / SUKHAM100 / SPANDAN / General)
+    // V22.2.0 Hands-free 1-Step Seva Report opener (NMBA / SUKHAM100 / SPANDAN / General)
     if (/(report|riport|रिपोर्ट|दर्ज|darj|darje|darja)/i.test(low) && /(darj|darje|darja|दर्ज|khare|kare|karna|kholo|bharna|bhar|submit|new|nayi|नई|नयी|nmba|sukham|sukhm|सुखम|spandan|yuva|1[- ]?step|seva)/i.test(low)) {
       var campPick = '';
       if (/sukham|sukhm|सुखम/i.test(low)) campPick = 'SUKHAM100';
@@ -22127,7 +22127,7 @@ html, body {
 (function(){
   if (window.__v2183Loaded) return;
   window.__v2183Loaded = true;
-  window.__v2183Version = 'V22.1.0';
+  window.__v2183Version = 'V22.2.0';
   window.__v2183Speaking = false;
   window.__v2183PhotoStep = 0; // 0 = inactive, 1..5 = active slot
   window.__v2183Photos = [null, null, null, null, null];
@@ -22754,7 +22754,7 @@ html, body {
 (function(){
   if (window.__v2190Loaded) return;
   window.__v2190Loaded = true;
-  window.__v2190Version = 'V22.1.0';
+  window.__v2190Version = 'V22.2.0';
   window.__v2190State = 'IDLE'; // IDLE | LISTENING | THINKING | SPEAKING
   window.__v2190HandsFree = false;
   window.__v2190RestartTimer = null;
@@ -23098,7 +23098,7 @@ html, body {
 (function(){
   if (window.__v2200Loaded) return;
   window.__v2200Loaded = true;
-  window.__v2200Version = 'V22.1.0';
+  window.__v2200Version = 'V22.2.0';
 
   function shortenVoiceTitle() {
     var vp = document.getElementById('voicePanel');
@@ -23237,7 +23237,7 @@ html, body {
 (function(){
   if (window.__v2210Loaded) return;
   window.__v2210Loaded = true;
-  window.__v2210Version = 'V22.1.0';
+  window.__v2210Version = 'V22.2.0';
   window.__v2210NavStack = [];
   window.__v2210FallbackIdx = 0;
 
@@ -23416,6 +23416,684 @@ html, body {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hookV2210);
   else hookV2210();
   setTimeout(hookV2210, 1500);
+})();
+</script>
+
+
+<!-- V22.2.0: CHAT-STYLE SEVA SAHAYAK, COMPACT TEAL MODAL HEADERS, WORKING BACK, SINGLE 5-PHOTO UPLOAD, PEOPLE CAPTIONS, RELIABLE TTS & DD.MM.YYYY FIX -->
+<style id="v2220ChatAndModalCSS">
+  /* 1. Uniform Dark Teal Header + Centered Full-Width Modal Box on ALL windows */
+  #extraModal.modal-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px !important;
+    background: rgba(15, 23, 42, 0.55) !important;
+    z-index: 99980 !important;
+  }
+  #extraModal.modal-backdrop.hidden {
+    display: none !important;
+  }
+  #extraModal .modal-box {
+    width: min(760px, 96vw) !important;
+    max-width: 96vw !important;
+    max-height: 92vh !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: #ffffff !important;
+    box-shadow: 0 22px 50px rgba(11, 79, 86, 0.28) !important;
+  }
+  #extraModal .modal-head {
+    background: #0b5553 !important;
+    color: #ffffff !important;
+    padding: 11px 14px !important;
+    margin: 0 !important;
+    border-bottom: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 5 !important;
+    flex-shrink: 0 !important;
+  }
+  #extraModal #extraModalTitle {
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+  }
+  #extraModal #extraModalTitle::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    flex-shrink: 0;
+  }
+  #extraModal #extraContent {
+    padding: 14px 16px 18px !important;
+    overflow-y: auto !important;
+    flex: 1 1 auto !important;
+  }
+  /* Compact Right-Side Back + Close buttons inside Teal Header */
+  .v2210-hdr-actions,
+  .v2220-hdr-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+  }
+  .v2210-back-btn,
+  .v2220-back-btn {
+    min-width: 44px !important;
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 0 12px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255,255,255,0.45) !important;
+    background: rgba(255,255,255,0.14) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 12.5px !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    margin-left: 0 !important;
+    transition: background .15s ease !important;
+  }
+  .v2210-back-btn:hover,
+  .v2220-back-btn:hover {
+    background: rgba(255,255,255,0.26) !important;
+  }
+  #extraModalClose,
+  .v2220-close-x {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(255,255,255,0.4) !important;
+    background: rgba(255,255,255,0.16) !important;
+    color: #ffffff !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+  }
+  #extraModalClose:hover,
+  .v2220-close-x:hover {
+    background: rgba(255,255,255,0.28) !important;
+  }
+
+  /* 2. Hide duplicate Choose Files row in Step 2 so ONLY 5-Photo Guided Sequence shows */
+  #s360PhotoInp {
+    display: none !important;
+  }
+  .v2220-hide-dup-upload {
+    display: none !important;
+  }
+
+  /* 3. Approved Compact Chat-Style Seva Sahayak Floating Popup (Screenshot 104031) */
+  #v2220ChatCard {
+    position: fixed;
+    right: 16px;
+    bottom: 84px;
+    width: min(340px, calc(100vw - 24px));
+    max-height: min(470px, calc(100vh - 110px));
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 18px 42px rgba(11, 79, 86, 0.24);
+    border: 1px solid #d5e6e5;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 99990;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  #v2220ChatCard.open {
+    display: flex !important;
+  }
+  .v2220-ch-hdr {
+    background: #0b5553;
+    color: #ffffff;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .v2220-ch-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.1px;
+  }
+  .v2220-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    display: inline-block;
+  }
+  .v2220-ch-msgs {
+    flex: 1 1 auto;
+    min-height: 180px;
+    max-height: 270px;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #f8fbfb;
+  }
+  .v2220-bubble {
+    max-width: 86%;
+    padding: 9px 12px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.42;
+    word-wrap: break-word;
+  }
+  .v2220-bubble.bot {
+    align-self: flex-start;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #d7e6e5;
+    border-bottom-left-radius: 4px;
+  }
+  .v2220-bubble.user {
+    align-self: flex-end;
+    background: #0b5553;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+  }
+  .v2220-ch-compose {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 12px 6px;
+    border-top: 1px solid #e6efef;
+    background: #ffffff;
+    flex-shrink: 0;
+  }
+  .v2220-ch-input {
+    flex: 1 1 auto;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    font-size: 13px;
+    outline: none;
+    background: #ffffff;
+    color: #0f172a;
+  }
+  .v2220-ch-input:focus {
+    border-color: #0b5553;
+  }
+  .v2220-icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0b5553;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .v2220-icon-btn.listening {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #b91c1c;
+    animation: v2220Pulse 1.1s infinite;
+  }
+  .v2220-send-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: #0b5553;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+  @keyframes v2220Pulse {
+    0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.45); }
+    70% { box-shadow: 0 0 0 8px rgba(239,68,68,0); }
+    100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+  }
+  .v2220-ch-foot {
+    padding: 4px 14px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    background: #ffffff;
+    flex-shrink: 0;
+  }
+  .v2220-mute-btn {
+    background: transparent;
+    border: none;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 0;
+  }
+  .v2220-sos-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .v2220-sos-links a {
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 12px;
+  }
+  .v2220-sos-call { color: #dc2626 !important; }
+  .v2220-sos-wa { color: #16a34a !important; }
+
+  /* Hide legacy bulky voice panel when chat card is active */
+  #voicePanel.v2220-replaced {
+    display: none !important;
+  }
+</style>
+
+<script id="v2220MasterFixes">
+(function(){
+  if (window.__v2220Loaded) return;
+  window.__v2220Loaded = true;
+  window.__v2220Version = 'V22.2.0';
+  window.__v2220Muted = false;
+  window.__v2220LastUtterance = null;
+  window.__v2220SpeakTimer = null;
+
+  // ── 1. Reliable Spoken Voice (TTS) with GC-guard & resume() ──
+  window.v2220Speak = function(text, forceLang) {
+    var msg = String(text || '').trim();
+    if (!msg) return false;
+    window.v2220AddBubble('bot', msg);
+    if (window.__v2220Muted) return false;
+    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return false;
+    try {
+      clearTimeout(window.__v2220SpeakTimer);
+      window.speechSynthesis.cancel();
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      var clean = msg.replace(/[*_`#]+/g, ' ').replace(/\s+/g, ' ').trim();
+      var useHi = forceLang ? /^hi/i.test(forceLang) : /[\u0900-\u097F]/.test(clean);
+      var u = new SpeechSynthesisUtterance(clean);
+      u.lang = useHi ? 'hi-IN' : 'en-IN';
+      u.rate = 0.96;
+      u.pitch = 1.0;
+      u.volume = 1.0;
+      var voices = window.speechSynthesis.getVoices ? (window.speechSynthesis.getVoices() || []) : [];
+      var pick = null;
+      for (var i = 0; i < voices.length; i++) {
+        var vl = (voices[i].lang || '').toLowerCase();
+        var vn = (voices[i].name || '').toLowerCase();
+        if (useHi && (vl.indexOf('hi') === 0 || vn.indexOf('hindi') !== -1)) {
+          pick = voices[i];
+          if (vn.indexOf('google') !== -1) break;
+        } else if (!useHi && (vl === 'en-in' || vl.indexOf('en-in') === 0)) {
+          pick = voices[i];
+          if (vn.indexOf('google') !== -1) break;
+        }
+      }
+      if (pick) u.voice = pick;
+      window.__v2220LastUtterance = u; // prevent GC cutting speech off
+      u.onend = function() { window.__v2220LastUtterance = null; };
+      window.__v2220SpeakTimer = setTimeout(function() {
+        try {
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          window.speechSynthesis.speak(u);
+        } catch(e){}
+      }, 65);
+      return true;
+    } catch(e) {
+      return false;
+    }
+  };
+  // Route legacy speak helpers to reliable v2220Speak
+  window.speakRealV2183 = window.v2220Speak;
+
+  // ── 2. Working Right-Side ← Back & Compact × Close on EVERY Modal ──
+  window.v2220GoBack = function(ev) {
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    var vm = document.getElementById('v2183VideoModal');
+    if (vm && getComputedStyle(vm).display !== 'none' && !vm.classList.contains('hidden')) {
+      vm.style.display = 'none';
+      return 'closed_video';
+    }
+    var em = document.getElementById('extraModal');
+    if (em && !em.classList.contains('hidden') && getComputedStyle(em).display !== 'none') {
+      if (typeof window.closeModal === 'function') {
+        window.closeModal();
+      } else {
+        em.classList.add('hidden');
+      }
+      em.style.removeProperty('display');
+      return 'closed_extra';
+    }
+    var gm = document.getElementById('v2165PublicBookGuideModal');
+    if (gm && getComputedStyle(gm).display !== 'none') {
+      gm.style.display = 'none';
+      return 'closed_guide';
+    }
+    return 'none_open';
+  };
+  window.v2210GoBack = window.v2220GoBack;
+
+  function patchModalHeader() {
+    var em = document.getElementById('extraModal');
+    if (!em) return;
+    // Clear stray inline display:none so .hidden class always governs visibility
+    if (em.style.display === 'none') {
+      em.style.removeProperty('display');
+      em.classList.add('hidden');
+    }
+    var head = em.querySelector('.modal-head');
+    if (!head) return;
+    var closeBtn = document.getElementById('extraModalClose');
+    if (closeBtn) {
+      closeBtn.textContent = '×';
+      closeBtn.setAttribute('aria-label', 'Close');
+      closeBtn.title = 'Close / बंद करें';
+      closeBtn.classList.add('v2220-close-x');
+      closeBtn.onclick = function(ev) {
+        if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+        if (typeof window.closeModal === 'function') window.closeModal();
+        else em.classList.add('hidden');
+        em.style.removeProperty('display');
+      };
+    }
+    var actions = head.querySelector('.v2220-hdr-actions');
+    if (!actions && closeBtn) {
+      actions = document.createElement('div');
+      actions.className = 'v2220-hdr-actions';
+      head.appendChild(actions);
+      var backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.id = 'v2220BackBtn';
+      backBtn.className = 'v2220-back-btn';
+      backBtn.setAttribute('data-v2210-right-back', '1');
+      backBtn.textContent = '← Back';
+      backBtn.onclick = window.v2220GoBack;
+      actions.appendChild(backBtn);
+      actions.appendChild(closeBtn);
+    }
+    // Remove any duplicate extra Back button injected by older scripts inside modal-head
+    Array.from(head.querySelectorAll('button')).forEach(function(b) {
+      if (b.id !== 'v2220BackBtn' && b.id !== 'extraModalClose' && /back|वापस/i.test(b.textContent || '')) {
+        b.remove();
+      }
+    });
+    // Ensure Back button handler stays wired
+    var bb = document.getElementById('v2220BackBtn');
+    if (bb) bb.onclick = window.v2220GoBack;
+  }
+
+  // ── 3. Remove Duplicate Photo Upload Input inside Step 2 + Fix ISO Dates ──
+  function cleanStep2AndDates() {
+    var inp = document.getElementById('s360PhotoInp');
+    if (inp && inp.parentElement) {
+      inp.style.display = 'none';
+      var lbl = inp.parentElement.querySelector('label');
+      if (lbl && /Photos Upload/.test(lbl.textContent || '')) {
+        lbl.textContent = '📷 Step 2: 5-Photo Guided Sequence (कौन लोग शामिल हैं — Auto-Caption)';
+      }
+    }
+    // Convert any ISO YYYY-MM-DD inside auto-generated description textarea to dd.mm.yyyy
+    var desc = document.getElementById('s360Desc');
+    if (desc && /\b\d{4}-\d{2}-\d{2}\b/.test(desc.value || '')) {
+      desc.value = desc.value.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, '$3.$2.$1');
+    }
+  }
+
+  // ── 4. People-Focused Photo Auto-Caption Builder ──
+  window.v2220BuildPeopleCaption = function(slotIndex) {
+    var getVal = function(id) {
+      var el = document.getElementById(id);
+      return el ? String(el.value || '').trim() : '';
+    };
+    var title = getVal('s360Title') || 'Nasha Mukti Awareness Programme';
+    var venue = getVal('s360Loc') || getVal('s360Venue') || '';
+    var speaker = getVal('s360Speakers') || getVal('s360Speaker') || '';
+    var chiefGuest = getVal('s360ChiefGuest') || '';
+    var children = getVal('s360Children') || '';
+    var youth = getVal('s360Youth') || '';
+    var participants = '';
+    if (children || youth) {
+      var total = (parseInt(children,10)||0) + (parseInt(youth,10)||0);
+      if (total > 0) participants = total + ' students/participants';
+    }
+    var slots = [
+      'मंच (Stage) — ' + title + (venue ? ' at ' + venue : ''),
+      'वक्ता (Speaker): ' + (speaker || '[Speaker name yahan likhein]') + (venue ? ' — ' + venue : ''),
+      'बच्चे / प्रतिभागी (Audience #1): ' + (participants || 'Students / Participants attending') + (venue ? ' at ' + venue : ''),
+      'दर्शक / युवा (Audience #2): ' + (participants || 'Audience participating in interactive session') + (venue ? ' at ' + venue : ''),
+      'मुख्य अतिथि (Chief Guest): ' + (chiefGuest || speaker || '[Chief Guest name yahan likhein]') + (venue ? ' — ' + venue : '')
+    ];
+    return slots[Math.max(0, Math.min(4, slotIndex || 0))];
+  };
+
+  // Add editable people-caption box inside #v2183PhotoSeqPanel if present
+  function enhancePeopleCaptionUI() {
+    var p = document.getElementById('v2183PhotoSeqPanel');
+    if (!p || p.dataset.v2220Cap) return;
+    p.dataset.v2220Cap = '1';
+    var capBox = document.createElement('div');
+    capBox.id = 'v2220PeopleCapBox';
+    capBox.style.cssText = 'margin-top:8px;padding:8px 10px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;font-size:11.5px;color:#0f5132;';
+    capBox.innerHTML = '<div style="font-weight:800;margin-bottom:4px;">📝 Photo Auto-Caption (इस फोटो में कौन लोग शामिल हैं?):</div>' +
+      '<input id="v2220PeopleCapInput" type="text" placeholder="जैसे: Chief Guest Dr. Sharma, Speaker BK Didi, Students" style="width:100%;padding:7px 9px;border:1px solid #5eead4;border-radius:8px;font-size:12px;box-sizing:border-box;" />';
+    p.appendChild(capBox);
+    var inp = document.getElementById('v2220PeopleCapInput');
+    if (inp && !inp.value) inp.value = window.v2220BuildPeopleCaption(0);
+  }
+
+  // ── 5. Compact Chat-Style Seva Sahayak Widget (Screenshot 104031) ──
+  function createChatCard() {
+    if (document.getElementById('v2220ChatCard')) return;
+    var oldPanel = document.getElementById('voicePanel');
+    if (oldPanel) oldPanel.classList.add('v2220-replaced');
+
+    var card = document.createElement('div');
+    card.id = 'v2220ChatCard';
+    card.innerHTML =
+      '<div class="v2220-ch-hdr">' +
+        '<span class="v2220-ch-title"><span class="v2220-dot"></span>Seva Sahayak</span>' +
+        '<button type="button" class="v2220-close-x" id="v2220ChatClose" aria-label="Close">×</button>' +
+      '</div>' +
+      '<div class="v2220-ch-msgs" id="v2220ChatMsgs"></div>' +
+      '<div class="v2220-ch-compose">' +
+        '<input type="text" class="v2220-ch-input" id="v2220ChatInput" placeholder="Ask Seva Sahayak..." />' +
+        '<button type="button" class="v2220-icon-btn" id="v2220MicBtn" title="Speak">🎤</button>' +
+        '<button type="button" class="v2220-send-btn" id="v2220SendBtn" title="Send">➤</button>' +
+      '</div>' +
+      '<div class="v2220-ch-foot">' +
+        '<button type="button" class="v2220-mute-btn" id="v2220MuteBtn">🔊 Mute</button>' +
+        '<span class="v2220-sos-links">' +
+          '<a href="tel:112" class="v2220-sos-call">SOS 112</a>' +
+          '<a href="https://wa.me/919414151008?text=' + encodeURIComponent('SOS Emergency - Brahma Kumaris Medical Wing Seva Van') + '" target="_blank" rel="noopener" class="v2220-sos-wa">WA</a>' +
+        '</span>' +
+      '</div>';
+    document.body.appendChild(card);
+
+    window.v2220AddBubble('bot', 'Om Shanti! Ask about vehicle expiry, Daily Check-in, 1-Step Seva Report, Magazine Report, Selfie Point, or SOS.');
+
+    document.getElementById('v2220ChatClose').onclick = function() {
+      card.classList.remove('open');
+    };
+    document.getElementById('v2220MuteBtn').onclick = function() {
+      window.__v2220Muted = !window.__v2220Muted;
+      this.textContent = window.__v2220Muted ? '🔇 Unmute' : '🔊 Mute';
+      if (window.__v2220Muted && window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch(e){}
+      }
+    };
+    var sendFn = function() {
+      var inp = document.getElementById('v2220ChatInput');
+      var q = (inp.value || '').trim();
+      if (!q) return;
+      inp.value = '';
+      window.v2220HandleQuery(q);
+    };
+    document.getElementById('v2220SendBtn').onclick = sendFn;
+    document.getElementById('v2220ChatInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') sendFn();
+    });
+    // Wire Mic button using single SpeechRecognition instance
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    document.getElementById('v2220MicBtn').onclick = function() {
+      var btn = this;
+      if (!SR) {
+        window.v2220Speak('Is browser mein microphone support nahi hai. Kripya type karke poochein.');
+        return;
+      }
+      try {
+        if (window.__v2220Rec) {
+          window.__v2220Rec.stop();
+          window.__v2220Rec = null;
+          btn.classList.remove('listening');
+          return;
+        }
+        var rec = new SR();
+        rec.lang = 'hi-IN';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        window.__v2220Rec = rec;
+        btn.classList.add('listening');
+        rec.onresult = function(ev) {
+          var txt = (ev.results && ev.results[0] && ev.results[0][0]) ? ev.results[0][0].transcript : '';
+          if (txt) window.v2220HandleQuery(txt);
+        };
+        rec.onerror = function() { btn.classList.remove('listening'); window.__v2220Rec = null; };
+        rec.onend = function() { btn.classList.remove('listening'); window.__v2220Rec = null; };
+        rec.start();
+      } catch(e) {
+        btn.classList.remove('listening');
+        window.__v2220Rec = null;
+      }
+    };
+
+    // Re-wire floating mic FAB button to open compact chat card cleanly
+    var fab = document.getElementById('voiceFab') || document.querySelector('[onclick*="toggleVoice"]');
+    if (fab) {
+      fab.onclick = function(ev) {
+        if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+        card.classList.toggle('open');
+      };
+    }
+  }
+
+  window.v2220AddBubble = function(role, text) {
+    var box = document.getElementById('v2220ChatMsgs');
+    if (!box) return;
+    var b = document.createElement('div');
+    b.className = 'v2220-bubble ' + (role === 'user' ? 'user' : 'bot');
+    b.textContent = String(text || '');
+    box.appendChild(b);
+    box.scrollTop = box.scrollHeight;
+  };
+
+  // ── 6. Fuzzy Bilingual Router (Fixes "डेली चेकिंग खोलो" & "एनएमबीएस सेवा रिपोर्ट दर्ज करो") ──
+  window.v2220HandleQuery = function(rawQuery) {
+    var q = String(rawQuery || '').trim();
+    if (!q) return;
+    window.v2220AddBubble('user', q);
+    var low = q.toLowerCase();
+
+    // Daily Check-in (including Hindi STT mishearing "डेली चेकिंग")
+    if (/डेली\s*चेकिंग|डेली\s*चेक[\s-]*इन|daily\s*check[\s-]*in|daily\s*checking|ओडोमीटर|किलोमीटर\s*चेक/i.test(q)) {
+      var dcBtn = Array.from(document.querySelectorAll('button')).find(function(b) {
+        return /Daily Check-in|डेली चेक/i.test(b.textContent || '');
+      });
+      if (dcBtn) dcBtn.click();
+      else if (typeof window.openCheckin === 'function') window.openCheckin();
+      window.v2220Speak('डेली चेक-इन खोल दिया है। यहाँ आज की किलोमीटर रीडिंग, स्थिति और जीपीएस दर्ज करें।');
+      return;
+    }
+
+    // 1-Step Seva Report (including Hindi STT mishearing "एनएमबीएस" / "एमबीए" / "one step")
+    if (/एनएमबीएस|एनएमबीए|एमबीए|nmba|1[\s-]*step|one[\s-]*step|सेवा\s*रिपोर्ट|रिपोर्ट\s*दर्ज/i.test(q)) {
+      var srBtn = Array.from(document.querySelectorAll('button')).find(function(b) {
+        return /1-Step Seva Report|सेवा रिपोर्ट/i.test(b.textContent || '');
+      });
+      if (srBtn) srBtn.click();
+      else if (typeof window.openSevaSetuWizardV15 === 'function') window.openSevaSetuWizardV15();
+      window.v2220Speak('1-Step सेवा रिपोर्ट खोल दी गई है। अब 5 फोटो क्रम से (1/5 मंच) अपलोड करें और फोटो कैप्शन में शामिल लोगों के नाम लिखें।');
+      setTimeout(function() { patchModalHeader(); cleanStep2AndDates(); enhancePeopleCaptionUI(); }, 180);
+      return;
+    }
+
+    // Back / वापस
+    if (/^(back|go back|पीछे|वापस|बंद करो)[\s!.?]*$/i.test(low)) {
+      var res = window.v2220GoBack();
+      window.v2220Speak(res === 'none_open' ? 'अभी कोई विंडो खुली नहीं है।' : 'पिछली स्क्रीन पर वापस आ गए हैं।');
+      return;
+    }
+
+    // Delegate to V22.1.0 / V21.8.3 router
+    var fn = window.askSevaSahayakV2210 || window.askSevaSahayakV2183;
+    if (typeof fn === 'function') {
+      var r = fn(q);
+      if (r && r.answer) {
+        window.v2220Speak(r.answer);
+        setTimeout(function() { patchModalHeader(); cleanStep2AndDates(); enhancePeopleCaptionUI(); }, 180);
+        return;
+      }
+    }
+    window.v2220Speak('ओम शांति! आप "डेली चेक-इन खोलो", "NMBA सेवा रिपोर्ट खोलो", "वाहन दस्तावेज़" या "SOS" बोल सकते हैं।');
+  };
+
+  function boot() {
+    createChatCard();
+    patchModalHeader();
+    cleanStep2AndDates();
+    enhancePeopleCaptionUI();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+  setInterval(function() {
+    patchModalHeader();
+    cleanStep2AndDates();
+    enhancePeopleCaptionUI();
+  }, 900);
 })();
 </script>
 
