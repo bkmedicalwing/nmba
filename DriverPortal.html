@@ -152,7 +152,6 @@
 })();
 </script>
 
-
 <script id="v2084DirectMicGasBridge">
 (function() {
   if (window.google && window.google.script && window.google.script.run) return;
@@ -173,7 +172,9 @@
             if (res && res.ok === false && res.error) { if (onErr) onErr(new Error(res.error)); return; }
             var val = (res && Object.prototype.hasOwnProperty.call(res, "result")) ? res.result : res;
             if (onOk) onOk(val);
-          }).catch(function(err) { if (onErr) onErr(err); });
+          }).catch(function(err) {
+            if (onErr) onErr(err);
+          });
         };
       }
     });
@@ -183,6 +184,7 @@
   window.SEVA_DIRECT_MIC_MODE = "DRIVER_PORTAL";
 })();
 </script>
+
 <script id="v2080SafeStorageAndJson">
 // V21.5.0: Safe in-memory fallback for localStorage/sessionStorage (Incognito / strict WebView / restricted iframes)
 (function () {
@@ -915,7 +917,7 @@ window.v19Toast = function (msg) {
     var st = document.getElementById('sheetStatusText');
     st.textContent = 'Syncing vehicle list...';
     gasCall('publicFleet', [], function(list) {
-      FLEET = Array.isArray(list) ? list : (list && Array.isArray(list.vehicles) ? list.vehicles : (list && Array.isArray(list.fleet) ? list.fleet : []));
+      FLEET = list || [];
       fillVehicleDropdown(FLEET);
       st.textContent = '● Sheet Connected (' + FLEET.length + ' vehicles)';
     }, function(e) {
@@ -3966,7 +3968,7 @@ function makeQrMatrix(text) {
           var wl = document.getElementById('hdrWaGroupLink');
           if (wl && res.config.whatsappGroupUrl) wl.href = res.config.whatsappGroupUrl;
       }
-      if (res && Array.isArray(res.fleet)) {
+      if (res && res.fleet) {
         FLEET = res.fleet;
         if (typeof fillVehicleDropdown === 'function') fillVehicleDropdown(FLEET);
         if (st2) st2.textContent = '● Sheet Connected (' + FLEET.length + ' vehicles' + (res.cached ? ' • Cached' : '') + ')';
@@ -7593,7 +7595,7 @@ window.openCrewVehicleQrLandingV15 = function(regNo, sig) {
     var tour = info.activeTour;
     var tourHtml = tour
       ? '<div style="background:#f0fdfa;border:1.5px solid #0d9488;border-radius:10px;padding:10px;margin-bottom:10px;font-size:12px;">' +
-          '<strong>🧭 Active Seva Tour:</strong> ' + esc(tour.campaign || 'NMBA') + ' • ' + esc(tour.centreName) + ' (PAD ' + esc(tour.centrePad) + ')' +
+          '<strong>🧭 Active Seva Tour Auto-Loaded:</strong> ' + esc(tour.campaign) + ' • ' + esc(tour.centreName) + ' (PAD ' + esc(tour.centrePad) + ')' +
           (tour.centreDidi ? ('<br><span>Didi: ' + esc(tour.centreDidi) + '</span>') : '') +
         '</div>'
       : '<div class="notice" style="margin-bottom:10px;">Vehicle <strong>' + esc(lockReg) + '</strong> auto-locked (no vehicle number entry needed).</div>';
@@ -22941,7 +22943,7 @@ html, body {
     bar.innerHTML =
       '<div style="font-weight:700;font-size:13px;color:#1e3a8a;margin-bottom:6px;">⚡ 1-Line Smart Auto-Fill (Zero Quota)</div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
-      '<input type="text" id="v2190SmartInput" placeholder="e.g. Town Hall Abu Raj NMBA programme, 250 attended, 200 pledged, Chief Guest BK Sharma" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #93c5fd;border-radius:8px;font-size:12px;" />' +
+      '<input type="text" id="v2190SmartInput" placeholder="e.g. Aaj Modern College Abu Road mein NMBA programme hua, 250 log aaye, 200 ne shapath li, main guest BK Sharma" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #93c5fd;border-radius:8px;font-size:12px;" />' +
       '<button type="button" id="v2190SmartApply" style="padding:8px 12px;border:none;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:700;font-size:12px;cursor:pointer;">Auto-Fill</button>' +
       '</div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
@@ -23092,2223 +23094,329 @@ html, body {
     margin: 6px 0 !important;
   }
 </style>
-
-<style id="sevaUnifiedCanonicalCssV221">
-/* ============================================================================
- * SevaSetu 360 — V22.1.0 Canonical Unified Design System & Responsive Polish
- * Embedded byte-for-byte identically in DriverApp.html & FleetMap.html
- * ============================================================================ */
-
-:root {
-  --ss-teal-900: #06353a;
-  --ss-teal-800: #0b4f56;
-  --ss-teal-700: #0f766e;
-  --ss-teal-600: #0d9488;
-  --ss-teal-50:  #f0fdfa;
-  --ss-gold-600: #b8860b;
-  --ss-gold-500: #d4af37;
-  --ss-gold-100: #fef9c3;
-  --ss-ink:      #0f172a;
-  --ss-muted:    #475569;
-  --ss-border:   #cbd5e1;
-  --ss-bg:       #f8fafc;
-  --ss-card:     #ffffff;
-  --ss-danger:   #b91c1c;
-  --ss-success:  #15803d;
-  --ss-radius:   14px;
-  --ss-shadow:   0 20px 55px rgba(15, 23, 42, 0.28);
-}
-
-/* Global safe box-sizing & zero horizontal scroll */
-html, body {
-  max-width: 100vw;
-  overflow-x: hidden !important;
-}
-
-/* Safe bottom padding so floating mic never covers bottom CTA / WhatsApp button */
-body {
-  padding-bottom: 88px !important;
-}
-
-/* Keep crisp pill headers from awkwardly wrapping */
-.brand-badge,
-.hdr-pill,
-.hero-kicker,
-[class*="subtitle-pill"] {
-  white-space: nowrap !important;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
-
-/* Global minimum 44px touch targets on mobile */
-@media (max-width: 640px) {
-  button:not(.leaflet-control-zoom-in):not(.leaflet-control-zoom-out),
-  [role="button"],
-  .btn,
-  select,
-  input[type="text"],
-  input[type="number"],
-  input[type="password"],
-  input[type="tel"],
-  input[type="email"],
-  input[type="date"],
-  input[type="search"] {
-    min-height: 44px !important;
-    font-size: 15px;
-  }
-  .btn-xs,
-  .v221-chip-sm {
-    min-height: 44px !important;
-    padding: 8px 12px !important;
-  }
-  .hdr-actions,
-  .hero-btns,
-  .top-actions {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-  .hdr-actions > *,
-  .hero-btns > * {
-    width: 100% !important;
-    justify-content: center !important;
-    text-align: center !important;
-  }
-  /* Make lone odd final button span cleanly across 2 columns */
-  .hdr-actions > *:last-child:nth-child(odd),
-  .hero-btns > *:last-child:nth-child(odd) {
-    grid-column: 1 / -1 !important;
-  }
-  /* Single-line crisp toggle pills */
-  #v221LoginRoleTabs button,
-  .role-switch button,
-  .ss-camp-row button {
-    white-space: nowrap !important;
-    font-size: 13px !important;
-    padding: 10px 6px !important;
-  }
-}
-
-/* Fix ugly legacy #extraModal close button */
-#extraModalClose,
-.v221-close-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  min-height: 44px !important;
-  min-width: 44px !important;
-  padding: 0 14px !important;
-  border-radius: 999px !important;
-  border: 1px solid #cbd5e1 !important;
-  background: #f1f5f9 !important;
-  color: #0f172a !important;
-  font-weight: 700 !important;
-  font-size: 13px !important;
-  line-height: 1 !important;
-  cursor: pointer !important;
-  white-space: nowrap !important;
-  box-shadow: none !important;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-#extraModalClose:hover,
-.v221-close-btn:hover {
-  background: #e2e8f0 !important;
-  border-color: #94a3b8 !important;
-}
-
-/* Suppress oversized native dropdown arrows on custom selects */
-select {
-  background-color: #fff;
-}
-
-/* ============================================================================
- * Canonical Modal Backdrop & Card (shared by Report, Magazine, Selfie)
- * ============================================================================ */
-.v221-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483200;
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 16px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.v221-modal {
-  width: 100%;
-  max-width: 820px;
-  background: var(--ss-card);
-  border-radius: 18px;
-  box-shadow: var(--ss-shadow);
-  overflow: hidden;
-  margin: auto 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
-  color: var(--ss-ink);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-.v221-modal.v221-wide {
-  max-width: 960px;
-}
-.v221-hdr {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 18px;
-  background: linear-gradient(135deg, var(--ss-teal-900) 0%, var(--ss-teal-800) 65%, var(--ss-teal-700) 100%);
-  color: #fff;
-  border-bottom: 3px solid var(--ss-gold-500);
-}
-.v221-hdr h2 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.25;
-  color: #fff;
-}
-.v221-hdr-sub {
-  font-size: 11.5px;
-  color: #fef08a;
-  font-weight: 600;
-  margin-top: 2px;
-}
-.v221-hdr .v221-close-btn {
-  background: rgba(255, 255, 255, 0.16) !important;
-  color: #fff !important;
-  border: 1px solid rgba(255, 255, 255, 0.32) !important;
-}
-.v221-hdr .v221-close-btn:hover {
-  background: rgba(255, 255, 255, 0.28) !important;
-}
-.v221-body {
-  padding: 18px;
-  background: var(--ss-bg);
-}
-.v221-card {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 14px;
-  margin-bottom: 14px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-}
-.v221-sec-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--ss-teal-800);
-  margin: 0 0 10px 0;
-}
-.v221-step-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--ss-teal-50);
-  border: 1px solid var(--ss-teal-600);
-  color: var(--ss-teal-800);
-  font-size: 11px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.v221-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.v221-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-.v221-grid-5 {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-}
-@media (max-width: 640px) {
-  .v221-backdrop {
-    padding: 0;
-    align-items: flex-end;
-  }
-  .v221-modal {
-    border-radius: 18px 18px 0 0;
-    max-height: 96vh;
-    overflow-y: auto;
-  }
-  .v221-body {
-    padding: 12px;
-  }
-  .v221-grid-2 {
-    grid-template-columns: 1fr;
-  }
-  .v221-grid-3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .v221-grid-5 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.v221-lbl {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  color: #334155;
-  margin-bottom: 4px;
-}
-.v221-inp,
-.v221-sel,
-.v221-ta {
-  width: 100%;
-  box-sizing: border-box;
-  min-height: 44px;
-  padding: 9px 12px;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 10px;
-  background: #fff;
-  color: var(--ss-ink);
-  font-size: 14px;
-  font-family: inherit;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-.v221-ta {
-  min-height: 76px;
-  resize: vertical;
-}
-.v221-inp:focus,
-.v221-sel:focus,
-.v221-ta:focus {
-  outline: none;
-  border-color: var(--ss-teal-600);
-  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
-}
-
-/* Campaign Segmented Pills (never wrap or clip SUKHAM100!) */
-.v221-camp-row {
-  display: grid;
-  grid-template-columns: 0.85fr 1.4fr 0.95fr;
-  gap: 6px;
-}
-.v221-camp-btn {
-  min-height: 44px;
-  padding: 8px 4px;
-  border-radius: 10px;
-  border: 1.5px solid #cbd5e1;
-  background: #fff;
-  color: #334155;
-  font-size: 12px;
-  font-weight: 800;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.v221-camp-btn.active {
-  background: var(--ss-teal-800);
-  border-color: var(--ss-teal-800);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(11, 79, 86, 0.24);
-}
-
-/* Unified Buttons */
-.v221-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 9px 14px;
-  border-radius: 10px;
-  border: 1.5px solid transparent;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: opacity 0.15s ease, transform 0.08s ease;
-}
-.v221-btn:active { transform: scale(0.98); }
-.v221-btn-primary { background: var(--ss-teal-800); color: #fff; }
-.v221-btn-gold { background: var(--ss-gold-500); color: var(--ss-ink); }
-.v221-btn-wa { background: #16a34a; color: #fff; }
-.v221-btn-outline { background: #fff; color: var(--ss-teal-800); border-color: #cbd5e1; }
-.v221-btn-danger-outline { background: #fff; color: var(--ss-danger); border-color: #fecaca; }
-
-/* Explicit Draft Restore Banner */
-.v221-draft-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  background: #fefce8;
-  border: 1.5px solid #facc15;
-  border-radius: 12px;
-  padding: 10px 12px;
-  margin-bottom: 12px;
-  font-size: 12.5px;
-  color: #713f12;
-  font-weight: 600;
-}
-
-/* 5-Photo Guided Sequence Circular Thumbnails */
-.v221-photo-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 6px;
-  padding: 10px 6px;
-  border-radius: 12px;
-  border: 1.5px solid #e2e8f0;
-  background: #f8fafc;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-.v221-photo-slot.active {
-  border-color: var(--ss-gold-500);
-  background: #fffbeb;
-  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.22);
-}
-.v221-photo-slot.done {
-  border-color: var(--ss-teal-600);
-  background: var(--ss-teal-50);
-}
-.v221-photo-slot.skipped {
-  border-style: dashed;
-  border-color: #94a3b8;
-  opacity: 0.72;
-}
-.v221-thumb-ring {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  border: 2.5px solid #cbd5e1;
-  background: #e2e8f0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  font-size: 20px;
-  cursor: pointer;
-}
-.v221-photo-slot.active .v221-thumb-ring {
-  border-color: var(--ss-gold-500);
-}
-.v221-photo-slot.done .v221-thumb-ring {
-  border-color: var(--ss-teal-700);
-}
-.v221-thumb-ring img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.v221-slot-lbl {
-  font-size: 11px;
-  font-weight: 800;
-  color: #1e293b;
-  line-height: 1.2;
-}
-.v221-slot-num {
-  font-size: 10px;
-  font-weight: 700;
-  color: #64748b;
-}
-.v221-slot-actions {
-  display: flex;
-  gap: 4px;
-  width: 100%;
-}
-.v221-slot-actions button {
-  flex: 1;
-  min-height: 36px !important;
-  padding: 4px 6px !important;
-  font-size: 10.5px !important;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background: #fff;
-  color: #334155;
-  font-weight: 700;
-  cursor: pointer;
-}
-@media (max-width: 640px) {
-  .v221-slot-actions button {
-    min-height: 44px !important;
-    font-size: 11px !important;
-  }
-}
-
-/* Date Display Pill (dd.mm.yyyy strict visual format) */
-.v221-date-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.v221-date-pill {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 10px;
-  background: #fff;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ss-ink);
-  cursor: pointer;
-}
-.v221-date-native {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-}
-
-/* Compact accordion for Official Descriptive Tags (replaces giant repeated tag wall) */
-.v221-accordion {
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  background: #f8fafc;
-  overflow: hidden;
-}
-.v221-accordion summary {
-  padding: 10px 12px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #334155;
-  cursor: pointer;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  list-style: none;
-}
-.v221-accordion summary::-webkit-details-marker { display: none; }
-.v221-tag-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 0 12px 12px;
-}
-.v221-tag-chip {
-  min-height: 36px;
-  padding: 6px 11px;
-  border-radius: 999px;
-  border: 1px solid #cbd5e1;
-  background: #fff;
-  color: #334155;
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.v221-tag-chip.selected {
-  background: var(--ss-teal-800);
-  color: #fff;
-  border-color: var(--ss-teal-800);
-}
-@media (max-width: 640px) {
-  .v221-tag-chip { min-height: 44px; }
-}
-
-/* Attribution footer (5 official partners + 10 mandatory hashtags) */
-.v221-attrib-box {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 11px;
-  line-height: 1.5;
-  color: #475569;
-  margin-top: 10px;
-}
-.v221-attrib-box strong { color: #0b4f56; }
-
-/* Minimal Gemini/ChatGPT-style Seva Sahayak Floating Sheet */
-#voicePanel.v221-sahayak {
-  position: fixed !important;
-  right: 16px !important;
-  bottom: 78px !important;
-  left: auto !important;
-  width: min(390px, calc(100vw - 24px)) !important;
-  max-height: min(460px, 68vh) !important;
-  border-radius: 20px !important;
-  background: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.24) !important;
-  padding: 0 !important;
-  display: none !important;
-  flex-direction: column !important;
-  overflow: hidden !important;
-  z-index: 2147483150 !important;
-}
-#voicePanel.v221-sahayak.open {
-  display: flex !important;
-}
-#voicePanel.v221-sahayak > :not(.v221-vp-hdr):not(.v221-vp-msgs):not(.v221-vp-input-bar):not(.v221-vp-footer) {
-  display: none !important;
-}
-/* Ensure canonical modal never shifts right when legacy rules restrict body width */
-html body > .v221-backdrop {
-  margin: 0 !important;
-}
-.v221-vp-hdr {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 11px 14px;
-  background: linear-gradient(135deg, #0b4f56, #0f766e);
-  color: #fff;
-}
-.v221-vp-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 800;
-}
-.v221-vp-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #4ade80;
-}
-.v221-vp-dot.listening {
-  background: #f87171;
-  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.35);
-}
-.v221-vp-msgs {
-  flex: 1;
-  overflow-y: auto;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: #f8fafc;
-  min-height: 120px;
-  max-height: 250px;
-}
-.v221-msg {
-  max-width: 88%;
-  padding: 9px 12px;
-  border-radius: 14px;
-  font-size: 13px;
-  line-height: 1.45;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-.v221-msg-bot {
-  align-self: flex-start;
-  background: #fff;
-  color: #0f172a;
-  border: 1px solid #e2e8f0;
-  border-bottom-left-radius: 4px;
-}
-.v221-msg-user {
-  align-self: flex-end;
-  background: #0b4f56;
-  color: #fff;
-  border-bottom-right-radius: 4px;
-}
-.v221-vp-input-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 10px 8px;
-  background: #fff;
-  border-top: 1px solid #e2e8f0;
-}
-.v221-vp-input {
-  flex: 1;
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1.5px solid #cbd5e1;
-  background: #f8fafc;
-  font-size: 13.5px;
-  color: #0f172a;
-  outline: none;
-}
-.v221-vp-input:focus {
-  border-color: #0d9488;
-  background: #fff;
-}
-.v221-vp-icon-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid #cbd5e1;
-  background: #f1f5f9;
-  color: #0f172a;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.v221-vp-icon-btn.primary {
-  background: #0b4f56;
-  border-color: #0b4f56;
-  color: #fff;
-}
-.v221-vp-icon-btn.listening {
-  background: #dc2626;
-  border-color: #dc2626;
-  color: #fff;
-}
-.v221-vp-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 6px 12px 10px;
-  background: #fff;
-  font-size: 11px;
-  color: #64748b;
-}
-
-/* Selfie Point balanced 2x3 action grid fix */
-#v183SelfieModal .v183-btn-grid,
-.v221-selfie-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 8px !important;
-}
-#v183SelfieModal .v183-btn-grid button,
-.v221-selfie-grid button {
-  width: 100% !important;
-  min-height: 44px !important;
-  justify-content: center !important;
-}
-
-/* Hide redundant/legacy duplicate floating bars */
-#v2084VoiceBar,
-#v2181FloatingEchoBar,
-.v202-iframe-banner,
-#v202UnifiedReportModal {
-  display: none !important;
-}
-
-/* Clean Magazine Preview */
-.v221-mag-paper {
-  background: #fff;
-  border: 1px solid #cbd5e1;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
-}
-.v221-mag-hero {
-  background: linear-gradient(135deg, #0b4f56 0%, #0f766e 55%, #881337 100%);
-  color: #fff;
-  padding: 22px 24px;
-  border-bottom: 4px solid #d4af37;
-}
-.v221-mag-kpis {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 16px;
-}
-@media (max-width: 640px) {
-  .v221-mag-kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.v221-mag-kpi {
-  border-radius: 10px;
-  padding: 10px 8px;
-  text-align: center;
-  border: 1.5px solid #e2e8f0;
-  background: #f8fafc;
-}
-.v221-mag-photos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 16px;
-}
-.v221-mag-photos .v221-mag-ph-card:nth-child(1) {
-  grid-column: span 2;
-}
-@media (max-width: 640px) {
-  .v221-mag-photos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .v221-mag-photos .v221-mag-ph-card:nth-child(1) {
-    grid-column: 1 / -1;
-  }
-}
-.v221-mag-ph-card {
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1.5px solid #d4af37;
-  background: #f8fafc;
-}
-.v221-mag-ph-card img {
-  width: 100%;
-  height: 150px;
-  object-fit: cover;
-  display: block;
-}
-.v221-mag-ph-empty {
-  height: 140px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  color: #64748b;
-  font-size: 11.5px;
-  font-weight: 700;
-  border: 1.5px dashed #94a3b8;
-  border-radius: 10px;
-  background: #f8fafc;
-}
-/* Force clean white print rendering */
-@media print {
-  body { background: #fff !important; padding-bottom: 0 !important; }
-  .v221-no-print, #voicePanel, .v221-vp-fab { display: none !important; }
-}
-
-</style>
-<script id="sevaUnifiedCanonicalV221">
-/* ============================================================================
- * SevaSetu 360 — V22.1.0 Canonical Unified Shared Runtime
- * Byte-for-byte IDENTICAL in DriverApp.html & FleetMap.html
- * Unifies: 1-Step Seva Report | Magazine Report | Selfie Point | Seva Sahayak
- * Standing Rules: Abu Raj | dd.mm.yyyy | Manual wa.me | 5 Partners | 10 Tags
- * Verify URL (prod flag OFF): https://services.bkmedicalwing.org/sevasetu/verify/
- * ============================================================================ */
-(function () {
-  'use strict';
-  if (window.__SEVA_UNIFIED_V221_LOADED__) return;
-  window.__SEVA_UNIFIED_V221_LOADED__ = true;
-  window.SEVA_UNIFIED_VERSION = 'V22.1.0';
-  window.SEVA_VERIFY_BASE_URL = 'https://services.bkmedicalwing.org/sevasetu/verify/';
-  window.SEVA_VERIFY_PROD_FLAG = false;
-
-  var OFFICIAL_PARTNERS = 'MY Bharat • NMBA • NCB (Mission SPANDAN) • CBN • Medical Wing, RERF (Brahma Kumaris)';
-  var OFFICIAL_HASHTAGS = '#NashaMuktYuva #ViksitBharat #SUKHAM100 #NMBA #MYBharat #MissionSPANDAN #NCB #CBN #BKMedicalWing #BrahmaKumaris';
-  var DRAFT_KEY = 's360_v221_report_draft';
-  var PHOTO_SLOTS = [
-    { key: 'stage',      num: '1/5', en: 'Stage',       hi: 'मंच (स्टेज)',        icon: '🎤', capEn: 'Main stage & banner view',           capHi: 'मुख्य मंच एवं कार्यक्रम बैनर' },
-    { key: 'speaker',    num: '2/5', en: 'Speaker',     hi: 'वक्ता (स्पीकर)',      icon: '🗣️', capEn: 'Keynote speaker addressing audience', capHi: 'मुख्य वक्ता का प्रेरणादायी उद्बोधन' },
-    { key: 'children1',  num: '3/5', en: 'Children #1', hi: 'बच्चे #1',            icon: '👧', capEn: 'Students participating in session',   capHi: 'सत्र में उत्साहित विद्यार्थी (1)' },
-    { key: 'children2',  num: '4/5', en: 'Children #2', hi: 'बच्चे #2',            icon: '🙌', capEn: 'Youth taking de-addiction pledge',    capHi: 'नशा मुक्त जीवन की शपथ लेते युवा (2)' },
-    { key: 'chiefguest', num: '5/5', en: 'Chief Guest', hi: 'मुख्य अतिथि',         icon: '🎖️', capEn: 'Chief guest & dignitaries memento',   capHi: 'मुख्य अतिथि एवं विशिष्ट सम्मान' }
-  ];
-  var OFFICIAL_TAGS = [
-    'Youth', 'Children', 'School Students', 'College Students', 'University Students',
-    'Women', 'Senior Citizens', 'Community Members', 'Rural Outreach', 'Urban Drive',
-    'Police / Forces', 'Teachers / Staff', 'Addiction-Free Pledge', 'Rajyoga Meditation',
-    'Stress Management', 'Counselling Support', 'Cultural Performance', 'Awareness Rally'
-  ];
-
-  /* ---- Core Helpers ---- */
-  function esc(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-  function pad2(n) { return (n < 10 ? '0' : '') + n; }
-  function getLang() {
-    try {
-      var l = localStorage.getItem('nmba_lang') || localStorage.getItem('lang') || window.CUR_LANG || document.documentElement.lang || 'en';
-      return /^hi/i.test(String(l)) ? 'hi' : 'en';
-    } catch (_e) { return 'en'; }
-  }
-  function t(en, hi) { return getLang() === 'hi' ? hi : en; }
-  function sanitizePlace(s) { return String(s || '').replace(/Mount\s+Abu/gi, 'Abu Raj'); }
-
-  function formatDMY(val) {
-    if (!val) {
-      var now = new Date();
-      return pad2(now.getDate()) + '.' + pad2(now.getMonth() + 1) + '.' + now.getFullYear();
-    }
-    var s = String(val).trim();
-    var mIso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (mIso) return mIso[3] + '.' + mIso[2] + '.' + mIso[1];
-    var mDmy = s.match(/^(\d{1,2})[.\-\/](\d{1,2})[.\-\/](\d{4})$/);
-    if (mDmy) return pad2(+mDmy[1]) + '.' + pad2(+mDmy[2]) + '.' + mDmy[3];
-    var dt = new Date(s);
-    if (!isNaN(dt.getTime())) return pad2(dt.getDate()) + '.' + pad2(dt.getMonth() + 1) + '.' + dt.getFullYear();
-    return s;
-  }
-  function dmyToIso(dmy) {
-    var m = String(dmy || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
-    if (m) return m[3] + '-' + pad2(+m[2]) + '-' + pad2(+m[1]);
-    var m2 = String(dmy || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (m2) return m2[1] + '-' + m2[2] + '-' + m2[3];
-    var d = new Date();
-    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-  }
-  window.ssFormatDMY = formatDMY;
-
-  function toast(msg) {
-    var tEl = document.getElementById('v221Toast');
-    if (!tEl) {
-      tEl = document.createElement('div');
-      tEl.id = 'v221Toast';
-      tEl.style.cssText = 'position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:2147483640;background:#0b4f56;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.28);max-width:90vw;text-align:center;transition:opacity .2s;';
-      document.body.appendChild(tEl);
-    }
-    tEl.textContent = msg;
-    tEl.style.opacity = '1';
-    clearTimeout(tEl._tm);
-    tEl._tm = setTimeout(function () { tEl.style.opacity = '0'; }, 2800);
-  }
-
-  function safeLsGet(k) { try { return localStorage.getItem(k); } catch (_e) { return null; } }
-  function safeLsSet(k, v) { try { localStorage.setItem(k, v); } catch (_e) { /* storage unavailable */ } }
-  function safeLsDel(k) { try { localStorage.removeItem(k); } catch (_e) { /* storage unavailable */ } }
-
-  /* Auto-close voice panel whenever ANY modal opens */
-  function hideVoiceDock() {
-    var vp = document.getElementById('voicePanel');
-    if (vp) vp.classList.remove('open');
-  }
-
-  /* Sanitize visible ISO dates (YYYY-MM-DD) & Mount Abu inside any container */
-  function sanitizeDisplayedDates(root) {
-    if (!root) return;
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-    var node;
-    while ((node = walker.nextNode())) {
-      var p = node.parentNode;
-      if (!p || /^(SCRIPT|STYLE|INPUT|TEXTAREA|SELECT|OPTION)$/i.test(p.tagName)) continue;
-      var v = node.nodeValue || '';
-      if (/\b(19|20)\d{2}-\d{2}-\d{2}\b/.test(v) || /Mount\s+Abu/i.test(v)) {
-        node.nodeValue = v
-          .replace(/\b((?:19|20)\d{2})-(\d{2})-(\d{2})\b/g, '$3.$2.$1')
-          .replace(/Mount\s+Abu/gi, 'Abu Raj');
-      }
-    }
-  }
-
-  /* Strip blank legacy modals cleanly */
-  function closeLegacyOverlays() {
-    var em = document.getElementById('extraModal');
-    if (em) em.style.display = 'none';
-    ['v202UnifiedReportModal', 'v2090MagOverlay', 'v221ReportBackdrop', 'v221MagBackdrop'].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.remove();
-    });
-  }
-
-  /* Safe backend RPC wrapper respecting FleetMap allowlist */
-  function callBackend(fn, args, onOk, onErr) {
-    var isFleetMap = (typeof window.nmbaMapSyncSheet === 'function' || window.SEVA_DIRECT_MIC_MODE === 'FLEET_MAP');
-    if (isFleetMap && (fn === 'logClientErrorV17' || fn === 'listSystemErrorsV17' || fn === 'resolveSystemErrorV17')) {
-      if (fn === 'logClientErrorV17') { if (onOk) onOk({ ok: true, localOnly: true }); return; }
-      if (onErr) onErr(new Error('System_Error_Log is restricted to SUPER_ADMIN in DriverPortal.'));
-      return;
-    }
-    if (typeof window.gasCall === 'function') {
-      try { window.gasCall(fn, args || [], onOk || function () {}, onErr || function () {}); } catch (e) { if (onErr) onErr(e); }
-    } else if (window.google && window.google.script && window.google.script.run) {
-      var r = window.google.script.run.withSuccessHandler(onOk || function () {}).withFailureHandler(onErr || function () {});
-      if (typeof r[fn] === 'function') r[fn].apply(r, args || []);
-    } else if (onErr) {
-      onErr(new Error('Offline mode'));
-    }
-  }
-
-  /* Gather active vehicle regNo safely without stale defaults */
-  function getActiveRegNo(argReg) {
-    if (argReg && !/^(NMBA|SUKHAM100|GENERAL|YUVA_RAKSHA)$/i.test(String(argReg).trim())) return String(argReg).trim();
-    try {
-      if (window.driverSession && window.driverSession.regNo) return String(window.driverSession.regNo);
-      if (window.currentVehicle && window.currentVehicle.regNo) return String(window.currentVehicle.regNo);
-      if (window.selectedVehicle && window.selectedVehicle.regNo) return String(window.selectedVehicle.regNo);
-    } catch (_e) { /* none */ }
-    return '';
-  }
-
-  function getActiveVehicleObj() {
-    var reg = getActiveRegNo('');
-    var lists = [window.FLEET, window.vehicles, window.ALL_VEHICLES];
-    for (var i = 0; i < lists.length; i++) {
-      var arr = lists[i];
-      if (!Array.isArray(arr)) continue;
-      if (reg) {
-        var found = arr.find(function (v) { return v && String(v.regNo || '').toUpperCase() === reg.toUpperCase(); });
-        if (found) return found;
-      }
-      if (arr.length === 1) return arr[0];
-    }
-    if (window.currentVehicle && window.currentVehicle.regNo) return window.currentVehicle;
-    if (window.driverSession && window.driverSession.vehicle) return window.driverSession.vehicle;
-    return null;
-  }
-
-  /* ==========================================================================
-   * 1. CANONICAL 1-STEP SEVA REPORT (ALWAYS BLANK + EXPLICIT RESTORE DRAFT)
-   * ========================================================================== */
-  function blankReportState(campaign, regNo) {
-    return {
-      campaign: campaign || 'NMBA',
-      regNo: regNo || '',
-      dateDMY: formatDMY(),
-      gps: '',
-      padNo: '',
-      centreName: '',
-      venue: '',
-      title: '',
-      city: '',
-      state: '',
-      activityName: '',
-      sukhamWeek: '',
-      sukhamActivity: '',
-      male: '',
-      female: '',
-      youth: '',
-      children: '',
-      seniors: '',
-      pledges: '',
-      speakers: '',
-      chiefGuest: '',
-      highlights: '',
-      videoUrl: '',
-      videoFileName: '',
-      tags: [],
-      photos: [null, null, null, null, null], // { dataUrl, caption, skipped, fileName }
-      activeSlot: 0
-    };
-  }
-
-  var _reportState = blankReportState('NMBA', '');
-
-  function computeTotal(st) {
-    return (parseInt(st.male, 10) || 0) + (parseInt(st.female, 10) || 0) +
-           (parseInt(st.youth, 10) || 0) + (parseInt(st.children, 10) || 0) +
-           (parseInt(st.seniors, 10) || 0);
-  }
-
-  function renderPhotoSequenceHtml() {
-    var hi = getLang() === 'hi';
-    var nextSlot = _reportState.activeSlot;
-    return PHOTO_SLOTS.map(function (slot, i) {
-      var p = _reportState.photos[i];
-      var cls = 'v221-photo-slot';
-      if (p && p.dataUrl) cls += ' done';
-      else if (p && p.skipped) cls += ' skipped';
-      else if (i === nextSlot) cls += ' active';
-      var inner = (p && p.dataUrl)
-        ? '<img src="' + p.dataUrl + '" alt="' + esc(slot.en) + '" />'
-        : (p && p.skipped ? '⏭️' : slot.icon);
-      var lbl = hi ? slot.hi : slot.en;
-      var capVal = p && p.caption ? p.caption : '';
-      return '<div class="' + cls + '" data-slot="' + i + '">' +
-        '<div class="v221-slot-num">' + slot.num + '</div>' +
-        '<label class="v221-thumb-ring" title="' + esc(lbl) + '">' + inner +
-          '<input type="file" accept="image/*" style="display:none;" data-v221-photo-inp="' + i + '" />' +
-        '</label>' +
-        '<div class="v221-slot-lbl">' + esc(lbl) + '</div>' +
-        '<div class="v221-slot-actions">' +
-          '<button type="button" data-v221-skip="' + i + '">' + (p && p.skipped ? t('Undo', 'वापस') : t('Skip', 'छोड़ें')) + '</button>' +
-          ((p && p.dataUrl) ? '<button type="button" data-v221-del="' + i + '">✕</button>' : '') +
-        '</div>' +
-        ((p && p.dataUrl) ? '<input type="text" class="v221-inp" data-v221-cap="' + i + '" value="' + esc(capVal) + '" placeholder="' + esc(t('Caption...', 'कैप्शन...')) + '" style="min-height:32px;font-size:10.5px;padding:4px 6px;" />' : '') +
-      '</div>';
-    }).join('');
-  }
-
-  function saveDraft() {
-    try {
-      var copy = Object.assign({}, _reportState);
-      copy.photos = _reportState.photos.map(function (p) {
-        if (!p) return null;
-        return { dataUrl: p.dataUrl || '', caption: p.caption || '', skipped: !!p.skipped, fileName: p.fileName || '' };
-      });
-      safeLsSet(DRAFT_KEY, JSON.stringify({ savedAt: formatDMY(), data: copy }));
-      toast(t('Draft saved safely.', 'ड्राफ्ट सुरक्षित सहेजा गया।'));
-    } catch (_e) {
-      toast(t('Draft too large for local storage — photos stay in memory.', 'ड्राफ्ट बड़ा है — फ़ोटो वर्तमान सत्र में सुरक्षित हैं।'));
-    }
-  }
-
-  function readDraftMeta() {
-    var raw = safeLsGet(DRAFT_KEY);
-    if (!raw) return null;
-    try {
-      var parsed = JSON.parse(raw);
-      if (parsed && parsed.data && (parsed.data.venue || parsed.data.title || parsed.data.centreName || parsed.data.padNo || parsed.data.highlights)) {
-        return parsed;
-      }
-    } catch (_e) { /* invalid draft */ }
-    return null;
-  }
-
-  function bindReportEvents(bd) {
-    function syncInputsFromDom() {
-      var map = {
-        v221RepVenue: 'venue', v221RepTitle: 'title', v221RepCentre: 'centreName', v221RepPad: 'padNo',
-        v221RepCity: 'city', v221RepState: 'state', v221RepAct: 'activityName',
-        v221RepSukWeek: 'sukhamWeek', v221RepSukAct: 'sukhamActivity',
-        v221RepMale: 'male', v221RepFemale: 'female', v221RepYouth: 'youth',
-        v221RepChild: 'children', v221RepSen: 'seniors', v221RepPledges: 'pledges',
-        v221RepSpeakers: 'speakers', v221RepGuest: 'chiefGuest',
-        v221RepHigh: 'highlights', v221RepVideoUrl: 'videoUrl'
-      };
-      Object.keys(map).forEach(function (id) {
-        var el = bd.querySelector('#' + id);
-        if (el) _reportState[map[id]] = el.value;
-      });
-      var tot = bd.querySelector('#v221RepTotal');
-      if (tot) tot.textContent = String(computeTotal(_reportState));
-    }
-
-    function updateCampUi() {
-      var c = _reportState.campaign;
-      bd.querySelectorAll('.v221-camp-btn').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-camp') === c);
-      });
-      var nmbaRow = bd.querySelector('#v221NmbaRow');
-      var sukRow = bd.querySelector('#v221SukhamRow');
-      if (nmbaRow) nmbaRow.style.display = (c === 'SUKHAM100') ? 'none' : 'block';
-      if (sukRow) sukRow.style.display = (c === 'SUKHAM100') ? 'block' : 'none';
-    }
-
-    function refreshPhotos() {
-      var grid = bd.querySelector('#v221PhotoGrid');
-      if (!grid) return;
-      grid.innerHTML = renderPhotoSequenceHtml();
-      bindPhotoInputs();
-    }
-
-    function bindPhotoInputs() {
-      bd.querySelectorAll('[data-v221-photo-inp]').forEach(function (inp) {
-        inp.addEventListener('change', function () {
-          var idx = parseInt(inp.getAttribute('data-v221-photo-inp'), 10);
-          var f = inp.files && inp.files[0];
-          if (!f) return;
-          var rd = new FileReader();
-          rd.onload = function () {
-            var sl = PHOTO_SLOTS[idx];
-            _reportState.photos[idx] = {
-              dataUrl: String(rd.result || ''),
-              caption: (getLang() === 'hi' ? sl.capHi : sl.capEn) + (_reportState.venue ? ' — ' + _reportState.venue : ''),
-              skipped: false,
-              fileName: f.name
-            };
-            // Advance active slot to next unfilled
-            var next = _reportState.photos.findIndex(function (x, k) { return k > idx && !x; });
-            if (next === -1) next = _reportState.photos.findIndex(function (x) { return !x; });
-            _reportState.activeSlot = next >= 0 ? next : idx;
-            refreshPhotos();
-          };
-          rd.readAsDataURL(f);
-        });
-      });
-      bd.querySelectorAll('[data-v221-skip]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var idx = parseInt(btn.getAttribute('data-v221-skip'), 10);
-          var cur = _reportState.photos[idx];
-          if (cur && cur.skipped) _reportState.photos[idx] = null;
-          else _reportState.photos[idx] = { dataUrl: '', caption: '', skipped: true, fileName: '' };
-          var next = _reportState.photos.findIndex(function (x, k) { return k > idx && !x; });
-          _reportState.activeSlot = next >= 0 ? next : idx;
-          refreshPhotos();
-        });
-      });
-      bd.querySelectorAll('[data-v221-del]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var idx = parseInt(btn.getAttribute('data-v221-del'), 10);
-          _reportState.photos[idx] = null;
-          _reportState.activeSlot = idx;
-          refreshPhotos();
-        });
-      });
-      bd.querySelectorAll('[data-v221-cap]').forEach(function (inp) {
-        inp.addEventListener('input', function () {
-          var idx = parseInt(inp.getAttribute('data-v221-cap'), 10);
-          if (_reportState.photos[idx]) _reportState.photos[idx].caption = inp.value;
-        });
-      });
-    }
-
-    bd.addEventListener('input', syncInputsFromDom);
-    bd.addEventListener('change', syncInputsFromDom);
-
-    bd.querySelectorAll('.v221-camp-btn').forEach(function (b) {
-      b.addEventListener('click', function () {
-        _reportState.campaign = b.getAttribute('data-camp');
-        updateCampUi();
-      });
-    });
-
-    var dateNat = bd.querySelector('#v221RepDateNative');
-    var dateTxt = bd.querySelector('#v221RepDateTxt');
-    if (dateNat && dateTxt) {
-      dateNat.addEventListener('change', function () {
-        _reportState.dateDMY = formatDMY(dateNat.value);
-        dateTxt.textContent = _reportState.dateDMY;
-      });
-    }
-
-    var gpsBtn = bd.querySelector('#v221RepGpsBtn');
-    if (gpsBtn) {
-      gpsBtn.addEventListener('click', function () {
-        var out = bd.querySelector('#v221RepGpsOut');
-        if (!navigator.geolocation) {
-          if (out) out.textContent = t('GPS unavailable — continue manually.', 'GPS उपलब्ध नहीं — मैन्युअल जारी रखें।');
-          return;
-        }
-        if (out) out.textContent = t('Capturing GPS...', 'GPS प्राप्त हो रहा है...');
-        navigator.geolocation.getCurrentPosition(function (pos) {
-          _reportState.gps = pos.coords.latitude.toFixed(5) + ', ' + pos.coords.longitude.toFixed(5);
-          if (out) out.textContent = '📍 ' + _reportState.gps;
-        }, function () {
-          if (out) out.textContent = t('GPS skipped (optional).', 'GPS छोड़ा गया (वैकल्पिक)।');
-        }, { timeout: 6000 });
-      });
-    }
-
-    var padBtn = bd.querySelector('#v221RepPadSearchBtn');
-    if (padBtn) {
-      padBtn.addEventListener('click', function () {
-        var q = (bd.querySelector('#v221RepPad').value || '').trim();
-        var box = bd.querySelector('#v221RepPadResults');
-        if (q.length < 2) {
-          box.innerHTML = '<div style="font-size:12px;color:#b45309;padding:6px 0;">' + esc(t('Enter at least 2 digits to search centres.', 'कृपया कम से कम 2 अंक दर्ज करें।')) + '</div>';
-          return;
-        }
-        box.innerHTML = '<div style="font-size:12px;color:#64748b;padding:6px 0;">' + esc(t('Searching...', 'खोज जारी...')) + '</div>';
-        callBackend('searchCentres', [q], function (res) {
-          var list = Array.isArray(res) ? res : (res && Array.isArray(res.centres) ? res.centres : (res && Array.isArray(res.items) ? res.items : []));
-          list = list.slice(0, 5);
-          if (!list.length) {
-            box.innerHTML = '<div style="font-size:12px;color:#64748b;padding:6px 0;">' + esc(t('No centre found — type centre name manually.', 'कोई केंद्र नहीं मिला — नाम मैन्युअल लिखें।')) + '</div>';
-            return;
-          }
-          box.innerHTML = list.map(function (c, i) {
-            var nm = sanitizePlace(c.name || c.centreName || '');
-            var pd = c.padNo || c.centreId || '';
-            var ct = sanitizePlace(c.city || c.district || '');
-            return '<button type="button" class="v221-btn v221-btn-outline" data-pad-pick="' + i + '" style="width:100%;justify-content:flex-start;margin-top:4px;font-size:12px;white-space:normal;text-align:left;">' +
-              '🏛️ <b>' + esc(pd) + '</b> — ' + esc(nm) + (ct ? ' (' + esc(ct) + ')' : '') + '</button>';
-          }).join('');
-          box.querySelectorAll('[data-pad-pick]').forEach(function (pb) {
-            pb.addEventListener('click', function () {
-              var c = list[parseInt(pb.getAttribute('data-pad-pick'), 10)];
-              if (!c) return;
-              bd.querySelector('#v221RepPad').value = c.padNo || c.centreId || '';
-              bd.querySelector('#v221RepCentre').value = sanitizePlace(c.name || c.centreName || '');
-              if (c.city) bd.querySelector('#v221RepCity').value = sanitizePlace(c.city);
-              if (c.state) bd.querySelector('#v221RepState').value = c.state;
-              syncInputsFromDom();
-              box.innerHTML = '';
-              toast(t('Centre selected.', 'केंद्र चयनित।'));
-            });
-          });
-        }, function () {
-          box.innerHTML = '<div style="font-size:12px;color:#64748b;padding:6px 0;">' + esc(t('Offline search — type centre name manually.', 'ऑफ़लाइन — केंद्र का नाम मैन्युअल लिखें।')) + '</div>';
-        });
-      });
-    }
-
-    var vidInp = bd.querySelector('#v221RepVideoFile');
-    if (vidInp) {
-      vidInp.addEventListener('change', function () {
-        var f = vidInp.files && vidInp.files[0];
-        var lbl = bd.querySelector('#v221RepVideoLbl');
-        if (f) {
-          _reportState.videoFileName = f.name;
-          if (lbl) lbl.textContent = '🎬 ' + f.name + ' (' + (f.size / (1024 * 1024)).toFixed(1) + ' MB)';
-        }
-      });
-    }
-
-    bd.querySelectorAll('[data-v221-tag]').forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        var tag = chip.getAttribute('data-v221-tag');
-        var idx = _reportState.tags.indexOf(tag);
-        if (idx >= 0) _reportState.tags.splice(idx, 1);
-        else _reportState.tags.push(tag);
-        chip.classList.toggle('selected', idx < 0);
-        var cnt = bd.querySelector('#v221TagCount');
-        if (cnt) cnt.textContent = _reportState.tags.length ? ('(' + _reportState.tags.length + ')') : '';
-      });
-    });
-
-    var autoCapBtn = bd.querySelector('#v221AutoCapAllBtn');
-    if (autoCapBtn) {
-      autoCapBtn.addEventListener('click', function () {
-        var venue = _reportState.venue || _reportState.centreName || 'Abu Raj';
-        _reportState.photos.forEach(function (p, i) {
-          if (p && p.dataUrl) {
-            var sl = PHOTO_SLOTS[i];
-            p.caption = (getLang() === 'hi' ? sl.capHi : sl.capEn) + ' — ' + venue + ' (' + _reportState.dateDMY + ')';
-          }
-        });
-        refreshPhotos();
-        toast(t('Auto-captions updated for uploaded photos.', 'सभी फ़ोटो के कैप्शन अपडेट हो गए।'));
-      });
-    }
-
-    var saveBtn = bd.querySelector('#v221SaveDraftBtn');
-    if (saveBtn) saveBtn.addEventListener('click', function () { syncInputsFromDom(); saveDraft(); });
-
-    var magBtn = bd.querySelector('#v221OpenMagBtn');
-    if (magBtn) magBtn.addEventListener('click', function () {
-      syncInputsFromDom();
-      window.SevaUnifiedMagazine.open(Object.assign({}, _reportState, { total: computeTotal(_reportState) }));
-    });
-
-    var waBtn = bd.querySelector('#v221ShareWaBtn');
-    if (waBtn) waBtn.addEventListener('click', function () {
-      syncInputsFromDom();
-      var tot = computeTotal(_reportState);
-      var msg = '*' + (_reportState.title || (_reportState.campaign + ' Seva Report')) + '*\n' +
-        '📅 ' + _reportState.dateDMY + '\n' +
-        (_reportState.venue ? ('📍 ' + sanitizePlace(_reportState.venue) + '\n') : '') +
-        (_reportState.centreName ? ('🏛️ ' + sanitizePlace(_reportState.centreName) + '\n') : '') +
-        '👥 ' + t('Beneficiaries', 'कुल लाभार्थी') + ': ' + tot +
-        (_reportState.pledges ? (' | ' + t('Pledges', 'शपथ') + ': ' + _reportState.pledges) : '') + '\n' +
-        (_reportState.highlights ? ('\n' + sanitizePlace(_reportState.highlights) + '\n') : '') +
-        '\n' + OFFICIAL_PARTNERS + '\n' + OFFICIAL_HASHTAGS;
-      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    });
-
-    var subBtn = bd.querySelector('#v221SubmitReportBtn');
-    if (subBtn) subBtn.addEventListener('click', function () {
-      syncInputsFromDom();
-      if (!_reportState.centreName.trim() || !_reportState.venue.trim()) {
-        toast(t('Please enter Venue and Centre Name.', 'कृपया स्थान और केंद्र का नाम दर्ज करें।'));
-        return;
-      }
-      var payload = Object.assign({}, _reportState, { totalBeneficiaries: computeTotal(_reportState) });
-      subBtn.disabled = true;
-      subBtn.textContent = t('Submitting...', 'जमा हो रहा है...');
-      callBackend('submitSevaSetuReportV15', [payload], function (res) {
-        subBtn.disabled = false;
-        subBtn.textContent = t('Submit Official Report', 'आधिकारिक रिपोर्ट जमा करें');
-        safeLsDel(DRAFT_KEY);
-        toast(t('Report submitted successfully.', 'रिपोर्ट सफलतापूर्वक जमा हो गई।'));
-      }, function () {
-        subBtn.disabled = false;
-        subBtn.textContent = t('Submit Official Report', 'आधिकारिक रिपोर्ट जमा करें');
-        saveDraft();
-        toast(t('Offline — saved as local draft for sync.', 'ऑफ़लाइन — स्थानीय ड्राफ्ट में सुरक्षित सहेजा गया।'));
-      });
-    });
-
-    var restoreBtn = bd.querySelector('#v221RestoreDraftBtn');
-    if (restoreBtn) restoreBtn.addEventListener('click', function () {
-      var dm = readDraftMeta();
-      if (!dm || !dm.data) return;
-      _reportState = Object.assign(blankReportState('NMBA', getActiveRegNo('')), dm.data);
-      openReportModal({ _skipBlankReset: true });
-      toast(t('Draft restored.', 'पुराना ड्राफ्ट वापस लोड हो गया।'));
-    });
-
-    var discardBtn = bd.querySelector('#v221DiscardDraftBtn');
-    if (discardBtn) discardBtn.addEventListener('click', function () {
-      safeLsDel(DRAFT_KEY);
-      var bn = bd.querySelector('#v221DraftBanner');
-      if (bn) bn.remove();
-      toast(t('Saved draft discarded.', 'पुराना ड्राफ्ट हटा दिया गया।'));
-    });
-
-    bindPhotoInputs();
-    updateCampUi();
-  }
-
-  function openReportModal(arg1, arg2) {
-    hideVoiceDock();
-    closeLegacyOverlays();
-    var opts = (arg1 && typeof arg1 === 'object' && arg1._skipBlankReset) ? arg1 : {};
-    if (!opts._skipBlankReset) {
-      var camp = 'NMBA', reg = '';
-      if (typeof arg1 === 'string' && /^(NMBA|SUKHAM100|GENERAL|YUVA_RAKSHA)$/i.test(arg1.trim())) {
-        camp = arg1.trim().toUpperCase() === 'GENERAL' ? 'General' : arg1.trim().toUpperCase();
-        reg = getActiveRegNo(arg2);
-      } else {
-        reg = getActiveRegNo(arg1);
-      }
-      _reportState = blankReportState(camp, reg);
-    }
-
-    var draft = (!opts._skipBlankReset) ? readDraftMeta() : null;
-    var st = _reportState;
-    var hi = getLang() === 'hi';
-
-    var bd = document.createElement('div');
-    bd.id = 'v221ReportBackdrop';
-    bd.className = 'v221-backdrop';
-    bd.setAttribute('role', 'dialog');
-    bd.setAttribute('aria-modal', 'true');
-    bd.innerHTML =
-      '<div class="v221-modal">' +
-        '<div class="v221-hdr">' +
-          '<div>' +
-            '<h2>📝 ' + esc(hi ? '1-स्टेप सेवा रिपोर्ट' : '1-Step Seva Report') + '</h2>' +
-            '<div class="v221-hdr-sub">' + esc(st.regNo ? ((hi ? 'वाहन: ' : 'Vehicle: ') + st.regNo) : (hi ? 'आधिकारिक एकीकृत प्रपत्र' : 'Unified Official Submission Form')) + '</div>' +
-          '</div>' +
-          '<button type="button" class="v221-close-btn" onclick="document.getElementById(\'v221ReportBackdrop\').remove()">✕ ' + esc(hi ? 'बंद करें' : 'Close') + '</button>' +
-        '</div>' +
-        '<div class="v221-body">' +
-          (draft ? (
-            '<div id="v221DraftBanner" class="v221-draft-banner">' +
-              '<span>💾 ' + esc(hi ? ('पिछला अधूरा ड्राफ्ट मिला (' + formatDMY(draft.savedAt) + ')') : ('Saved draft found (' + formatDMY(draft.savedAt) + ')')) + '</span>' +
-              '<div style="display:flex;gap:6px;">' +
-                '<button type="button" id="v221RestoreDraftBtn" class="v221-btn v221-btn-primary" style="min-height:36px;padding:6px 12px;font-size:12px;">' + esc(hi ? 'ड्राफ्ट वापस लाएँ' : 'Restore Draft') + '</button>' +
-                '<button type="button" id="v221DiscardDraftBtn" class="v221-btn v221-btn-outline" style="min-height:36px;padding:6px 12px;font-size:12px;">' + esc(hi ? 'हटाएँ' : 'Discard') + '</button>' +
-              '</div>' +
-            '</div>'
-          ) : '') +
-
-          /* STEP 1: Programme & Centre */
-          '<div class="v221-card">' +
-            '<div class="v221-sec-title"><span>' + esc(hi ? 'कार्यक्रम एवं केंद्र विवरण' : 'Programme & Centre Details') + '</span><span class="v221-step-badge">' + esc(hi ? 'चरण 1' : 'Step 1') + '</span></div>' +
-            '<div class="v221-grid-2" style="margin-bottom:10px;">' +
-              '<div>' +
-                '<label class="v221-lbl">' + esc(hi ? 'अभियान' : 'Campaign') + '</label>' +
-                '<div class="v221-camp-row">' +
-                  '<button type="button" class="v221-camp-btn" data-camp="NMBA">NMBA</button>' +
-                  '<button type="button" class="v221-camp-btn" data-camp="SUKHAM100">SUKHAM100</button>' +
-                  '<button type="button" class="v221-camp-btn" data-camp="General">' + esc(hi ? 'सामान्य' : 'General') + '</button>' +
-                '</div>' +
-              '</div>' +
-              '<div>' +
-                '<label class="v221-lbl">' + esc(hi ? 'तिथि एवं स्थान GPS' : 'Date & GPS') + '</label>' +
-                '<div class="v221-date-wrap">' +
-                  '<div class="v221-date-pill" style="position:relative;">' +
-                    '<span id="v221RepDateTxt">' + esc(st.dateDMY) + '</span><span>📅</span>' +
-                    '<input type="date" id="v221RepDateNative" class="v221-date-native" value="' + esc(dmyToIso(st.dateDMY)) + '" />' +
-                  '</div>' +
-                  '<button type="button" id="v221RepGpsBtn" class="v221-btn v221-btn-outline">📍 GPS</button>' +
-                '</div>' +
-                '<div id="v221RepGpsOut" style="font-size:11px;color:#0f766e;margin-top:3px;">' + esc(st.gps ? ('📍 ' + st.gps) : '') + '</div>' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="v221-grid-2" style="margin-bottom:10px;">' +
-              '<div>' +
-                '<label class="v221-lbl">' + esc(hi ? 'केंद्र PAD नंबर खोजें (न्यूनतम 2 अंक)' : 'Centre PAD Number Search (Min 2 Digits)') + '</label>' +
-                '<div style="display:flex;gap:6px;">' +
-                  '<input id="v221RepPad" class="v221-inp" value="' + esc(st.padNo) + '" placeholder="' + esc(hi ? 'जैसे: RJ001' : 'e.g. RJ001') + '" />' +
-                  '<button type="button" id="v221RepPadSearchBtn" class="v221-btn v221-btn-primary">🔍</button>' +
-                '</div>' +
-                '<div id="v221RepPadResults"></div>' +
-              '</div>' +
-              '<div>' +
-                '<label class="v221-lbl">' + esc(hi ? 'आयोजक BK केंद्र का नाम *' : 'Organizing BK Centre Name *') + '</label>' +
-                '<input id="v221RepCentre" class="v221-inp" value="' + esc(st.centreName) + '" placeholder="' + esc(hi ? 'केंद्र का नाम लिखें' : 'Enter BK Centre name') + '" />' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="v221-grid-2" style="margin-bottom:10px;">' +
-              '<div>' +
-                '<label class="v221-lbl">' + esc(hi ? 'कार्यक्रम स्थल (Venue) *' : 'Venue / Place *') + '</label>' +
-                '<input id="v221RepVenue" class="v221-inp" value="' + esc(st.venue) + '" placeholder="' + esc(hi ? 'जैसे: टाउन हॉल, आबू राज' : 'e.g. Town Hall, Abu Raj') + '" />' +
-              '</div>' +
-              '<div>' +
-                '<label class="v221-lbl">' + esc(hi ? 'कार्यक्रम शीर्षक' : 'Programme Title') + '</label>' +
-                '<input id="v221RepTitle" class="v221-inp" value="' + esc(st.title) + '" placeholder="' + esc(hi ? 'शीर्षक दर्ज करें' : 'Enter programme title') + '" />' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="v221-grid-2">' +
-              '<div><label class="v221-lbl">' + esc(hi ? 'शहर / जिला' : 'City / District') + '</label><input id="v221RepCity" class="v221-inp" value="' + esc(st.city) + '" placeholder="' + esc(hi ? 'शहर या जिला' : 'City or district') + '" /></div>' +
-              '<div><label class="v221-lbl">' + esc(hi ? 'राज्य' : 'State') + '</label><input id="v221RepState" class="v221-inp" value="' + esc(st.state) + '" placeholder="' + esc(hi ? 'राज्य का नाम' : 'State name') + '" /></div>' +
-            '</div>' +
-          '</div>' +
-
-          /* STEP 2: 5-Photo Guided Sequence + Video Upload */
-          '<div class="v221-card">' +
-            '<div class="v221-sec-title">' +
-              '<span>' + esc(hi ? '5-फ़ोटो गाइडेड क्रम एवं वीडियो' : '5-Photo Guided Sequence & Video') + '</span>' +
-              '<div style="display:flex;gap:6px;align-items:center;">' +
-                '<button type="button" id="v221AutoCapAllBtn" class="v221-btn v221-btn-outline" style="min-height:34px;padding:4px 10px;font-size:11.5px;">✨ ' + esc(hi ? 'ऑटो-कैप्शन' : 'Auto-Caption') + '</button>' +
-                '<span class="v221-step-badge">' + esc(hi ? 'चरण 2' : 'Step 2') + '</span>' +
-              '</div>' +
-            '</div>' +
-            '<div id="v221PhotoGrid" class="v221-grid-5">' + renderPhotoSequenceHtml() + '</div>' +
-            '<div class="v221-grid-2" style="margin-top:12px;">' +
-              '<div>' +
-                '<label class="v221-lbl">🎥 ' + esc(hi ? 'वीडियो अपलोड (वैकल्पिक)' : 'Video Upload (Optional)') + '</label>' +
-                '<label class="v221-btn v221-btn-outline" style="width:100%;justify-content:center;">' +
-                  '<span>' + esc(hi ? 'वीडियो चुनें' : 'Choose Video File') + '</span>' +
-                  '<input id="v221RepVideoFile" type="file" accept="video/*" style="display:none;" />' +
-                '</label>' +
-                '<div id="v221RepVideoLbl" style="font-size:11px;color:#0f766e;margin-top:3px;">' + esc(st.videoFileName ? ('🎬 ' + st.videoFileName) : '') + '</div>' +
-              '</div>' +
-              '<div>' +
-                '<label class="v221-lbl">🔗 ' + esc(hi ? 'YouTube / Drive वीडियो लिंक' : 'YouTube / Drive Video Link') + '</label>' +
-                '<input id="v221RepVideoUrl" class="v221-inp" value="' + esc(st.videoUrl) + '" placeholder="https://youtu.be/..." />' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-
-          /* STEP 3: Official NMBA / SUKHAM100 Fields */
-          '<div class="v221-card">' +
-            '<div class="v221-sec-title"><span>' + esc(hi ? 'आधिकारिक पोर्टल विवरण' : 'Official NMBA & SUKHAM100 Details') + '</span><span class="v221-step-badge">' + esc(hi ? 'चरण 3' : 'Step 3') + '</span></div>' +
-
-            '<div id="v221NmbaRow" style="margin-bottom:10px;">' +
-              '<label class="v221-lbl">' + esc(hi ? 'गतिविधि / कार्यक्रम प्रकार (NMBA)' : 'Activity / Event Type (NMBA)') + '</label>' +
-              '<select id="v221RepAct" class="v221-sel">' +
-                '<option value="">' + esc(hi ? '— चुनें —' : '— Select —') + '</option>' +
-                '<option value="Awareness Programme">Awareness Programme</option>' +
-                '<option value="Addiction-Free Pledge Drive">Addiction-Free Pledge Drive</option>' +
-                '<option value="Awareness Rally">Awareness Rally</option>' +
-                '<option value="College / Youth Awareness Programme">College / Youth Awareness Programme</option>' +
-                '<option value="School Awareness Programme">School Awareness Programme</option>' +
-                '<option value="Rajyoga Meditation and Stress Management Session">Rajyoga Meditation and Stress Management Session</option>' +
-                '<option value="Counselling and De-addiction Awareness Session">Counselling and De-addiction Awareness Session</option>' +
-                '<option value="Community Outreach Programme">Community Outreach Programme</option>' +
-                '<option value="Cultural Activities / Performance">Cultural Activities / Performance</option>' +
-              '</select>' +
-            '</div>' +
-
-            '<div id="v221SukhamRow" style="display:none;margin-bottom:10px;">' +
-              '<div class="v221-grid-2">' +
-                '<div><label class="v221-lbl">' + esc(hi ? 'सप्ताह (SUKHAM100)' : 'Programme Week (SUKHAM100)') + '</label><input id="v221RepSukWeek" class="v221-inp" value="' + esc(st.sukhamWeek) + '" placeholder="' + esc(hi ? 'जैसे: सप्ताह 4' : 'e.g. Week 4') + '" /></div>' +
-                '<div><label class="v221-lbl">' + esc(hi ? 'गतिविधि (SUKHAM100)' : 'Programme Activity') + '</label><input id="v221RepSukAct" class="v221-inp" value="' + esc(st.sukhamActivity) + '" placeholder="' + esc(hi ? 'गतिविधि का नाम' : 'Activity name') + '" /></div>' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="v221-grid-3" style="margin-bottom:10px;">' +
-              '<div><label class="v221-lbl">' + esc(hi ? 'पुरुष' : 'Male') + '</label><input id="v221RepMale" type="number" min="0" class="v221-inp" value="' + esc(st.male) + '" placeholder="0" /></div>' +
-              '<div><label class="v221-lbl">' + esc(hi ? 'महिलाएँ' : 'Female') + '</label><input id="v221RepFemale" type="number" min="0" class="v221-inp" value="' + esc(st.female) + '" placeholder="0" /></div>' +
-              '<div><label class="v221-lbl">' + esc(hi ? 'युवा' : 'Youth') + '</label><input id="v221RepYouth" type="number" min="0" class="v221-inp" value="' + esc(st.youth) + '" placeholder="0" /></div>' +
-              '<div><label class="v221-lbl">' + esc(hi ? 'बच्चे' : 'Children') + '</label><input id="v221RepChild" type="number" min="0" class="v221-inp" value="' + esc(st.children) + '" placeholder="0" /></div>' +
-              '<div><label class="v221-lbl">' + esc(hi ? 'वरिष्ठ नागरिक' : 'Seniors') + '</label><input id="v221RepSen" type="number" min="0" class="v221-inp" value="' + esc(st.seniors) + '" placeholder="0" /></div>' +
-              '<div><label class="v221-lbl">' + esc(hi ? 'कुल शपथ' : 'Pledges Taken') + '</label><input id="v221RepPledges" type="number" min="0" class="v221-inp" value="' + esc(st.pledges) + '" placeholder="0" /></div>' +
-            '</div>' +
-            '<div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;font-weight:800;color:#0b4f56;">' +
-              '<span>' + esc(hi ? 'कुल लाभार्थी (स्वतः गणना)' : 'Total Beneficiaries (Auto-Calc)') + '</span>' +
-              '<span id="v221RepTotal" style="font-size:18px;">' + computeTotal(st) + '</span>' +
-            '</div>' +
-
-            '<div class="v221-grid-2" style="margin-bottom:10px;">' +
-              '<div><label class="v221-lbl">' + esc(hi ? 'मुख्य वक्ता' : 'Speakers') + '</label><input id="v221RepSpeakers" class="v221-inp" value="' + esc(st.speakers) + '" placeholder="' + esc(hi ? 'वक्ता का नाम' : 'Speaker names') + '" /></div>' +
-              '<div><label class="v221-lbl">' + esc(hi ? 'मुख्य अतिथि' : 'Chief Guest') + '</label><input id="v221RepGuest" class="v221-inp" value="' + esc(st.chiefGuest) + '" placeholder="' + esc(hi ? 'अतिथि का नाम व पद' : 'Name & designation') + '" /></div>' +
-            '</div>' +
-
-            '<div style="margin-bottom:10px;">' +
-              '<label class="v221-lbl">' + esc(hi ? 'मुख्य झलकियाँ / संक्षिप्त विवरण' : 'Highlights / Summary') + '</label>' +
-              '<textarea id="v221RepHigh" class="v221-ta" placeholder="' + esc(hi ? 'कार्यक्रम का मुख्य विवरण लिखें...' : 'Write brief programme highlights...') + '">' + esc(st.highlights) + '</textarea>' +
-            '</div>' +
-
-            '<details class="v221-accordion">' +
-              '<summary><span>🏷️ ' + esc(hi ? 'लक्ष्य समूह टैग (वैकल्पिक)' : 'Audience Descriptive Tags (Optional)') + ' <span id="v221TagCount">' + (st.tags.length ? ('(' + st.tags.length + ')') : '') + '</span></span><span>▾</span></summary>' +
-              '<div class="v221-tag-grid">' +
-                OFFICIAL_TAGS.map(function (tg) {
-                  return '<button type="button" class="v221-tag-chip' + (st.tags.indexOf(tg) >= 0 ? ' selected' : '') + '" data-v221-tag="' + esc(tg) + '">' + esc(tg) + '</button>';
-                }).join('') +
-              '</div>' +
-            '</details>' +
-
-            '<div class="v221-attrib-box">' +
-              '<strong>' + esc(hi ? 'आधिकारिक सहयोगी: ' : 'Official Partners: ') + '</strong>' + esc(OFFICIAL_PARTNERS) + '<br/>' +
-              '<span>' + esc(OFFICIAL_HASHTAGS) + '</span>' +
-            '</div>' +
-          '</div>' +
-
-          /* Actions Row (balanced 2x2 grid on mobile) */
-          '<div class="v221-grid-2" style="gap:8px;">' +
-            '<button type="button" id="v221SaveDraftBtn" class="v221-btn v221-btn-outline">💾 ' + esc(hi ? 'ड्राफ्ट सहेजें' : 'Save Draft') + '</button>' +
-            '<button type="button" id="v221OpenMagBtn" class="v221-btn v221-btn-gold">📘 ' + esc(hi ? 'मैगज़ीन रिपोर्ट बनाएँ' : 'Magazine Report') + '</button>' +
-            '<button type="button" id="v221ShareWaBtn" class="v221-btn v221-btn-wa">📲 ' + esc(hi ? 'WhatsApp पर भेजें' : 'Share via WhatsApp') + '</button>' +
-            '<button type="button" id="v221SubmitReportBtn" class="v221-btn v221-btn-primary">✅ ' + esc(hi ? 'रिपोर्ट जमा करें' : 'Submit Official Report') + '</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-
-    document.body.appendChild(bd);
-    if (st.activityName) {
-      var actSel = bd.querySelector('#v221RepAct');
-      if (actSel) actSel.value = st.activityName;
-    }
-    bindReportEvents(bd);
-  }
-
-  window.SevaUnifiedReport = {
-    open: openReportModal,
-    getState: function () { return _reportState; },
-    loadMock5Photos: function (mockDataUrl) {
-      PHOTO_SLOTS.forEach(function (sl, i) {
-        _reportState.photos[i] = {
-          dataUrl: mockDataUrl,
-          caption: sl.num + ' ' + sl.en + ' — Abu Raj',
-          skipped: false,
-          fileName: sl.key + '.jpg'
-        };
-      });
-      _reportState.activeSlot = 4;
-      var grid = document.getElementById('v221PhotoGrid');
-      if (grid) {
-        grid.innerHTML = renderPhotoSequenceHtml();
-      }
-    }
-  };
-
-  /* Override ALL divergent 1-Step Seva Report entry points identically */
-  window.openSevaSetuWizardV15 = openReportModal;
-  window.s360OpenSimpleReportModal = openReportModal;
-  window.openSeva360Modal = openReportModal;
-  window.v202OpenSevaReport = openReportModal;
-
-  /* ==========================================================================
-   * 2. CANONICAL MAGAZINE REPORT (IDENTICAL ACROSS BOTH PORTALS)
-   *    Editable + EN/HI/Bilingual + 5-Photo Grid + Print/PDF + DOCX + WA
-   * ========================================================================== */
-  function buildMagazineDocHtml(d, mode) {
-    var showEn = (mode === 'en' || mode === 'bi');
-    var showHi = (mode === 'hi' || mode === 'bi');
-    var loc = [sanitizePlace(d.venue), sanitizePlace(d.city), d.state].filter(Boolean).join(', ') || 'Abu Raj, Rajasthan';
-    var dateStr = formatDMY(d.dateDMY);
-    var title = sanitizePlace(d.title) || (showHi && !showEn ? 'नशा मुक्त भारत अभियान — विशेष सेवा संस्करण' : 'Nasha Mukt Bharat Abhiyan — Special Seva Edition');
-    var centre = sanitizePlace(d.centreName) || 'Brahma Kumaris Medical Wing (RERF)';
-    var tot = d.total != null ? d.total : computeTotal(d);
-    var photos = Array.isArray(d.photos) ? d.photos.slice(0, 5) : [];
-
-    var kpiLabels = [
-      { v: tot,                                           en: 'Total Beneficiaries', hi: 'कुल लाभार्थी',   bg: '#f0fdfa', bc: '#0d9488', fc: '#0b4f56' },
-      { v: parseInt(d.youth, 10) || 0,                    en: 'Youth Reached',       hi: 'युवा शक्ति',     bg: '#fff1f2', bc: '#e11d48', fc: '#9f1239' },
-      { v: (parseInt(d.children, 10) || 0) + (parseInt(d.female, 10) || 0), en: 'Children & Women', hi: 'बच्चे व महिलाएँ', bg: '#fefce8', bc: '#ca8a04', fc: '#854d0e' },
-      { v: parseInt(d.pledges, 10) || 0,                  en: 'Pledges Taken',       hi: 'नशा मुक्ति शपथ', bg: '#eff6ff', bc: '#2563eb', fc: '#1e40af' }
-    ];
-
-    var kpiHtml = kpiLabels.map(function (k) {
-      var lbl = (showEn && showHi) ? (k.en + ' / ' + k.hi) : (showHi ? k.hi : k.en);
-      return '<div class="v221-mag-kpi" style="background:' + k.bg + ';border-color:' + k.bc + ';">' +
-        '<div style="font-size:22px;font-weight:900;color:' + k.fc + ';">' + esc(k.v) + '</div>' +
-        '<div style="font-size:10.5px;font-weight:800;color:' + k.fc + ';">' + esc(lbl) + '</div>' +
-      '</div>';
-    }).join('');
-
-    var photoHtml = PHOTO_SLOTS.map(function (sl, i) {
-      var p = photos[i];
-      var lbl = showHi && !showEn ? sl.hi : sl.en;
-      if (p && p.dataUrl) {
-        return '<div class="v221-mag-ph-card">' +
-          '<img src="' + p.dataUrl + '" alt="' + esc(lbl) + '" />' +
-          '<div style="background:#0b4f56;color:#fff;font-size:10.5px;padding:4px 8px;font-weight:700;">' + esc(sl.num + ' ' + lbl + (p.caption ? ' • ' + p.caption : '')) + '</div>' +
-        '</div>';
-      }
-      return '<div class="v221-mag-ph-empty"><span style="font-size:20px;">' + sl.icon + '</span><span>' + esc(sl.num + ' ' + lbl) + '</span></div>';
-    }).join('');
-
-    var summaryEn = 'Organized by ' + centre + ' at ' + loc + ' on ' + dateStr + ', this awareness session inspired ' + tot + ' participants toward an addiction-free and stress-free life.' + (d.speakers ? ' Keynote speaker: ' + d.speakers + '.' : '') + (d.chiefGuest ? ' Chief Guest: ' + d.chiefGuest + '.' : '');
-    var summaryHi = centre + ' द्वारा ' + loc + ' में दिनांक ' + dateStr + ' को आयोजित इस सत्र ने ' + tot + ' प्रतिभागियों को नशा मुक्त एवं तनाव मुक्त जीवन की प्रेरणा दी।' + (d.speakers ? ' मुख्य वक्ता: ' + d.speakers + '।' : '') + (d.chiefGuest ? ' मुख्य अतिथि: ' + d.chiefGuest + '।' : '');
-    var bodyCopy = sanitizePlace(d.highlights) || ((showHi && showEn) ? (summaryHi + '\n' + summaryEn) : (showHi ? summaryHi : summaryEn));
-
-    return '<div class="v221-mag-paper">' +
-      '<div class="v221-mag-hero">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">' +
-          '<span style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800;color:#fde68a;">BRAHMA KUMARIS • MEDICAL WING (RERF)</span>' +
-          '<span style="background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;">' + esc(dateStr) + '</span>' +
-        '</div>' +
-        '<h1 style="margin:10px 0 6px;font-size:22px;line-height:1.25;font-weight:900;color:#fff;">' + esc(title) + '</h1>' +
-        '<div style="font-size:13px;color:#f1f5f9;font-weight:600;">' + esc(centre) + ' • ' + esc(loc) + '</div>' +
-        '<div style="margin-top:8px;font-size:11px;color:#fde68a;font-weight:700;">' + esc(OFFICIAL_PARTNERS) + '</div>' +
-      '</div>' +
-      '<div style="padding:18px;">' +
-        '<div class="v221-mag-kpis">' + kpiHtml + '</div>' +
-        '<div class="v221-mag-photos">' + photoHtml + '</div>' +
-        '<div style="background:#f8fafc;border-left:4px solid #0d9488;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.6;color:#1e293b;white-space:pre-wrap;">' + esc(bodyCopy) + '</div>' +
-        '<div class="v221-attrib-box" style="margin-top:14px;">' +
-          '<strong>' + esc(showHi && !showEn ? 'आधिकारिक सहयोगी: ' : 'Official Partners: ') + '</strong>' + esc(OFFICIAL_PARTNERS) + '<br/>' +
-          '<span>' + esc(OFFICIAL_HASHTAGS) + '</span>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  }
-
-  function exportCleanPrintPopup(innerHtml, title) {
-    var w = window.open('', '_blank', 'width=900,height=700');
-    if (!w) { window.print(); return; }
-    w.document.open();
-    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>' +
-      'body{margin:0;padding:18px;background:#fff;font-family:"Segoe UI",Arial,sans-serif;color:#0f172a;}' +
-      '.v221-mag-paper{border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;}' +
-      '.v221-mag-hero{background:linear-gradient(135deg,#0b4f56,#0f766e 55%,#881337);color:#fff;padding:22px;border-bottom:4px solid #d4af37;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
-      '.v221-mag-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}' +
-      '.v221-mag-kpi{border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
-      '.v221-mag-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}' +
-      '.v221-mag-photos .v221-mag-ph-card:nth-child(1){grid-column:span 2;}' +
-      '.v221-mag-ph-card{border:1.5px solid #d4af37;border-radius:8px;overflow:hidden;}' +
-      '.v221-mag-ph-card img{width:100%;height:160px;object-fit:cover;display:block;}' +
-      '.v221-mag-ph-empty{height:130px;border:1.5px dashed #94a3b8;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#64748b;font-size:11px;}' +
-      '.v221-attrib-box{background:#f1f5f9;border-radius:8px;padding:10px;font-size:10.5px;color:#475569;margin-top:12px;}' +
-      '@media print{body{padding:0;}}</style></head><body>' + innerHtml + '<script>setTimeout(function(){window.print();},300);<\/script></body></html>');
-    w.document.close();
-  }
-
-  function exportDocx(innerHtml, fileBase) {
-    var docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
-      '<head><meta charset="utf-8"><title>' + esc(fileBase) + '</title></head><body>' + innerHtml + '</body></html>';
-    var blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = fileBase.replace(/[^a-zA-Z0-9_-]+/g, '_') + '.doc';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 400);
-    toast(t('DOCX/Word report downloaded.', 'Word/DOCX रिपोर्ट डाउनलोड हुई।'));
-  }
-
-  function openMagazineModal(inputData) {
-    hideVoiceDock();
-    var prev = document.getElementById('v221MagBackdrop');
-    if (prev) prev.remove();
-    var d = Object.assign({
-      title: '', dateDMY: formatDMY(), venue: '', centreName: '', city: '', state: '',
-      male: '', female: '', youth: '', children: '', seniors: '', pledges: '',
-      speakers: '', chiefGuest: '', highlights: '', photos: _reportState.photos || []
-    }, inputData || {});
-    if (!d.title && _reportState.title) d = Object.assign({}, _reportState, d);
-    var mode = getLang();
-
-    var bd = document.createElement('div');
-    bd.id = 'v221MagBackdrop';
-    bd.className = 'v221-backdrop';
-    bd.setAttribute('role', 'dialog');
-    bd.setAttribute('aria-modal', 'true');
-    bd.innerHTML =
-      '<div class="v221-modal v221-wide">' +
-        '<div class="v221-hdr">' +
-          '<div><h2>📘 ' + esc(t('Official Magazine Report', 'आधिकारिक मैगज़ीन रिपोर्ट')) + '</h2>' +
-          '<div class="v221-hdr-sub">' + esc(t('Editable • A4 Print/PDF • DOCX • 5-Photo Layout', 'संपादन योग्य • A4 प्रिंट/PDF • DOCX • 5-फ़ोटो लेआउट')) + '</div></div>' +
-          '<button type="button" class="v221-close-btn" onclick="document.getElementById(\'v221MagBackdrop\').remove()">✕ ' + esc(t('Close', 'बंद करें')) + '</button>' +
-        '</div>' +
-        '<div class="v221-body">' +
-          '<div class="v221-card v221-no-print">' +
-            '<div class="v221-grid-3" style="margin-bottom:10px;">' +
-              '<div><label class="v221-lbl">' + esc(t('Edition Title', 'शीर्षक')) + '</label><input id="v221MagTitle" class="v221-inp" value="' + esc(d.title) + '" placeholder="' + esc(t('Programme Title', 'कार्यक्रम शीर्षक')) + '" /></div>' +
-              '<div><label class="v221-lbl">' + esc(t('Venue / City', 'स्थान / शहर')) + '</label><input id="v221MagVenue" class="v221-inp" value="' + esc(sanitizePlace(d.venue || d.city)) + '" placeholder="' + esc(t('e.g. Abu Raj', 'जैसे: आबू राज')) + '" /></div>' +
-              '<div><label class="v221-lbl">' + esc(t('BK Centre', 'BK केंद्र')) + '</label><input id="v221MagCentre" class="v221-inp" value="' + esc(sanitizePlace(d.centreName)) + '" placeholder="' + esc(t('Centre Name', 'केंद्र का नाम')) + '" /></div>' +
-            '</div>' +
-            '<div class="v221-grid-2" style="margin-bottom:10px;">' +
-              '<div><label class="v221-lbl">' + esc(t('Highlights / Editorial Text', 'मुख्य विवरण / संपादकीय')) + '</label><textarea id="v221MagHigh" class="v221-ta" style="min-height:56px;" placeholder="' + esc(t('Leave blank for auto-generated summary', 'खाली छोड़ने पर स्वतः तैयार होगा')) + '">' + esc(sanitizePlace(d.highlights)) + '</textarea></div>' +
-              '<div style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">' +
-                '<div class="v221-camp-row">' +
-                  '<button type="button" class="v221-camp-btn' + (mode === 'en' ? ' active' : '') + '" data-mag-lang="en">English</button>' +
-                  '<button type="button" class="v221-camp-btn' + (mode === 'hi' ? ' active' : '') + '" data-mag-lang="hi">हिंदी</button>' +
-                  '<button type="button" class="v221-camp-btn' + (mode === 'bi' ? ' active' : '') + '" data-mag-lang="bi">Bilingual</button>' +
-                '</div>' +
-                '<div class="v221-grid-3" style="gap:6px;">' +
-                  '<button type="button" id="v221MagPrintBtn" class="v221-btn v221-btn-gold">🖨️ PDF</button>' +
-                  '<button type="button" id="v221MagDocxBtn" class="v221-btn v221-btn-primary">📄 DOCX</button>' +
-                  '<button type="button" id="v221MagWaBtn" class="v221-btn v221-btn-wa">📲 WA</button>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div id="v221MagPreview">' + buildMagazineDocHtml(d, mode) + '</div>' +
-        '</div>' +
-      '</div>';
-
-    document.body.appendChild(bd);
-
-    function rerender() {
-      d.title = bd.querySelector('#v221MagTitle').value;
-      d.venue = bd.querySelector('#v221MagVenue').value;
-      d.centreName = bd.querySelector('#v221MagCentre').value;
-      d.highlights = bd.querySelector('#v221MagHigh').value;
-      bd.querySelector('#v221MagPreview').innerHTML = buildMagazineDocHtml(d, mode);
-    }
-    ['v221MagTitle', 'v221MagVenue', 'v221MagCentre', 'v221MagHigh'].forEach(function (id) {
-      bd.querySelector('#' + id).addEventListener('input', rerender);
-    });
-    bd.querySelectorAll('[data-mag-lang]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        mode = b.getAttribute('data-mag-lang');
-        bd.querySelectorAll('[data-mag-lang]').forEach(function (x) { x.classList.toggle('active', x === b); });
-        rerender();
-      });
-    });
-    bd.querySelector('#v221MagPrintBtn').addEventListener('click', function () {
-      exportCleanPrintPopup(bd.querySelector('#v221MagPreview').innerHTML, d.title || 'NMBA_Magazine_Report');
-    });
-    bd.querySelector('#v221MagDocxBtn').addEventListener('click', function () {
-      exportDocx(bd.querySelector('#v221MagPreview').innerHTML, 'NMBA_Magazine_' + d.dateDMY.replace(/\./g, '_'));
-    });
-    bd.querySelector('#v221MagWaBtn').addEventListener('click', function () {
-      var msg = '*' + (d.title || 'NMBA Magazine Report') + '*\n📅 ' + d.dateDMY + '\n📍 ' + (d.venue || 'Abu Raj') + '\n🏛️ ' + (d.centreName || 'BK Medical Wing') + '\n' + OFFICIAL_PARTNERS + '\n' + OFFICIAL_HASHTAGS;
-      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    });
-  }
-
-  window.SevaUnifiedMagazine = { open: openMagazineModal };
-  window.v2090OpenMagazineReport = openMagazineModal;
-  window.openProfessionalMagazineV2066 = openMagazineModal;
-  window.v205OpenMagazineBuilder = openMagazineModal;
-  window.v21OpenReportsAndMagazine = openMagazineModal;
-
-  /* ==========================================================================
-   * 3. CANONICAL SELFIE POINT POLISH (UNIFIED ACROSS BOTH PORTALS)
-   * ========================================================================== */
-  var _origSelfie = window.openNashaMuktVeerSelfieV183;
-  function openUnifiedSelfie(opts) {
-    hideVoiceDock();
-    if (typeof _origSelfie === 'function') {
-      _origSelfie(opts || {});
-      setTimeout(function () {
-        var modal = document.getElementById('v183SelfieModal');
-        if (!modal) return;
-        sanitizeDisplayedDates(modal);
-        // Fix balanced 2x3 action grid
-        var startBtn = Array.from(modal.querySelectorAll('button')).find(function (b) { return /Start Camera/i.test(b.textContent || ''); });
-        if (startBtn && startBtn.parentElement) {
-          var row = startBtn.parentElement;
-          // Merge sibling button rows into one clean 2x3 grid
-          var p = row.parentElement;
-          if (p) {
-            var btns = Array.from(p.querySelectorAll('button')).filter(function (b) {
-              return /Start Camera|Gallery Photo|New Badge|Download Hero|Share via WhatsApp|Copy Message/i.test(b.textContent || '');
-            });
-            if (btns.length >= 4 && !p.querySelector('.v221-selfie-grid')) {
-              var g = document.createElement('div');
-              g.className = 'v221-selfie-grid';
-              row.parentElement.insertBefore(g, row);
-              btns.forEach(function (b) { g.appendChild(b); });
-              // Hide any emptied wrapper divs
-              Array.from(p.children).forEach(function (ch) {
-                if (ch !== g && ch.tagName === 'DIV' && ch.textContent.trim() === '' && !ch.querySelector('canvas,video,input,img')) {
-                  ch.style.display = 'none';
-                }
-              });
-            }
-          }
-        }
-        // Replace Abu Road placeholder with official Abu Raj campus label
-        modal.querySelectorAll('input').forEach(function (inp) {
-          if (/Abu\s+Road/i.test(inp.placeholder || '')) {
-            inp.placeholder = inp.placeholder.replace(/Abu\s+Road/gi, 'Abu Raj');
-          }
-        });
-      }, 120);
-    }
-  }
-  window.SevaUnifiedSelfie = { open: openUnifiedSelfie };
-  window.openNashaMuktVeerSelfieV183 = openUnifiedSelfie;
-
-  /* ==========================================================================
-   * 4. CANONICAL SEVA SAHAYAK VOICE CONTROLLER
-   *    1 rec.start() | 1 speechSynthesis.speak() | 1 handleVoiceCommand()
-   *    Pure Hindi for Hindi/Hinglish vehicle expiry queries (zero EN leaks!)
-   *    Minimal Gemini/ChatGPT-style floating sheet
-   * ========================================================================== */
-  var _activeRec = null;
-  var _isListening = false;
-  var _isMuted = false;
-  var _fallbackIdx = 0;
-
-  function isHindiQuery(q) {
-    var s = String(q || '');
-    if (/[\u0900-\u097F]/.test(s)) return true;
-    return /\b(aaj|kal|parso|gaadi|gadi|vahan|vaahan|bima|beema|parmit|permit|fitness|phitnes|puc|service|sarvis|kab|khatam|samapt|expired|expire|overdue|kholo|dikhao|batao|karo|karna|chahiye|hai|hain|mera|meri|kya|kitne|kitna|din|baad|seva|report|riport|magazine|selfie|booking|book|sos|madad|namaste|shukriya|dhanyavad|dastavej|kagaz|kaagaz)\b/i.test(s);
-  }
-
-  function daysDiffFromToday(dateStr) {
-    if (!dateStr) return null;
-    var iso = dmyToIso(dateStr);
-    var m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if (!m) return null;
-    var target = new Date(+m[1], +m[2] - 1, +m[3]);
-    var now = new Date();
-    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    return Math.round((target.getTime() - today.getTime()) / 86400000);
-  }
-
-  function buildVehicleExpiryReply(hi) {
-    var v = getActiveVehicleObj();
-    if (!v) {
-      return hi
-        ? 'वाहन विवरण अभी उपलब्ध नहीं है। कृपया पहले अपना वाहन चुनें या लॉगिन करें।'
-        : 'No vehicle is currently selected. Please log in or select a vehicle first.';
-    }
-    var reg = v.regNo || v.vehicleId || '';
-    var docs = [
-      { nameHi: 'बीमा',                      nameEn: 'Insurance',       date: v.insuranceExpiry },
-      { nameHi: 'परमिट',                     nameEn: 'Permit',          date: v.permitExpiry },
-      { nameHi: 'फिटनेस',                    nameEn: 'Fitness',         date: v.fitnessExpiry },
-      { nameHi: 'प्रदूषण प्रमाणपत्र',        nameEn: 'PUC',             date: v.pucExpiry },
-      { nameHi: 'अगली सर्विस',               nameEn: 'Next Service',    date: v.serviceDate },
-      { nameHi: 'ड्राइविंग लाइसेंस',         nameEn: 'Driving Licence', date: v.licenceExpiry || v.dlExpiry }
-    ].filter(function (d) { return !!d.date; });
-
-    if (!docs.length) {
-      return hi
-        ? ('वाहन ' + reg + ' के दस्तावेज़ तिथियाँ अभी दर्ज नहीं हैं।')
-        : ('No document expiry dates are recorded yet for vehicle ' + reg + '.');
-    }
-    var expired = [], soon = [], valid = [];
-    docs.forEach(function (d) {
-      var left = daysDiffFromToday(d.date);
-      var dt = formatDMY(d.date);
-      var nm = hi ? d.nameHi : d.nameEn;
-      if (left !== null && left < 0) {
-        expired.push(hi
-          ? (nm + ' (' + dt + ' — ' + Math.abs(left) + ' दिन पहले समाप्त)')
-          : (nm + ' (' + dt + ' — ' + Math.abs(left) + 'd overdue)'));
-      } else if (left !== null && left <= 30) {
-        soon.push(hi
-          ? (nm + ' (' + dt + ' — ' + left + ' दिन शेष)')
-          : (nm + ' (' + dt + ' — ' + left + 'd left)'));
-      } else {
-        valid.push(nm + ' (' + dt + ')');
-      }
-    });
-    var parts = [];
-    if (expired.length) parts.push((hi ? 'समाप्त हो चुके दस्तावेज़: ' : 'Expired: ') + expired.join(', '));
-    if (soon.length) parts.push((hi ? 'शीघ्र समाप्त होने वाले: ' : 'Due soon: ') + soon.join(', '));
-    if (!expired.length && !soon.length) parts.push((hi ? 'सभी दस्तावेज़ मान्य हैं: ' : 'All valid: ') + valid.join(', '));
-    return hi
-      ? ('वाहन ' + reg + ' — ' + parts.join('। ') + '। कृपया शीघ्र अद्यतन करें।')
-      : ('Vehicle ' + reg + ' — ' + parts.join(' | ') + '.');
-  }
-
-  function speakOnce(text, hi) {
-    if (_isMuted || !window.speechSynthesis) return;
-    try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(String(text || '').slice(0, 320));
-      u.lang = hi ? 'hi-IN' : 'en-IN';
-      u.rate = 0.98;
-      window.speechSynthesis.speak(u);
-    } catch (_e) { /* speech unavailable */ }
-  }
-
-  function appendChatMsg(text, who) {
-    var box = document.getElementById('v221VpMsgs');
-    if (!box) return;
-    var el = document.createElement('div');
-    el.className = 'v221-msg ' + (who === 'user' ? 'v221-msg-user' : 'v221-msg-bot');
-    el.textContent = text;
-    box.appendChild(el);
-    box.scrollTop = box.scrollHeight;
-  }
-
-  function handleVoiceCommandCanonical(rawQuery) {
-    var q = String(rawQuery || '').trim();
-    if (!q) return '';
-    var low = q.toLowerCase();
-    var hi = isHindiQuery(q);
-    appendChatMsg(q, 'user');
-    var reply = '';
-
-    // 1. Off-topic shield (zero Gemini API quota)
-    if (/(weather|cricket|score|movie|recipe|bitcoin|stock|joke|song|news\s+headline|मौसम|क्रिकेट|गाना|फिल्म|रेसिपी|शायरी)/i.test(low)) {
-      reply = hi
-        ? 'मैं केवल सेवासेतु 360, वाहन दस्तावेज़, बुकिंग, और नशा मुक्त भारत अभियान से जुड़ी सहायता करता हूँ।'
-        : 'I only assist with SevaSetu 360 fleet, vehicle documents, bookings, and NMBA campaign reports.';
-    }
-    // 2. Vehicle document / expiry queries (STRICT pure Hindi when hi=true!)
-    else if (/(bima|beema|insurance|parmit|permit|fitness|phitnes|puc|expiry|expired|expire|overdue|dastavej|kagaz|kaagaz|document|docs|licence|license|बीमा|परमिट|फिटनेस|दस्तावेज|कागज|कब\s*खत्म|समाप्त|लाइसेंस)/i.test(low)) {
-      reply = buildVehicleExpiryReply(hi);
-    }
-    // 3. Open 1-Step Seva Report
-    else if (/(1[- ]?step|seva\s*report|riport|रिपोर्ट\s*खोल|नयी\s*रिपोर्ट|नई\s*रिपोर्ट|submit\s*report)/i.test(low)) {
-      reply = hi ? '1-स्टेप सेवा रिपोर्ट खोल रहा हूँ।' : 'Opening 1-Step Seva Report.';
-      setTimeout(function () { openReportModal(); }, 250);
-    }
-    // 4. Open Magazine Report
-    else if (/(magazine|मैगज़ीन|मैगजीन|पत्रिका)/i.test(low)) {
-      reply = hi ? 'आधिकारिक मैगज़ीन रिपोर्ट खोल रहा हूँ।' : 'Opening Official Magazine Report.';
-      setTimeout(function () { openMagazineModal(); }, 250);
-    }
-    // 5. Open Selfie Point
-    else if (/(selfie|सेल्फी|वीर\s*सेल्फी)/i.test(low)) {
-      reply = hi ? 'नशा मुक्त वीर सेल्फी पॉइंट खोल रहा हूँ।' : 'Opening Nasha Mukt Veer Selfie Point.';
-      setTimeout(function () { openUnifiedSelfie({}); }, 250);
-    }
-    // 6. Emergency SOS
-    else if (/(sos|emergency|accident|आपातकाल|दुर्घटना|मदद|एम्बुलेंस)/i.test(low)) {
-      reply = hi ? 'आपातकालीन सहायता पैनल खोल रहा हूँ। तुरंत 112 या 108 पर कॉल कर सकते हैं।' : 'Opening Emergency SOS. You can immediately dial 112 or 108.';
-      setTimeout(function () { if (typeof window.openSosBuilderModal === 'function') window.openSosBuilderModal(); }, 250);
-    }
-    // 7. Daily Check-in / KM
-    else if (/(check[- ]?in|odometer|\bkm\b|kilometer|किलोमीटर|चेक[- ]?इन)/i.test(low)) {
-      if (typeof window.openKmModal === 'function') {
-        reply = hi ? 'दैनिक चेक-इन एवं किलोमीटर फ़ॉर्म खोल रहा हूँ।' : 'Opening Daily Check-in & Odometer.';
-        setTimeout(function () { window.openKmModal(); }, 250);
-      } else {
-        reply = hi ? 'दैनिक चेक-इन के लिए कृपया ड्राइवर पोर्टल में लॉगिन करें।' : 'Please open the Driver Portal to record Daily Check-in.';
-      }
-    }
-    // 8. Bookings / Find Nearest Centre
-    else if (/(book|booking|tour|बुक|बुकिंग|केंद्र)/i.test(low)) {
-      reply = hi ? 'वाहन बुकिंग मार्गदर्शन खोल रहा हूँ।' : 'Opening Seva Van booking guidance.';
-      setTimeout(function () {
-        if (typeof window.v2165OpenPublicBookGuide === 'function') window.v2165OpenPublicBookGuide();
-        else if (typeof window.nmbaOpenMapBookingModal === 'function') window.nmbaOpenMapBookingModal();
-      }, 250);
-    }
-    // 9. Greeting
-    else if (/^(hi|hello|hey|namaste|om\s*shanti|नमस्ते|ओम\s*शांति)/i.test(low)) {
-      reply = hi
-        ? 'ओम शांति! मैं सेवा सहायक हूँ। आप वाहन दस्तावेज़, सेवा रिपोर्ट, मैगज़ीन रिपोर्ट, सेल्फी पॉइंट या बुकिंग के बारे में पूछ सकते हैं।'
-        : 'Om Shanti! I am Seva Sahayak. Ask me about vehicle documents, Seva Report, Magazine Report, Selfie Point, or bookings.';
-    }
-    // 10. Natural varied local guidance (zero robotic repeated fallback!)
-    else {
-      var optsHi = [
-        'यह प्रश्न मुझे स्पष्ट नहीं हुआ। आप कह सकते हैं: "बीमा कब खत्म होगा", "रिपोर्ट खोलो", "मैगज़ीन रिपोर्ट" या "सेल्फी पॉइंट"।',
-        'कृपया संक्षेप में बताएँ — जैसे "वाहन दस्तावेज़ स्थिति", "आज का किलोमीटर", या "आपातकालीन सहायता"।',
-        'मैं वाहन की जानकारी, 1-स्टेप सेवा रिपोर्ट और बुकिंग में मदद कर सकता हूँ। आप क्या खोलना चाहेंगे?'
-      ];
-      var optsEn = [
-        'I did not catch that clearly. Try asking: "document expiry", "open Seva Report", "Magazine Report", or "Selfie Point".',
-        'Could you rephrase? For example: "when does insurance expire", "daily check-in", or "emergency SOS".',
-        'I can help with vehicle documents, reports, selfies, and bookings. What would you like to open?'
-      ];
-      reply = (hi ? optsHi : optsEn)[_fallbackIdx % 3];
-      _fallbackIdx++;
-    }
-
-    appendChatMsg(reply, 'bot');
-    speakOnce(reply, hi);
-    return reply;
-  }
-
-  function toggleListening() {
-    var micBtn = document.getElementById('v221VpMicBtn');
-    var dot = document.getElementById('v221VpDot');
-    if (_isListening && _activeRec) {
-      try { _activeRec.stop(); } catch (_e) { /* stopped */ }
-      _isListening = false;
-      if (micBtn) micBtn.classList.remove('listening');
-      if (dot) dot.classList.remove('listening');
-      return;
-    }
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      appendChatMsg(t('Voice input is not supported in this browser — type your question below.', 'इस ब्राउज़र में वॉइस इनपुट उपलब्ध नहीं है — कृपया नीचे लिखें।'), 'bot');
-      return;
-    }
-    try {
-      _activeRec = new SR();
-      _activeRec.lang = getLang() === 'hi' ? 'hi-IN' : 'en-IN';
-      _activeRec.interimResults = false;
-      _activeRec.maxAlternatives = 1;
-      _activeRec.onresult = function (ev) {
-        var txt = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
-        if (txt) handleVoiceCommandCanonical(txt);
-      };
-      _activeRec.onend = function () {
-        _isListening = false;
-        if (micBtn) micBtn.classList.remove('listening');
-        if (dot) dot.classList.remove('listening');
-      };
-      _activeRec.onerror = function () {
-        _isListening = false;
-        if (micBtn) micBtn.classList.remove('listening');
-        if (dot) dot.classList.remove('listening');
-      };
-      _isListening = true;
-      if (micBtn) micBtn.classList.add('listening');
-      if (dot) dot.classList.add('listening');
-      _activeRec.start();
-    } catch (_e) {
-      _isListening = false;
-    }
-  }
-
-  function buildMinimalVoicePanel() {
-    var vp = document.getElementById('voicePanel');
-    if (!vp) {
-      vp = document.createElement('div');
-      vp.id = 'voicePanel';
-      document.body.appendChild(vp);
-    }
-    vp.className = 'v221-sahayak'; // Starts CLOSED — never covers dashboard!
-    vp.innerHTML =
-      '<div class="v221-vp-hdr">' +
-        '<div class="v221-vp-title"><span id="v221VpDot" class="v221-vp-dot"></span><span>Seva Sahayak</span></div>' +
-        '<button type="button" id="v221VpClose" class="v221-close-btn" style="min-height:36px !important;min-width:36px !important;padding:0 10px !important;background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important;">✕</button>' +
-      '</div>' +
-      '<div id="v221VpMsgs" class="v221-vp-msgs">' +
-        '<div class="v221-msg v221-msg-bot">' + esc(t('Om Shanti! Ask about vehicle expiry, 1-Step Seva Report, Magazine Report, Selfie Point, or SOS.', 'ओम शांति! वाहन दस्तावेज़, 1-स्टेप सेवा रिपोर्ट, मैगज़ीन रिपोर्ट, सेल्फी पॉइंट या SOS के बारे में पूछें।')) + '</div>' +
-      '</div>' +
-      '<div class="v221-vp-input-bar">' +
-        '<input id="v221VpInput" class="v221-vp-input" type="text" placeholder="' + esc(t('Ask Seva Sahayak...', 'सेवा सहायक से पूछें...')) + '" />' +
-        '<button type="button" id="v221VpMicBtn" class="v221-vp-icon-btn" title="Voice">🎤</button>' +
-        '<button type="button" id="v221VpSendBtn" class="v221-vp-icon-btn primary" title="Send">➤</button>' +
-      '</div>' +
-      '<div class="v221-vp-footer">' +
-        '<button type="button" id="v221VpMuteBtn" style="border:0;background:transparent;color:#475569;font-weight:700;cursor:pointer;min-height:36px;">🔊 ' + esc(t('Mute', 'म्यूट')) + '</button>' +
-        '<div style="display:flex;gap:8px;">' +
-          '<a href="tel:112" style="color:#dc2626;font-weight:800;text-decoration:none;padding:4px 8px;">SOS 112</a>' +
-          '<a href="https://wa.me/?text=' + encodeURIComponent('SOS Emergency - NMBA Seva Van') + '" target="_blank" rel="noopener" style="color:#16a34a;font-weight:800;text-decoration:none;padding:4px 8px;">WA</a>' +
-        '</div>' +
-      '</div>';
-
-    vp.querySelector('#v221VpClose').addEventListener('click', function () { vp.classList.remove('open'); });
-    vp.querySelector('#v221VpMicBtn').addEventListener('click', toggleListening);
-    vp.querySelector('#v221VpSendBtn').addEventListener('click', function () {
-      var inp = vp.querySelector('#v221VpInput');
-      var txt = (inp.value || '').trim();
-      if (!txt) return;
-      inp.value = '';
-      handleVoiceCommandCanonical(txt);
-    });
-    vp.querySelector('#v221VpInput').addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') vp.querySelector('#v221VpSendBtn').click();
-    });
-    vp.querySelector('#v221VpMuteBtn').addEventListener('click', function () {
-      _isMuted = !_isMuted;
-      if (_isMuted && window.speechSynthesis) try { window.speechSynthesis.cancel(); } catch (_e) {}
-      this.textContent = _isMuted ? ('🔇 ' + t('Unmute', 'अनम्यूट')) : ('🔊 ' + t('Mute', 'म्यूट'));
-    });
-  }
-
-  window.SevaSahayakV221 = {
-    ask: handleVoiceCommandCanonical,
-    speak: speakOnce,
-    toggleMic: toggleListening,
-    open: function () { var vp = document.getElementById('voicePanel'); if (vp) vp.classList.add('open'); },
-    close: hideVoiceDock
-  };
-  function pinCanonicalApis() {
-    handleVoiceCommandCanonical._v2170Hooked = true;
-    handleVoiceCommandCanonical._v2180Safe = true;
-    handleVoiceCommandCanonical._v2180Wrapped = true;
-    handleVoiceCommandCanonical._v2181Wrap = true;
-    handleVoiceCommandCanonical._v2181Wrapped = true;
-    handleVoiceCommandCanonical._v2183Wrapped = true;
-    handleVoiceCommandCanonical._v221Canonical = true;
-    window.handleVoiceCommand = handleVoiceCommandCanonical;
-    window.askSevaSahayakV2170 = function (q) { return { handled: true, answer: handleVoiceCommandCanonical(q) }; };
-    window.askSevaSahayakV2180 = window.askSevaSahayakV2170;
-    window.askSevaSahayakV2181 = window.askSevaSahayakV2170;
-    window.askSevaSahayakV2183 = window.askSevaSahayakV2170;
-    window.openSevaSetuWizardV15 = openReportModal;
-    window.s360OpenSimpleReportModal = openReportModal;
-    window.openSeva360Modal = openReportModal;
-    window.v202OpenSevaReport = openReportModal;
-    window.v2090OpenMagazineReport = openMagazineModal;
-    window.openProfessionalMagazineV2066 = openMagazineModal;
-    window.v205OpenMagazineBuilder = openMagazineModal;
-    window.v21OpenReportsAndMagazine = openMagazineModal;
-    window.openNashaMuktVeerSelfieV183 = openUnifiedSelfie;
-  }
-  pinCanonicalApis();
-  window.addEventListener('load', function () {
-    pinCanonicalApis();
-    setTimeout(pinCanonicalApis, 500);
-    setTimeout(pinCanonicalApis, 1500);
-  });
-  window.toggleVoicePanel = function (force) {
+<script id="v2200CleanReset">
+(function(){
+  if (window.__v2200Loaded) return;
+  window.__v2200Loaded = true;
+  window.__v2200Version = 'V22.1.0';
+
+  function shortenVoiceTitle() {
     var vp = document.getElementById('voicePanel');
     if (!vp) return;
-    if (typeof force === 'boolean') vp.classList.toggle('open', force);
-    else vp.classList.toggle('open');
-  };
-  window.toggleMapVoicePanel = window.toggleVoicePanel;
-
-  /* Expose unified QA/integration handle */
-  window.SEVA_UNIFIED = {
-    version: 'V22.1.0',
-    report: window.SevaUnifiedReport,
-    magazine: window.SevaUnifiedMagazine,
-    selfie: window.SevaUnifiedSelfie,
-    voice: window.SevaSahayakV221,
-    loadMock5Photos: window.SevaUnifiedReport.loadMock5Photos
-  };
-
-  /* ==========================================================================
-   * 5. AUDIT FIXES: DEAD HANDLERS, CROSS-PORTAL GUARDS, SINGLE-LANG POLISH
-   * ========================================================================== */
-  // Fix dead DriverApp onclick functions
-  if (typeof window.nmbaOpenMapBookingModal !== 'function') {
-    window.nmbaOpenMapBookingModal = function () {
-      window.open('https://bkmedicalwing.github.io/nmba/FleetMap.html', '_blank', 'noopener');
-    };
-  }
-  if (typeof window.loadPublicGalleryV14 !== 'function') {
-    window.loadPublicGalleryV14 = function () {
-      if (typeof window.openCampaignGalleryModal === 'function') window.openCampaignGalleryModal();
-      else toast(t('Gallery is available inside the Campaign Gallery tab.', 'गैलरी कैंपेन गैलरी टैब में उपलब्ध है।'));
-    };
-  }
-
-  // Wrap common Driver modal openers so Voice Dock NEVER overlaps open modals
-  ['openKmModal', 'openDriverBookingsModal', 'openGalleryModal', 'openLockerModal',
-   'openServiceMenu', 'openHandoverModal', 'openSosBuilderModal', 'openCentreDashboardV182',
-   'openVipProformaModalV18', 'openPostEventConfirmModalV18', 'openSevaAvsarModalV19'].forEach(function (fnName) {
-    var orig = window[fnName];
-    if (typeof orig === 'function' && !orig._v221HideVoice) {
-      var wrapped = function () {
-        hideVoiceDock();
-        var res = orig.apply(this, arguments);
-        setTimeout(function () { sanitizeDisplayedDates(document.body); }, 180);
-        return res;
-      };
-      wrapped._v221HideVoice = true;
-      window[fnName] = wrapped;
+    // Shorten "NMBA & RERF Smart Seva Assistant" -> "Seva Sahayak"
+    var walker = document.createTreeWalker(vp, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      var val = node.nodeValue || '';
+      if (/NMBA\s*&\s*RERF\s*Smart\s*Seva\s*Assistant/i.test(val) || /Smart\s*Seva\s*Assistant/i.test(val)) {
+        node.nodeValue = val.replace(/NMBA\s*&\s*RERF\s*Smart\s*Seva\s*Assistant/gi, 'Seva Sahayak')
+                            .replace(/Smart\s*Seva\s*Assistant/gi, 'Seva Sahayak');
+      }
+      if (/Jarvis:\s*ON/i.test(val)) {
+        if (node.parentElement) node.parentElement.style.display = 'none';
+      }
     }
-  });
-
-  // Polish header pill & placeholder truncation
-  function polishChrome() {
-    document.querySelectorAll('input[placeholder*="RJ38GA"]').forEach(function (inp) {
-      if (/Search Vehicle/i.test(inp.placeholder || '')) {
-        inp.placeholder = 'Vehicle No. (e.g. RJ38GA3401)';
-      }
-    });
-    document.querySelectorAll('input[id="v2190SmartInput"]').forEach(function (inp) {
-      inp.placeholder = 'e.g. Town Hall Abu Raj programme, 250 attended, 200 pledged';
-    });
-    // Remove undefined vehicle strings if any script set them before array guard
-    document.querySelectorAll('#sheetStatusText, #nmbaMapSyncBadge').forEach(function (el) {
-      if (/undefined/i.test(el.textContent || '')) {
-        el.textContent = el.textContent.replace(/\(undefined vehicles?\)/gi, '').replace(/undefined/gi, '0');
-      }
-    });
-    var ds = document.getElementById('statSevaDistSub');
-    if (ds && /undefined/i.test(ds.textContent || '')) ds.textContent = 'Baseline coverage: —';
-    sanitizeDisplayedDates(document.body);
   }
 
-  function initCanonical() {
-    buildMinimalVoicePanel();
-    polishChrome();
-    // Neutralize stale "Demo mode is read-only" toast on passive opens
-    var mo = new MutationObserver(function () {
-      var tt = document.getElementById('toast') || document.querySelector('.toast');
-      if (tt && /Demo mode is read-only/i.test(tt.textContent || '') && !window.__v221UserWriteAttempt) {
-        tt.style.display = 'none';
+  function cleanReportModal() {
+    var em = document.getElementById('extraModal');
+    if (!em || getComputedStyle(em).display === 'none') return;
+    var titleEl = document.getElementById('extraModalTitle') || document.getElementById('extraTitle');
+    var tTxt = titleEl ? (titleEl.textContent || '') : '';
+    if (!/1-Step|Seva Report|आसान रिपोर्ट/i.test(tTxt)) return;
+
+    var content = em.querySelector('#extraContent');
+    if (!content) return;
+
+    // 1. Hide redundant duplicate voice buttons INSIDE the report modal (keep ONLY 1 clean floating Seva Sahayak mic!)
+    var btns = content.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var bt = (btns[i].textContent || '').trim();
+      if (/Smart\s*Voice\s*Assistant|Voice\s*Fill|Voice\s*Guide:\s*(ON|OFF)/i.test(bt)) {
+        var row = btns[i].closest('div');
+        if (row && (row.textContent || '').length < 180 && /Voice|बोलकर/i.test(row.textContent || '')) {
+          row.style.display = 'none';
+        } else {
+          btns[i].style.display = 'none';
+        }
       }
-    });
-    if (document.body) mo.observe(document.body, { childList: true, subtree: true, characterData: true });
-    // Keep dates & voice panel clean after any late legacy timers finish
-    setTimeout(function () { polishChrome(); }, 800);
-    setTimeout(function () {
-      polishChrome();
-      var vp = document.getElementById('voicePanel');
-      if (vp) {
-        Array.from(vp.children).forEach(function (ch) {
-          if (!/v221-vp-/.test(ch.className || '')) ch.style.display = 'none';
-        });
+    }
+
+    // 2. Force-clear stale sample values ('420', 'Modern college') across ALL inputs inside #extraContent
+    if (!em.__v2201UserEdited) {
+      var allInp = content.querySelectorAll('input[type="text"], input[type="number"], input:not([type])');
+      for (var ai = 0; ai < allInp.length; ai++) {
+        var iv = (allInp[ai].value || '').trim();
+        if (iv === '420' || /^modern\s*college$/i.test(iv)) {
+          allInp[ai].value = '';
+        }
       }
-    }, 1800);
+      content.addEventListener('input', function() { em.__v2201UserEdited = true; }, { once: true });
+    }
+
+    // 3. Hide the duplicate bottom dark floating voice-fill popup when inside report
+    var popups = document.querySelectorAll('div');
+    for (var j = 0; j < popups.length; j++) {
+      var pt = (popups[j].textContent || '');
+      if (pt.length < 320 && /1\/12\s*\(Centre\s*Certificate|Mic\s*नहीं\s*सुना/i.test(pt)) {
+        var cs = getComputedStyle(popups[j]);
+        if (cs.position === 'fixed') popups[j].style.display = 'none';
+      }
+    }
+
+    // 4. Compact photo tag pills (keep selected, hide cluttering giant boxes behind simple single-line summary)
+    var imgs = content.querySelectorAll('img');
+    for (var k = 0; k < imgs.length; k++) {
+      var img = imgs[k];
+      img.style.borderRadius = '50%';
+      img.style.width = '54px';
+      img.style.height = '54px';
+      img.style.objectFit = 'cover';
+      var card = img.parentElement && img.parentElement.parentElement;
+      if (card) card.setAttribute('data-v2200-compact', '1');
+    }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCanonical);
-  else initCanonical();
+  // Wrap openSevaSetuWizardV15 so stale data resets cleanly on every new open
+  var _prevWiz = window.openSevaSetuWizardV15;
+  if (typeof _prevWiz === 'function' && !_prevWiz._v2200Wrapped) {
+    var _nw = function() {
+      var em = document.getElementById('extraModal');
+      if (em) { em.__v2200ClearedOnce = false; em.__v2201UserEdited = false; }
+      var r = _prevWiz.apply(this, arguments);
+      setTimeout(cleanReportModal, 220);
+      setTimeout(cleanReportModal, 600);
+      setTimeout(cleanReportModal, 1100);
+      return r;
+    };
+    _nw._v2200Wrapped = true;
+    window.openSevaSetuWizardV15 = _nw;
+  }
+
+  function initV2200() {
+    shortenVoiceTitle();
+    cleanReportModal();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV2200);
+  else initV2200();
+  setTimeout(initV2200, 1200);
+  window.v2200ShortenVoiceTitle = shortenVoiceTitle;
+  window.v2200CleanReportModal = cleanReportModal;
 })();
+</script>
 
+
+<style id="v2210RightThumbBackCSS">
+  /* Right-handed mobile thumb ergonomics: Back button ALWAYS on RIGHT side >= 44x44px */
+  .v2210-back-btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 8px 14px !important;
+    border-radius: 10px !important;
+    border: 1.5px solid #0f766e !important;
+    background: #f0fdfa !important;
+    color: #0f5132 !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    margin-left: auto !important;
+  }
+  .v2210-hdr-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+  }
+</style>
+<script id="v2210UnifiedErgonomicsAndVoice">
+(function(){
+  if (window.__v2210Loaded) return;
+  window.__v2210Loaded = true;
+  window.__v2210Version = 'V22.1.0';
+  window.__v2210NavStack = [];
+  window.__v2210FallbackIdx = 0;
+
+  var HI_OUT_OF_SCOPE = [
+    'ओम शांति! मैं केवल सेवा वैन, दस्तावेज़, बुकिंग, सेवा रिपोर्ट और नज़दीकी ब्रह्माकुमारीज़ सेवाकेंद्र की सहायता करता हूँ। आप "बीमा कब खत्म है" या "रिपोर्ट खोलो" पूछ सकते हैं।',
+    'क्षमा कीजिए, यह विषय मेरे सेवा क्षेत्र से बाहर है। आप चाहें तो "आज की बुकिंग दिखाओ" या "गाड़ी की फोटो खोलो" बोल सकते हैं।',
+    'माफ़ कीजिए, इसका उत्तर मेरे पास नहीं है। क्या आप वाहन के दस्तावेज़ देखना चाहते हैं या 1-Step सेवा रिपोर्ट खोलना चाहते हैं?'
+  ];
+  var EN_OUT_OF_SCOPE = [
+    'Om Shanti! I can only help with Seva Vans, documents, bookings, Seva Reports, and nearby Brahma Kumaris Centres. Try asking "insurance expiry" or "open report".',
+    'Sorry, that is outside my Seva scope. You can ask "show today bookings" or "open vehicle photos".',
+    'I could not match that to a Seva tool. Would you like to check vehicle documents or open the 1-Step Seva Report?'
+  ];
+
+  var HI_GREET = [
+    'ओम शांति! बताइए, आज सेवा में आपकी क्या मदद करूँ?',
+    'ओम शांति भाई/बहन! गाड़ी, दस्तावेज़, बुकिंग या सेवा रिपोर्ट के बारे में कुछ भी पूछिए।'
+  ];
+  var EN_GREET = [
+    'Om Shanti! How can I help you with Seva Fleet, documents, or reports today?',
+    'Om Shanti! Ask me about vehicle status, documents, bookings, or open a Seva Report.'
+  ];
+
+  function isHindi(t) {
+    var s = String(t || '');
+    if (/[\u0900-\u097F]/.test(s)) return true;
+    return /\b(aaj|kal|parso|ghadi|gaadi|bima|parmit|kab|khatam|kholo|dikhao|batao|karo|kare|khare|karna|darj|darje|darja|chahiye|hai|hain|mera|meri|kya|kitne|kitna|din|baad|chhodo|aage|peeche|dobara|banao|band|haan|nahi|seva|namaste|shukriya|dhanyavad|om\s*shanti)\b/i.test(s);
+  }
+
+  // Right-side working Back button handler (pops modal stack cleanly)
+  window.v2210GoBack = function() {
+    var vm = document.getElementById('v2183VideoModal');
+    if (vm && getComputedStyle(vm).display !== 'none') {
+      vm.style.display = 'none';
+      return 'closed_video';
+    }
+    var em = document.getElementById('extraModal');
+    if (em && getComputedStyle(em).display !== 'none') {
+      em.style.display = 'none';
+      return 'closed_extra';
+    }
+    var gm = document.getElementById('v2165PublicBookGuideModal');
+    if (gm && getComputedStyle(gm).display !== 'none') {
+      gm.style.display = 'none';
+      return 'closed_guide';
+    }
+    var anyOpen = document.querySelectorAll('.modal, [role="dialog"]');
+    for (var i = anyOpen.length - 1; i >= 0; i--) {
+      if (getComputedStyle(anyOpen[i]).display !== 'none') {
+        anyOpen[i].style.display = 'none';
+        return 'closed_modal';
+      }
+    }
+    return 'none_open';
+  };
+
+  function ensureRightSideBackButtons() {
+    // 1. #extraModal header -> place Back button cleanly on RIGHT side next to Close
+    var em = document.getElementById('extraModal');
+    if (em) {
+      var backBtn = Array.from(em.querySelectorAll('button')).find(function(b) {
+        return /←\s*Back|\bBack\b|वापस/i.test((b.textContent || '').trim());
+      });
+      var closeBtn = Array.from(em.querySelectorAll('button')).find(function(b) {
+        return /Close|बंद करें|×/i.test((b.textContent || '').trim());
+      });
+      if (backBtn && closeBtn && closeBtn.parentElement) {
+        backBtn.classList.add('v2210-back-btn');
+        backBtn.setAttribute('data-v2210-right-back', '1');
+        var hdr = closeBtn.parentElement;
+        if (!hdr.classList.contains('v2210-hdr-actions')) {
+          hdr.classList.add('v2210-hdr-actions');
+          hdr.insertBefore(backBtn, closeBtn);
+        }
+        backBtn.onclick = function(ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          window.v2210GoBack();
+        };
+      }
+    }
+    // 2. #v2183VideoModal header -> add right-side Back button if missing
+    var vm = document.getElementById('v2183VideoModal');
+    if (vm && !vm.querySelector('[data-v2210-right-back="1"]')) {
+      var vc = vm.querySelector('#v2183VidClose');
+      if (vc && vc.parentElement) {
+        var wrap = document.createElement('div');
+        wrap.className = 'v2210-hdr-actions';
+        var nb = document.createElement('button');
+        nb.type = 'button';
+        nb.className = 'v2210-back-btn';
+        nb.setAttribute('data-v2210-right-back', '1');
+        nb.textContent = '← Back';
+        nb.onclick = function() { vm.style.display = 'none'; };
+        vc.parentElement.replaceChild(wrap, vc);
+        wrap.appendChild(nb);
+        wrap.appendChild(vc);
+      }
+    }
+  }
+  window.ensureRightSideBackButtonsV2210 = ensureRightSideBackButtons;
+
+  // Non-robotic, varied, zero-repeat wrapper on top of V21.8.3 / V21.7.0 router
+  var _prevAsk = window.askSevaSahayakV2183 || window.askSevaSahayakV2181 || window.askSevaSahayakV2170;
+  window.askSevaSahayakV2210 = function(rawQuery) {
+    var q = String(rawQuery || '').trim();
+    if (!q) return { handled: false, skipAi: false, source: 'empty', answer: null };
+    var low = q.toLowerCase();
+    var hi = isHindi(q);
+
+    // Friendly natural greetings (varied, non-robotic, 0 quota)
+    if (/^(hi|hello|hey|namaste|om\s*shanti|नमस्ते|ओम\s*शांति|हेलो)[\s!.,?]*$/i.test(low)) {
+      var gArr = hi ? HI_GREET : EN_GREET;
+      var gm = gArr[window.__v2210FallbackIdx++ % gArr.length];
+      return { handled: true, skipAi: true, source: 'greeting_varied', answer: gm, lang: hi ? 'hi-IN' : 'en-IN' };
+    }
+    if (/^(thanks|thank\s*you|shukriya|dhanyavad|धन्यवाद|शुक्रिया)[\s!.,?]*$/i.test(low)) {
+      return { handled: true, skipAi: true, source: 'thanks', answer: hi ? 'ओम शांति! सेवा में सदैव तत्पर।' : 'Om Shanti! Happy to help anytime.', lang: hi ? 'hi-IN' : 'en-IN' };
+    }
+
+    // Back voice command
+    if (/^(back|go\s*back|peeche|wapas|वापस|पीछे)$/i.test(low)) {
+      window.v2210GoBack();
+      return { handled: true, skipAi: true, source: 'voice_go_back', answer: hi ? 'पिछली स्क्रीन पर वापस आ गए हैं।' : 'Went back to the previous screen.', lang: hi ? 'hi-IN' : 'en-IN' };
+    }
+
+    // Off-topic shield with varied, non-repeated polite suggestions (0 quota)
+    if (/(cricket|ipl|score|movie|film|song|recipe|khana|politics|election|joke|chutkula|weather\s*today|stock|bitcoin|share\s*market|क्रिकेट|मैच|गाना|चुटकुला|रेसिपी)/i.test(low)) {
+      var oArr = hi ? HI_OUT_OF_SCOPE : EN_OUT_OF_SCOPE;
+      var om = oArr[window.__v2210FallbackIdx++ % oArr.length];
+      return { handled: true, skipAi: true, source: 'off_topic_varied', answer: om, lang: hi ? 'hi-IN' : 'en-IN' };
+    }
+
+    if (typeof _prevAsk === 'function') {
+      var r = _prevAsk(q);
+      if (r && r.handled && r.answer) {
+        return r;
+      }
+    }
+
+    // Smart varied fallback with 2 actionable suggestions instead of robotic repeat
+    var fArr = hi ? HI_OUT_OF_SCOPE : EN_OUT_OF_SCOPE;
+    var fm = fArr[window.__v2210FallbackIdx++ % fArr.length];
+    return { handled: true, skipAi: true, source: 'smart_fallback_varied', answer: fm, lang: hi ? 'hi-IN' : 'en-IN' };
+  };
+
+  function hookV2210() {
+    ensureRightSideBackButtons();
+    if (typeof window.handleVoiceCommand === 'function' && !window.handleVoiceCommand._v2210Wrapped) {
+      var _orig = window.handleVoiceCommand;
+      var _w = function(s) {
+        var res = window.askSevaSahayakV2210(s);
+        if (res && res.handled && res.skipAi) {
+          if (typeof window.speakRealV2190 === 'function') window.speakRealV2190(res.answer, res.lang);
+          else if (typeof window.speakRealV2183 === 'function') window.speakRealV2183(res.answer, res.lang);
+          return res.answer;
+        }
+        return _orig.apply(this, arguments);
+      };
+      _w._v2210Wrapped = true;
+      window.handleVoiceCommand = _w;
+    }
+    // Re-ensure right-side Back button whenever any modal opens
+    if (typeof window.openSevaSetuWizardV15 === 'function' && !window.openSevaSetuWizardV15._v2210Wrapped) {
+      var _ow = window.openSevaSetuWizardV15;
+      var _nw = function() {
+        var rr = _ow.apply(this, arguments);
+        setTimeout(ensureRightSideBackButtons, 260);
+        setTimeout(ensureRightSideBackButtons, 700);
+        return rr;
+      };
+      _nw._v2210Wrapped = true;
+      window.openSevaSetuWizardV15 = _nw;
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hookV2210);
+  else hookV2210();
+  setTimeout(hookV2210, 1500);
+})();
 </script>
 
 </body>
